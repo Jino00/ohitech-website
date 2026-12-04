@@ -298,7 +298,7 @@ const GRANDHITEK_SERIES = [
     ko: "통합 진공 시스템 (Mizar · Megrez · Merak · Alioth · Phecda)",
     en: "Integrated Vacuum Systems (Mizar, Megrez, Merak, Alioth, Phecda)",
     zh: "真空集成一体机（开阳·天权·天璇·玉衡·天玑）",
-    dko: "드라이 펌프·부스터·칠러·배기가스 처리·플라즈마 장치를 묶은 통합 시스템 5종. 훅업 비용·Facility 연결점·설치 면적·설치 시간 절감.",
+    dko: "드라이 펌프·부스터·칠러·배가스 처리·플라즈마 장치를 묶은 통합 시스템 5종. 훅업 비용·Facility 연결점·설치 면적·설치 시간 절감.",
     den: "Five integrated systems combining dry pumps, boosters, chillers, exhaust gas abatement or plasma units, reducing hookup costs, facility points, footprint and installation time.",
     dzh: "集成干泵、增压泵、冷水机、尾气处理或等离子装置的5款一体机，降低Hookup成本与Facility点位需求，节省占地并缩短安装时间。",
     specs: {
@@ -396,6 +396,15 @@ function ensureVacuumPumpCategory(db: Database.Database) {
     for (const p of GRANDHITEK_SERIES) {
       if (exists.get(p.en)) continue;
       insert.run(partner.id, cat.id, p.ko, p.en, p.zh, p.dko, p.den, p.dzh, JSON.stringify(p.specs), p.image, p.sort);
+    }
+
+    // 4b) 용어 교정 «배기가스 → 배가스»(2026-12-04, Slack #sales-pump-grandhhitek) — 옛 시드 값 그대로일 때만(관리자 수정값은 덮지 않음)
+    const fixTerm = db.prepare(
+      "UPDATE products SET description_ko = ?, updated_at = datetime('now') WHERE partner_id = ? AND name_en = ? AND description_ko = ?"
+    );
+    for (const p of GRANDHITEK_SERIES) {
+      const old = p.dko.replace(/배가스/g, "배기가스");
+      if (old !== p.dko) fixTerm.run(p.dko, partner.id, p.en, old);
     }
   });
   run();

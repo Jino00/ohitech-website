@@ -80,7 +80,7 @@ export const FAQ_GRANDHITEK: Record<GrandhitekLocale, GrandhitekFaq[]> = {
     },
     {
       q: "What products and services are offered beyond dry pumps?",
-      a: "Five integrated vacuum systems (Mizar, Megrez, Merak, Alioth, Phecda), GTP molecular pumps (magnetically levitated GTP-M, grease-lubricated GTP-G/L and instrument GTP-H), plus vacuum pump overhaul, Y2O3 coating, precision parts cleaning and seals.",
+      a: "Five integrated vacuum systems (Mizar, Megrez, Merak, Alioth, Phecda), GTP molecular pumps (magnetically levitated GTP-M, grease-lubricated GTP-G/L and instrument GTP-H), plus vacuum pump maintenance, Y2O3 coating, precision parts cleaning and seals.",
     },
   ],
   zh: [
