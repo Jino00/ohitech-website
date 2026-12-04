@@ -397,6 +397,15 @@ function ensureVacuumPumpCategory(db: Database.Database) {
       if (exists.get(p.en)) continue;
       insert.run(partner.id, cat.id, p.ko, p.en, p.zh, p.dko, p.den, p.dzh, JSON.stringify(p.specs), p.image, p.sort);
     }
+
+    // 4b) 용어 교정 «배기가스 → 배가스»(2026-12-04, Slack #sales-pump-grandhhitek) — 옛 시드 값 그대로일 때만(관리자 수정값은 덮지 않음)
+    const fixTerm = db.prepare(
+      "UPDATE products SET description_ko = ?, updated_at = datetime('now') WHERE partner_id = ? AND name_en = ? AND description_ko = ?"
+    );
+    for (const p of GRANDHITEK_SERIES) {
+      const old = p.dko.replace(/배가스/g, "배기가스");
+      if (old !== p.dko) fixTerm.run(p.dko, partner.id, p.en, old);
+    }
   });
   run();
 }
