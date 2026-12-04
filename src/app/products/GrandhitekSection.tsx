@@ -41,7 +41,7 @@ const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; mod
     name: "GLR",
     mech: "roots",
     grades: ["clean", "general"],
-    models: ["GLR120", "GLR500", "GLR2000", "GLR3000", "GLR3500", "GLR5000"],
+    models: ["GLR120", "GLR500", "GLR600", "GLR1200", "GLR2000", "GLR3000", "GLR3500", "GLR5000"],
     speed: "110 – 4,500 m³/h",
     best: ["Load Lock", "Transfer", "PVD", "Coater"],
     img: { src: `${IMG}/glr.webp`, w: 640, h: 621 },
@@ -71,7 +71,7 @@ const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; mod
     name: "GS",
     mech: "claw",
     grades: ["clean", "general", "harsh"],
-    models: ["GS1800", "GS1800H", "GS2000E", "GS2400E", "GS3000", "GS3600E", "GS4200S", "GS5000", "GS6000"],
+    models: ["GS1800", "GS1800H", "GS2000E", "GS2400E", "GS3000", "GS3600E", "GS4200S", "GS5000", "GS6000", "GS6000H"],
     speed: "1,800 – 5,500 m³/h",
     best: null,
     img: { src: `${IMG}/gs.webp`, w: 567, h: 640 },
@@ -81,7 +81,7 @@ const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; mod
     name: "GHR",
     mech: "roots",
     grades: ["medium", "harsh"],
-    models: ["GHR600", "GHR700"],
+    models: ["GHR600", "GHR600N", "GHR700"],
     speed: "600 – 650 m³/h",
     best: ["MOCVD", "Si EPI", "SiC EPI", "HJT"],
     img: { src: `${IMG}/ghr.webp`, w: 604, h: 640 },
@@ -269,14 +269,14 @@ const CERTS = {
 type EnrichCopy = {
   mapTitle: string;
   mapSub: string;
-  flow: { name: string; note?: string; ours?: boolean }[];
+  flow: { name: string; note?: string }[];
   chiller: { name: string; note: string };
   flowNote: string;
   stagesTitle: string;
   stages: { title: string; items: string[] }[];
   assignTitle: string;
   assignSub: string;
-  assignCols: { series: string; duty: string; process: string; models: string };
+  assignCols: { process: string; models: string };
   assign: { series: string; duty: string; rows: { process: string; models: string }[] }[];
   assignNote: string;
   sealTitle: string;
@@ -298,18 +298,18 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
       { name: "배가스 처리 장치", note: "스크러버" },
       { name: "배출구" },
     ],
-    chiller: { name: "칠러", note: "" },
+    chiller: { name: "칠러", note: "공정 장비 · 드라이 진공 펌프와 연결" },
     flowNote: "진공 시스템의 기본 구성입니다(공정 장비 → 배출구).",
     stagesTitle: "라인업 구성",
     stages: [
-      { title: "진공 형성", items: ["드라이 진공 펌프", "분자 펌프", "통합 시스템(一体机)"] },
+      { title: "진공 형성", items: ["드라이 진공 펌프", "분자 펌프", "통합 시스템"] },
       { title: "진공 유지", items: ["진공 밸브", "CMS", "2차 배관"] },
       { title: "배가스 처리", items: ["스크러버"] },
       { title: "온도 제어 · 부품", items: ["칠러", "히팅 재킷", "실링 링"] },
     ],
     assignTitle: "공정별 지정 모델",
     assignSub: "Grand Hitek가 공정마다 지정한 시리즈와 모델입니다. 실제 선정은 공정 가스·부산물·배기량 조건을 확인한 뒤 확정합니다.",
-    assignCols: { series: "시리즈", duty: "공정 등급", process: "공정", models: "지정 모델" },
+    assignCols: { process: "공정", models: "지정 모델" },
     assign: [
       { series: "GLR", duty: "Light", rows: [
         { process: "Load Lock", models: "GLR120 · GLR600" },
@@ -374,7 +374,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
       { name: "Exhaust Gas Treatment", note: "Scrubber" },
       { name: "Exhaust Outlet" },
     ],
-    chiller: { name: "Chiller", note: "" },
+    chiller: { name: "Chiller", note: "Connected to the process tool and the dry vacuum pump" },
     flowNote: "Basic configuration of a vacuum system (process tool → exhaust outlet).",
     stagesTitle: "Lineup",
     stages: [
@@ -385,7 +385,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
     ],
     assignTitle: "Designated Models by Process",
     assignSub: "Series and models designated by Grand Hitek for each process. Final selection is confirmed after checking process gas, by-product and pumping-speed conditions.",
-    assignCols: { series: "Series", duty: "Duty", process: "Process", models: "Designated models" },
+    assignCols: { process: "Process", models: "Designated models" },
     assign: [
       { series: "GLR", duty: "Light", rows: [
         { process: "Load Lock", models: "GLR120 · GLR600" },
@@ -450,7 +450,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
       { name: "尾气处理设备", note: "Scrubber" },
       { name: "排放口" },
     ],
-    chiller: { name: "冷水机", note: "" },
+    chiller: { name: "冷水机", note: "连接工艺设备与干式真空泵" },
     flowNote: "真空系统的基本构成（工艺设备 → 排放口）。",
     stagesTitle: "产品线构成",
     stages: [
@@ -461,7 +461,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
     ],
     assignTitle: "各工艺指定型号",
     assignSub: "Grand Hitek为各工艺指定的系列与型号。实际选型需确认工艺气体、副产物及抽速条件后确定。",
-    assignCols: { series: "系列", duty: "工况等级", process: "工艺", models: "指定型号" },
+    assignCols: { process: "工艺", models: "指定型号" },
     assign: [
       { series: "GLR", duty: "Light", rows: [
         { process: "Load Lock", models: "GLR120 · GLR600" },
@@ -526,7 +526,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
       { name: "排ガス処理装置", note: "スクラバー" },
       { name: "排出口" },
     ],
-    chiller: { name: "チラー", note: "" },
+    chiller: { name: "チラー", note: "プロセス装置・ドライ真空ポンプと接続" },
     flowNote: "真空システムの基本構成です（プロセス装置 → 排出口）。",
     stagesTitle: "ラインアップ構成",
     stages: [
@@ -537,7 +537,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
     ],
     assignTitle: "プロセス別指定モデル",
     assignSub: "Grand Hitekがプロセスごとに指定したシリーズとモデルです。実際の選定は、プロセスガス・副生成物・排気量の条件を確認したうえで確定します。",
-    assignCols: { series: "シリーズ", duty: "プロセス等級", process: "プロセス", models: "指定モデル" },
+    assignCols: { process: "プロセス", models: "指定モデル" },
     assign: [
       { series: "GLR", duty: "Light", rows: [
         { process: "Load Lock", models: "GLR120 · GLR600" },
@@ -606,7 +606,7 @@ const INDUSTRIES: { id: IndustryId; img: Img | null; anchor?: Anchor }[] = [
 const STATOR_IMG: Img = { src: `${IMG}/stator-rotor.webp`, w: 233, h: 213 };
 const PMSM_IMG: Img = { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 };
 
-const ANCHORS = ["industries", "dry-pumps", "selection", "systems", "molecular", "services", "references", "energy", "technology", "catalog", "certifications", "company", "faq"] as const;
+const ANCHORS = ["industries", "system-map", "dry-pumps", "selection", "systems", "molecular", "services", "references", "energy", "technology", "catalog", "certifications", "company", "faq"] as const;
 type Anchor = (typeof ANCHORS)[number];
 
 /* ─────────────────────────────────────────────
@@ -743,6 +743,7 @@ const COPY: L4<Copy> = {
     ctaQuote: "견적 요청",
     nav: {
       industries: "적용 산업",
+      "system-map": "진공 시스템",
       "dry-pumps": "드라이 펌프",
       selection: "공정별 선정",
       systems: "통합 시스템",
@@ -1313,13 +1314,13 @@ const COPY: L4<Copy> = {
     ],
 
     sysTitle: "통합 진공 시스템",
-    sysSub: "펌프·부스터·배기가스 처리 장치 등을 하나로 묶은 통합 시스템(一体机) 5종입니다.",
+    sysSub: "펌프·부스터·배가스 처리 장치 등을 하나로 묶은 통합 시스템 5종입니다.",
     sysDesc: {
       mizar: "기계식 부스터–기계식 부스터–드라이 펌프 구조의 적층형 통합 펌프 시스템. 클린·일반·가혹 공정에 쓰이며 신뢰성이 높고 운전 비용이 낮습니다.",
       megrez: "WN과 HARP·PE-TEOS 등 SiO₂ 분진이 많은 공정용 플라즈마 통합 시스템. 플라즈마 발생기와 진공 펌프를 하나로 묶어 드라이 펌프 수명을 안전하게 늘립니다.",
       merak: "진공 펌프·칠러 등을 모듈 단위로 넣고 빼는 2단(Dual-Deck) 다중 펌프 시스템. 반도체 Etch·PVD 등에서 훅업 비용과 Facility 연결점을 줄이고 설치 시간을 단축합니다.",
-      alioth: "진공 펌프와 배기가스 처리(Abatement)를 통합한 다중 펌프 시스템. 공정 안전성과 운전 안정성을 높이고 TCO·훅업 비용·설치 면적·설치 시간을 줄입니다.",
-      phecda: "Diffusion·EPI·MOCVD 등을 위한 단일 펌프 통합 시스템(드라이 펌프 + 배기가스 처리). 안전·신뢰성·안정 운전·예지 보전·작은 설치 면적이 특징입니다.",
+      alioth: "진공 펌프와 배가스 처리(Abatement)를 통합한 다중 펌프 시스템. 공정 안전성과 운전 안정성을 높이고 TCO·훅업 비용·설치 면적·설치 시간을 줄입니다.",
+      phecda: "Diffusion·EPI·MOCVD 등을 위한 단일 펌프 통합 시스템(드라이 펌프 + 배가스 처리). 안전·신뢰성·안정 운전·예지 보전·작은 설치 면적이 특징입니다.",
     },
     aliothFigures: "훅업 비용 70%↓ · Facility 연결점 85%↓ · 설치 면적 20%↓ · 설치 시간 80%↓ · SEMI S2/S6/F47 인증",
 
@@ -1335,7 +1336,7 @@ const COPY: L4<Copy> = {
     svcTitle: "서비스 · 부품",
     svcSub: "국내 제공 범위는 문의 시 안내해 드립니다.",
     svc: [
-      { title: "진공 펌프 유지보수 (O&M)", desc: "주요 브랜드 드라이 진공 펌프의 고장 진단, 오버홀·재제조, 예방 정비, 현장 서비스. 표준화된 공정과 품질 보증 기간, 예비 부품 창고로 정지 시간을 줄입니다." },
+      { title: "진공 펌프 유지보수 (O&M)", desc: "주요 브랜드 드라이 진공 펌프의 고장 진단, 예방 정비, 현장 서비스. 표준화된 공정과 예비 부품 창고로 정지 시간을 줄입니다." },
       { title: "Y2O3 코팅", desc: "반도체·디스플레이 Dry Etch 장비 부품의 표면 코팅. 내식각·내마모성으로 부품 수명을 늘리고 교체 비용을 줄입니다." },
       { title: "부품 정밀 세정", desc: "반도체 부품의 표면 파티클과 거칠기를 정밀 관리하고, 디스플레이 PVD 챔버 부품의 세정·운영 서비스를 제공합니다." },
       { title: "실링 (밀봉링)", desc: "6G·8.5G·10.5G Dry Etch 장비(APC 밸브·ICD·TEL·YAC)용 FFKM 실링과 진공 펌프용 VITON·FKM·FFKM 실링." },
@@ -1429,7 +1430,7 @@ const COPY: L4<Copy> = {
     historyTitle: "연혁",
     history: [
       { year: "2026", items: ["베이징·우한·항저우 3곳 부지 확보·증설", "일본·싱가포르 자회사 설립"] },
-      { year: "2025", items: ["중국 본토 반도체 점유율 15%로 상승", "통합 시스템(一体机)·GHR 시리즈 출시", "반도체 전 공정 커버", "시리즈 B+ 투자 완료", "해외 시장 첫 진출"] },
+      { year: "2025", items: ["중국 본토 반도체 점유율 15%로 상승", "통합 시스템·GHR 시리즈 출시", "반도체 전 공정 커버", "시리즈 B+ 투자 완료", "해외 시장 첫 진출"] },
       { year: "2024", items: ["GLR 시리즈 개발·검증", "누적 출하 30,000대+ (반도체 2,000대+)", "디스플레이 분야 중국 내 점유율 65% 초과"] },
       { year: "2023", items: ["GS·GMR 등 시리즈 잇따라 출시 (태양광·반도체 공정)", "태양광 셀 분야 점유율 50% 돌파", "베이징 이좡 기지 증설·가동, 월 2,000대 안정 생산"] },
       { year: "2022", items: ["GS 시리즈 개발·검증", "신규 펌프 생산능력 월 300대 달성"] },
@@ -1448,7 +1449,7 @@ const COPY: L4<Copy> = {
     bases: [
       { loc: "베이징 (본사, 이좡)", role: "경영 본부(신규 캠퍼스 건설 중) · R&D 본부 · 판매 플랫폼 · 신규 펌프·스크러버·칠러 생산 · 펌프 오버홀", status: "운영", building: false },
       { loc: "허베이 랑팡", role: "생산 · 부품 세정", status: "운영", building: false },
-      { loc: "상하이 민항", role: "통합 장비(一体机) R&D·생산 · 브랜드 펌프 오버홀", status: "운영", building: false },
+      { loc: "상하이 민항", role: "통합 장비 R&D·생산 · 브랜드 펌프 오버홀", status: "운영", building: false },
       { loc: "산시 시안", role: "분자 펌프 R&D · 오버홀", status: "운영", building: false },
       { loc: "일본", role: "기술센터 (2026 자회사 설립)", status: "운영", building: false },
       { loc: "싱가포르", role: "펌프 오버홀 · 판매 플랫폼, 싱가포르·말레이시아 대상 (2026 자회사 설립)", status: "운영", building: false },
@@ -1459,7 +1460,7 @@ const COPY: L4<Copy> = {
     rdTitle: "R&D 역량",
     rdItems: [
       { title: "R&D 인력", points: ["R&D 인력 150명 이상 (전체 인력의 25% 이상)", "박사 · 부교수급 4명", "깊은 산업 배경과 개발 경험"] },
-      { title: "3대 R&D 거점", points: ["베이징 — 드라이 펌프", "상하이 — 통합 장비", "시안 — 분자 펌프"] },
+      { title: "4대 R&D 센터", points: ["베이징 — 드라이 펌프", "상하이 — 통합 장비", "시안 — 분자 펌프", "일본 — 기술센터"] },
       { title: "기술 플랫폼", points: ["진공 원리 기반 합리적 설계", "시험 기술 플랫폼", "시뮬레이션 플랫폼", "배기속도 시뮬레이션"] },
       { title: "IPD 통합 제품 개발", points: ["시장 수요 기반 혁신", "명확한 제품 로드맵", "안정적인 제품 성능 확보", "개발 주기 단축 · 출시 가속"] },
       { title: "4-in-1 R&D 체계", points: ["자체 독립 R&D", "대학 공동 연구", "정밀 디지털 지능형 가공", "전문 시험 · 분석"] },
@@ -1480,6 +1481,7 @@ const COPY: L4<Copy> = {
     ctaQuote: "Request a Quote",
     nav: {
       industries: "Industries",
+      "system-map": "Vacuum System",
       "dry-pumps": "Dry pumps",
       selection: "Selection",
       systems: "Integrated systems",
@@ -2072,7 +2074,7 @@ const COPY: L4<Copy> = {
     svcTitle: "Services & Parts",
     svcSub: "Please ask us about availability in Korea.",
     svc: [
-      { title: "Vacuum pump overhaul (O&M)", desc: "Fault diagnosis, overhaul and remanufacturing, preventive maintenance and on-site service for dry vacuum pumps of major brands, with standardized processes, a defined warranty period and a spare parts warehouse to shorten downtime." },
+      { title: "Vacuum pump maintenance (O&M)", desc: "Fault diagnosis, preventive maintenance and on-site service for dry vacuum pumps of major brands, with standardized processes and a spare parts warehouse to shorten downtime." },
       { title: "Y2O3 coating", desc: "Surface coating for semiconductor and display dry etch equipment parts. Etch and wear resistance extend part life and reduce replacement costs." },
       { title: "Precision parts cleaning", desc: "Precise control of surface particles and roughness for semiconductor parts, plus cleaning and O&M services for display PVD chamber parts." },
       { title: "Seals", desc: "FFKM seals for 6G/8.5G/10.5G dry etch equipment (APC valves, ICD, TEL, YAC) and VITON/FKM/FFKM seals for vacuum pumps." },
@@ -2196,7 +2198,7 @@ const COPY: L4<Copy> = {
     rdTitle: "R&D Capabilities",
     rdItems: [
       { title: "R&D team", points: ["150+ R&D staff (25%+ of the workforce)", "4 doctors and associate professors", "Deep industry background and development experience"] },
-      { title: "Three R&D bases", points: ["Beijing — dry pumps", "Shanghai — integrated machines", "Xi'an — molecular pumps"] },
+      { title: "Four R&D centers", points: ["Beijing — dry pumps", "Shanghai — integrated machines", "Xi'an — molecular pumps", "Japan — technology center"] },
       { title: "Technology platform", points: ["Rational design based on vacuum principles", "Testing technology platform", "Simulation platform", "Pumping speed simulation"] },
       { title: "IPD integrated product development", points: ["Innovation driven by market demand", "Clear product roadmap", "Stable product performance", "Shorter development cycles and faster launches"] },
       { title: "Four-in-one R&D chain", points: ["Independent in-house R&D", "Joint research with universities", "Precision digital intelligent processing", "Professional testing and analysis"] },
@@ -2217,6 +2219,7 @@ const COPY: L4<Copy> = {
     ctaQuote: "索取报价",
     nav: {
       industries: "应用领域",
+      "system-map": "真空系统",
       "dry-pumps": "干式真空泵",
       selection: "工艺选型",
       systems: "集成一体机",
@@ -2809,7 +2812,7 @@ const COPY: L4<Copy> = {
     svcTitle: "服务与零部件",
     svcSub: "韩国提供范围请咨询。",
     svc: [
-      { title: "真空泵运维", desc: "提供各类主流品牌干式真空泵的故障诊断、翻新与再制造、预防性维护保养及现场服务；标准化流程、明确质保期，并设立备件库以缩短停机时间。" },
+      { title: "真空泵运维", desc: "提供各类主流品牌干式真空泵的故障诊断、预防性维护保养及现场服务；标准化流程，并设立备件库以缩短停机时间。" },
       { title: "Y2O3涂层", desc: "用于半导体及面板显示DRY ETCH设备零部件表面涂层，耐刻蚀、耐磨损，延长备件寿命、降低更换成本。" },
       { title: "零部件精密清洗", desc: "精密控制半导体零部件表面颗粒与粗糙度，并提供面板显示PVD腔体零部件的清洗与运维服务。" },
       { title: "密封圈", desc: "适配6G/8.5G/10.5G干法刻蚀设备（APC阀门、ICD、TEL、YAC）的全氟醚密封圈，以及真空泵用VITON/高氟/全氟醚密封圈。" },
@@ -2933,7 +2936,7 @@ const COPY: L4<Copy> = {
     rdTitle: "研发能力",
     rdItems: [
       { title: "研发团队", points: ["研发人员150人以上（占员工总数25%以上）", "博士及副教授4名", "深厚的行业背景与开发经验"] },
-      { title: "三大研发基地", points: ["北京 — 干泵", "上海 — 一体机", "西安 — 分子泵"] },
+      { title: "四大研发中心", points: ["北京 — 干泵", "上海 — 一体机", "西安 — 分子泵", "日本 — 技术中心"] },
       { title: "技术平台", points: ["基于真空原理的合理设计", "测试技术平台", "仿真平台", "抽速仿真"] },
       { title: "IPD集成产品开发", points: ["基于市场需求的创新", "清晰的产品路线图", "确保产品性能稳定", "缩短开发周期、加快上市节奏"] },
       { title: "四位一体全流程研发链", points: ["企业自主研发", "高校联合研究", "精密数字化智能加工", "专业测试与分析"] },
@@ -2954,6 +2957,7 @@ const COPY: L4<Copy> = {
     ctaQuote: "お見積り依頼",
     nav: {
       industries: "対応産業",
+      "system-map": "真空システム",
       "dry-pumps": "ドライポンプ",
       selection: "プロセス別選定",
       systems: "統合システム",
@@ -3546,7 +3550,7 @@ const COPY: L4<Copy> = {
     svcTitle: "サービス・部品",
     svcSub: "韓国での提供範囲はお問い合わせください。",
     svc: [
-      { title: "真空ポンプのメンテナンス（O&M）", desc: "主要ブランドのドライ真空ポンプの故障診断、オーバーホール・再製造、予防保全、現地サービス。標準化された工程と明確な保証期間、予備部品倉庫でダウンタイムを短縮します。" },
+      { title: "真空ポンプのメンテナンス（O&M）", desc: "主要ブランドのドライ真空ポンプの故障診断、予防保全、現地サービス。標準化された工程と予備部品倉庫でダウンタイムを短縮します。" },
       { title: "Y2O3コーティング", desc: "半導体・ディスプレイのドライエッチング装置部品向け表面コーティング。耐エッチング性・耐摩耗性により部品寿命を延ばし、交換コストを抑えます。" },
       { title: "部品の精密洗浄", desc: "半導体部品の表面パーティクルと粗さを精密に管理し、ディスプレイPVDチャンバー部品の洗浄・運用サービスも提供します。" },
       { title: "シール（Oリング）", desc: "6G・8.5G・10.5Gドライエッチング装置（APCバルブ・ICD・TEL・YAC）向けFFKMシールと、真空ポンプ向けVITON・FKM・FFKMシール。" },
@@ -3670,7 +3674,7 @@ const COPY: L4<Copy> = {
     rdTitle: "R&D体制",
     rdItems: [
       { title: "R&Dチーム", points: ["R&D人員150名以上（全従業員の25%以上）", "博士・准教授クラス4名", "深い業界知見と開発経験"] },
-      { title: "3大R&D拠点", points: ["北京 — ドライポンプ", "上海 — 統合装置", "西安 — 分子ポンプ"] },
+      { title: "4大R&Dセンター", points: ["北京 — ドライポンプ", "上海 — 統合装置", "西安 — 分子ポンプ", "日本 — 技術センター"] },
       { title: "技術プラットフォーム", points: ["真空原理に基づく合理的設計", "試験技術プラットフォーム", "シミュレーションプラットフォーム", "排気速度シミュレーション"] },
       { title: "IPD統合製品開発", points: ["市場ニーズに基づくイノベーション", "明確な製品ロードマップ", "安定した製品性能の確保", "開発期間の短縮・製品投入の加速"] },
       { title: "4-in-1 一貫R&D体制", points: ["自社独自のR&D", "大学との共同研究", "精密デジタル・インテリジェント加工", "専門的な試験・分析"] },
@@ -3884,13 +3888,11 @@ export default function GrandhitekSection({ locale }: { locale: Locale }) {
               {ex.flow.map((f, i) => (
                 <li
                   key={f.name}
-                  className={`relative rounded-xl px-3 py-4 text-center min-w-0 ${
-                    f.ours ? "bg-[var(--primary)] text-white" : "bg-[var(--bg-alt)] text-slate-700 border border-slate-200"
-                  }`}
+                  className="relative rounded-xl px-3 py-4 text-center min-w-0 bg-[var(--bg-alt)] text-slate-700 border border-slate-200"
                 >
-                  <span className={`block text-[11px] tabular-nums mb-1 ${f.ours ? "text-white/70" : "text-slate-400"}`}>{i + 1}</span>
+                  <span className="block text-[11px] tabular-nums mb-1 text-slate-400">{i + 1}</span>
                   <span className="block text-sm font-bold leading-snug">{f.name}</span>
-                  {f.note && <span className={`block text-[11px] mt-1 ${f.ours ? "text-white/80" : "text-slate-500"}`}>{f.note}</span>}
+                  {f.note && <span className="block text-[11px] mt-1 text-slate-500">{f.note}</span>}
                 </li>
               ))}
             </ol>
@@ -4355,7 +4357,7 @@ export default function GrandhitekSection({ locale }: { locale: Locale }) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {ex.seals.map((sl, i) => (
                   <div key={sl.title} className="border border-slate-200 rounded-xl p-5 min-w-0">
-                    <p className="text-[11px] font-semibold text-[var(--accent)] tabular-nums mb-1">0{i + 1} · {sl.en}</p>
+                    <p className="text-[11px] font-semibold text-[var(--accent)] tabular-nums mb-1">0{i + 1}{sl.en !== sl.title && <> · {sl.en}</>}</p>
                     <h4 className="text-base font-bold text-slate-900 mb-3">{sl.title}</h4>
                     <ul className="space-y-2">
                       {sl.points.map((pt) => (

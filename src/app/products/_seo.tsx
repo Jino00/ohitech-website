@@ -1007,6 +1007,7 @@ export function VacuumPumpJsonLd({ locale }: { locale: Locale }) {
           "SEMI S2-0724",
           "SEMI S6-0618",
           "SEMI S8-0218",
+          "SEMI S22",
           "SEMI F47-0706",
           "ETL",
           "UL",
@@ -1014,6 +1015,8 @@ export function VacuumPumpJsonLd({ locale }: { locale: Locale }) {
           "ISO 9001:2015",
           "ISO 14001:2015",
           "ISO 45001:2018",
+          "ISO 27001",
+          "GB/T 29490",
         ],
       },
       catalogList("Dry Vacuum Pumps & Vacuum Systems — Grand Hitek", [

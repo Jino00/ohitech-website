@@ -298,7 +298,7 @@ const GRANDHITEK_SERIES = [
     ko: "통합 진공 시스템 (Mizar · Megrez · Merak · Alioth · Phecda)",
     en: "Integrated Vacuum Systems (Mizar, Megrez, Merak, Alioth, Phecda)",
     zh: "真空集成一体机（开阳·天权·天璇·玉衡·天玑）",
-    dko: "드라이 펌프·부스터·칠러·배기가스 처리·플라즈마 장치를 묶은 통합 시스템 5종. 훅업 비용·Facility 연결점·설치 면적·설치 시간 절감.",
+    dko: "드라이 펌프·부스터·칠러·배가스 처리·플라즈마 장치를 묶은 통합 시스템 5종. 훅업 비용·Facility 연결점·설치 면적·설치 시간 절감.",
     den: "Five integrated systems combining dry pumps, boosters, chillers, exhaust gas abatement or plasma units, reducing hookup costs, facility points, footprint and installation time.",
     dzh: "集成干泵、增压泵、冷水机、尾气处理或等离子装置的5款一体机，降低Hookup成本与Facility点位需求，节省占地并缩短安装时间。",
     specs: {
