@@ -253,9 +253,343 @@ const COST_RMB = [
 ];
 
 const CERTS = {
-  semi: ["SEMI S2-0724", "SEMI S6-0618", "SEMI S8-0218", "SEMI F47-0706"],
+  // [회사소개 261204] 19쪽 — SEMI S22, ISO 27001, GB/T 29490 추가(2026-12-04)
+  semi: ["SEMI S2-0724", "SEMI S6-0618", "SEMI S8-0218", "SEMI S22", "SEMI F47-0706"],
   naeu: ["ETL", "UL", "CE"],
-  system: ["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018"],
+  system: ["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "ISO 27001", "GB/T 29490"],
+};
+
+/*
+ * 2026-12-04 보강 — 출처(화면엔 표기하지 않음):
+ *  [회사소개 261204] 261204_Grandhitek_Kor.pdf — 8쪽 시스템 구성, 12쪽 라인업 5단계, 13쪽 공정별 지정 모델
+ *  [라인업 261204] 261204_Grand Hitek_product line up.pdf(V2611-1 경량본) — 12쪽 Product features · Advantages
+ *  자료끼리 어긋나는 사양 수치(운전전력·배기속도 등)는 싣지 않는다. 용어: 배가스·스크러버(Slack #sales-pump-grandhhitek 12-04).
+ *  4개 언어 모두 채움(없는 언어는 블록이 숨는다).
+ */
+type EnrichCopy = {
+  mapTitle: string;
+  mapSub: string;
+  flow: { name: string; note?: string; ours?: boolean }[];
+  chiller: { name: string; note: string };
+  flowNote: string;
+  stagesTitle: string;
+  stages: { title: string; items: string[] }[];
+  assignTitle: string;
+  assignSub: string;
+  assignCols: { series: string; duty: string; process: string; models: string };
+  assign: { series: string; duty: string; rows: { process: string; models: string }[] }[];
+  assignNote: string;
+  sealTitle: string;
+  sealSub: string;
+  seals: { title: string; en: string; points: string[] }[];
+  specs: { value: string; label: string }[];
+};
+
+const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
+  ko: {
+    mapTitle: "진공 시스템 한눈에 보기",
+    mapSub: "핵심 공정의 기반은 진공입니다. Grand Hitek 라인업은 진공 형성부터 배가스 처리까지 진공 시스템의 핵심 단계를 커버합니다.",
+    flow: [
+      { name: "공정 장비", note: "챔버" },
+      { name: "고진공 밸브" },
+      { name: "자기부상 분자 펌프", note: "고진공" },
+      { name: "포어라인 밸브" },
+      { name: "드라이 진공 펌프", note: "포어라인 펌프" },
+      { name: "배가스 처리 장치", note: "스크러버" },
+      { name: "배출구" },
+    ],
+    chiller: { name: "칠러", note: "" },
+    flowNote: "진공 시스템의 기본 구성입니다(공정 장비 → 배출구).",
+    stagesTitle: "라인업 구성",
+    stages: [
+      { title: "진공 형성", items: ["드라이 진공 펌프", "분자 펌프", "통합 시스템(一体机)"] },
+      { title: "진공 유지", items: ["진공 밸브", "CMS", "2차 배관"] },
+      { title: "배가스 처리", items: ["스크러버"] },
+      { title: "온도 제어 · 부품", items: ["칠러", "히팅 재킷", "실링 링"] },
+    ],
+    assignTitle: "공정별 지정 모델",
+    assignSub: "Grand Hitek가 공정마다 지정한 시리즈와 모델입니다. 실제 선정은 공정 가스·부산물·배기량 조건을 확인한 뒤 확정합니다.",
+    assignCols: { series: "시리즈", duty: "공정 등급", process: "공정", models: "지정 모델" },
+    assign: [
+      { series: "GLR", duty: "Light", rows: [
+        { process: "Load Lock", models: "GLR120 · GLR600" },
+        { process: "Transfer", models: "GLR120 · GLR600" },
+        { process: "PVD", models: "GLR600 · GLR1200" },
+      ] },
+      { series: "GMR", duty: "Medium", rows: [
+        { process: "IMP", models: "GMR200" },
+        { process: "HDP", models: "GMR1200 · GMR1800" },
+        { process: "Si Etch", models: "GMR600 · GMR1200" },
+        { process: "Dielectric Etch", models: "GMR600 · GMR1200" },
+        { process: "Strip/Ash", models: "GMR1800" },
+      ] },
+      { series: "GHC", duty: "Harsh", rows: [
+        { process: "PECVD", models: "GHC1800L · GHC3000L" },
+        { process: "LPCVD", models: "GHC1800T · GHC3000T" },
+        { process: "ALD", models: "GHC6000L" },
+        { process: "WCVD", models: "GHC1800L · GHC3000L" },
+      ] },
+      { series: "GHR", duty: "High H₂", rows: [
+        { process: "MOCVD", models: "GHR600 · GHR600N" },
+        { process: "Si EPI", models: "GHR700" },
+        { process: "SiC EPI", models: "GHR600" },
+      ] },
+      { series: "GS", duty: "Solar", rows: [
+        { process: "PECVD", models: "GS1800H · GS6000H" },
+        { process: "LPCVD", models: "GS1800H" },
+        { process: "ALD", models: "GS6000H" },
+      ] },
+    ],
+    assignNote: "모델명 끝 글자: T 고온 · L 저온 · N 니켈합금. 읽는 법은 «카탈로그»의 모델명 규칙을 참고하세요.",
+    sealTitle: "축 밀봉 기술",
+    sealSub: "Grand Hitek 드라이 펌프 전 시리즈는 축 밀봉 기술에서 다음과 같은 성능을 갖췄습니다.",
+    seals: [
+      { title: "래버린스 설계", en: "Labyrinth Design", points: [
+        "기계식 실링 · 더블 립 실링 · 질소 실링을 겹쳐 3중으로 밀봉합니다.",
+        "밀봉 성능이 뛰어나고 수명이 깁니다.",
+        "내장 질소 퍼지가 기어·베어링 주변을 깨끗하게 유지해 공정 가스 침식을 막습니다.",
+      ] },
+      { title: "양단 축 지지", en: "Double End Shaft Support", points: [
+        "로터를 양쪽 끝에서 받쳐 진동을 줄이고 기동 신뢰성을 높입니다.",
+        "가혹 공정에 적합합니다.",
+      ] },
+      { title: "베어링 · 윤활", en: "Bearing & Lubrication", points: [
+        "고속 세라믹 볼 베어링으로 수명이 깁니다.",
+        "열 안정성이 높은 과불소계 윤활유를 써 가혹 공정에 대응합니다.",
+      ] },
+    ],
+    specs: [
+      { value: "IE4 모터", label: "에너지 소비가 낮고 효율 최대 93% · 자체 냉각과 수냉을 함께 쓰는 이중 냉각" },
+    ],
+  },
+  en: {
+    mapTitle: "Vacuum System at a Glance",
+    mapSub: "Vacuum is the foundation of core processes. The Grand Hitek lineup covers the key stages of a vacuum system, from creating vacuum to exhaust gas treatment.",
+    flow: [
+      { name: "Process Tool", note: "Chamber" },
+      { name: "High-Vacuum Valve" },
+      { name: "Maglev Molecular Pump", note: "High vacuum" },
+      { name: "Foreline Valve" },
+      { name: "Dry Vacuum Pump", note: "Foreline pump" },
+      { name: "Exhaust Gas Treatment", note: "Scrubber" },
+      { name: "Exhaust Outlet" },
+    ],
+    chiller: { name: "Chiller", note: "" },
+    flowNote: "Basic configuration of a vacuum system (process tool → exhaust outlet).",
+    stagesTitle: "Lineup",
+    stages: [
+      { title: "Vacuum Generation", items: ["Dry vacuum pumps", "Molecular pumps", "Integrated systems"] },
+      { title: "Vacuum Maintenance", items: ["Vacuum valves", "CMS", "Secondary piping"] },
+      { title: "Exhaust Gas Treatment", items: ["Scrubbers"] },
+      { title: "Temperature Control · Parts", items: ["Chillers", "Heating jackets", "Sealing rings"] },
+    ],
+    assignTitle: "Designated Models by Process",
+    assignSub: "Series and models designated by Grand Hitek for each process. Final selection is confirmed after checking process gas, by-product and pumping-speed conditions.",
+    assignCols: { series: "Series", duty: "Duty", process: "Process", models: "Designated models" },
+    assign: [
+      { series: "GLR", duty: "Light", rows: [
+        { process: "Load Lock", models: "GLR120 · GLR600" },
+        { process: "Transfer", models: "GLR120 · GLR600" },
+        { process: "PVD", models: "GLR600 · GLR1200" },
+      ] },
+      { series: "GMR", duty: "Medium", rows: [
+        { process: "IMP", models: "GMR200" },
+        { process: "HDP", models: "GMR1200 · GMR1800" },
+        { process: "Si Etch", models: "GMR600 · GMR1200" },
+        { process: "Dielectric Etch", models: "GMR600 · GMR1200" },
+        { process: "Strip/Ash", models: "GMR1800" },
+      ] },
+      { series: "GHC", duty: "Harsh", rows: [
+        { process: "PECVD", models: "GHC1800L · GHC3000L" },
+        { process: "LPCVD", models: "GHC1800T · GHC3000T" },
+        { process: "ALD", models: "GHC6000L" },
+        { process: "WCVD", models: "GHC1800L · GHC3000L" },
+      ] },
+      { series: "GHR", duty: "High H₂", rows: [
+        { process: "MOCVD", models: "GHR600 · GHR600N" },
+        { process: "Si EPI", models: "GHR700" },
+        { process: "SiC EPI", models: "GHR600" },
+      ] },
+      { series: "GS", duty: "Solar", rows: [
+        { process: "PECVD", models: "GS1800H · GS6000H" },
+        { process: "LPCVD", models: "GS1800H" },
+        { process: "ALD", models: "GS6000H" },
+      ] },
+    ],
+    assignNote: "Model suffix: T high temperature · L low temperature · N nickel alloy. See the model naming rules in «Catalog».",
+    sealTitle: "Shaft Sealing Technology",
+    sealSub: "All Grand Hitek dry pump series offer the following shaft sealing performance.",
+    seals: [
+      { title: "Labyrinth Design", en: "Labyrinth Design", points: [
+        "Triple sealing that layers mechanical seals, double-lip seals and nitrogen seals.",
+        "Excellent sealing performance and long service life.",
+        "Built-in nitrogen purge keeps the gear and bearing area clean, preventing process gas erosion.",
+      ] },
+      { title: "Double End Shaft Support", en: "Double End Shaft Support", points: [
+        "Supporting the rotor at both ends reduces vibration and improves start-up reliability.",
+        "Suitable for harsh processes.",
+      ] },
+      { title: "Bearing & Lubrication", en: "Bearing & Lubrication", points: [
+        "High-speed ceramic ball bearings for long service life.",
+        "Perfluorinated lubricant with high thermal stability for harsh processes.",
+      ] },
+    ],
+    specs: [
+      { value: "IE4 motor", label: "Low energy consumption, up to 93% efficiency · dual cooling combining self-cooling and water cooling" },
+    ],
+  },
+  zh: {
+    mapTitle: "真空系统一览",
+    mapSub: "真空是核心工艺的基础。Grand Hitek产品线覆盖真空系统的关键环节，从真空获得到尾气处理。",
+    flow: [
+      { name: "工艺设备", note: "腔体" },
+      { name: "高真空阀" },
+      { name: "磁悬浮分子泵", note: "高真空" },
+      { name: "前级阀" },
+      { name: "干式真空泵", note: "前级泵" },
+      { name: "尾气处理设备", note: "Scrubber" },
+      { name: "排放口" },
+    ],
+    chiller: { name: "冷水机", note: "" },
+    flowNote: "真空系统的基本构成（工艺设备 → 排放口）。",
+    stagesTitle: "产品线构成",
+    stages: [
+      { title: "真空获得", items: ["干式真空泵", "分子泵", "一体机"] },
+      { title: "真空维持", items: ["真空阀", "CMS", "二次配管"] },
+      { title: "尾气处理", items: ["尾气处理设备(Scrubber)"] },
+      { title: "温度控制 · 部件", items: ["冷水机", "加热套", "密封圈"] },
+    ],
+    assignTitle: "各工艺指定型号",
+    assignSub: "Grand Hitek为各工艺指定的系列与型号。实际选型需确认工艺气体、副产物及抽速条件后确定。",
+    assignCols: { series: "系列", duty: "工况等级", process: "工艺", models: "指定型号" },
+    assign: [
+      { series: "GLR", duty: "Light", rows: [
+        { process: "Load Lock", models: "GLR120 · GLR600" },
+        { process: "Transfer", models: "GLR120 · GLR600" },
+        { process: "PVD", models: "GLR600 · GLR1200" },
+      ] },
+      { series: "GMR", duty: "Medium", rows: [
+        { process: "IMP", models: "GMR200" },
+        { process: "HDP", models: "GMR1200 · GMR1800" },
+        { process: "Si Etch", models: "GMR600 · GMR1200" },
+        { process: "Dielectric Etch", models: "GMR600 · GMR1200" },
+        { process: "Strip/Ash", models: "GMR1800" },
+      ] },
+      { series: "GHC", duty: "Harsh", rows: [
+        { process: "PECVD", models: "GHC1800L · GHC3000L" },
+        { process: "LPCVD", models: "GHC1800T · GHC3000T" },
+        { process: "ALD", models: "GHC6000L" },
+        { process: "WCVD", models: "GHC1800L · GHC3000L" },
+      ] },
+      { series: "GHR", duty: "High H₂", rows: [
+        { process: "MOCVD", models: "GHR600 · GHR600N" },
+        { process: "Si EPI", models: "GHR700" },
+        { process: "SiC EPI", models: "GHR600" },
+      ] },
+      { series: "GS", duty: "Solar", rows: [
+        { process: "PECVD", models: "GS1800H · GS6000H" },
+        { process: "LPCVD", models: "GS1800H" },
+        { process: "ALD", models: "GS6000H" },
+      ] },
+    ],
+    assignNote: "型号末尾字母：T 高温 · L 低温 · N 镍合金。读法请参考«型号目录»中的命名规则。",
+    sealTitle: "轴封技术",
+    sealSub: "Grand Hitek干式泵全系列在轴封技术上具备以下性能。",
+    seals: [
+      { title: "迷宫式设计", en: "Labyrinth Design", points: [
+        "机械密封、双唇密封与氮气密封叠加，形成三重密封。",
+        "密封性能优异，寿命长。",
+        "内置氮气吹扫保持齿轮与轴承周围清洁，防止工艺气体侵蚀。",
+      ] },
+      { title: "两端轴支撑", en: "Double End Shaft Support", points: [
+        "转子两端支撑，降低振动，提高启动可靠性。",
+        "适用于严苛工艺。",
+      ] },
+      { title: "轴承 · 润滑", en: "Bearing & Lubrication", points: [
+        "采用高速陶瓷球轴承，寿命长。",
+        "采用热稳定性高的全氟润滑油，适应严苛工艺。",
+      ] },
+    ],
+    specs: [
+      { value: "IE4电机", label: "能耗低，效率最高93% · 自冷与水冷相结合的双重冷却" },
+    ],
+  },
+  ja: {
+    mapTitle: "真空システムの全体像",
+    mapSub: "コアプロセスの基盤は真空です。Grand Hitekのラインアップは、真空の形成から排ガス処理まで、真空システムの主要段階をカバーします。",
+    flow: [
+      { name: "プロセス装置", note: "チャンバー" },
+      { name: "高真空バルブ" },
+      { name: "磁気浮上型分子ポンプ", note: "高真空" },
+      { name: "フォアラインバルブ" },
+      { name: "ドライ真空ポンプ", note: "フォアラインポンプ" },
+      { name: "排ガス処理装置", note: "スクラバー" },
+      { name: "排出口" },
+    ],
+    chiller: { name: "チラー", note: "" },
+    flowNote: "真空システムの基本構成です（プロセス装置 → 排出口）。",
+    stagesTitle: "ラインアップ構成",
+    stages: [
+      { title: "真空形成", items: ["ドライ真空ポンプ", "分子ポンプ", "一体型システム"] },
+      { title: "真空維持", items: ["真空バルブ", "CMS", "二次配管"] },
+      { title: "排ガス処理", items: ["スクラバー"] },
+      { title: "温度制御 · 部品", items: ["チラー", "ヒーティングジャケット", "シーリングリング"] },
+    ],
+    assignTitle: "プロセス別指定モデル",
+    assignSub: "Grand Hitekがプロセスごとに指定したシリーズとモデルです。実際の選定は、プロセスガス・副生成物・排気量の条件を確認したうえで確定します。",
+    assignCols: { series: "シリーズ", duty: "プロセス等級", process: "プロセス", models: "指定モデル" },
+    assign: [
+      { series: "GLR", duty: "Light", rows: [
+        { process: "Load Lock", models: "GLR120 · GLR600" },
+        { process: "Transfer", models: "GLR120 · GLR600" },
+        { process: "PVD", models: "GLR600 · GLR1200" },
+      ] },
+      { series: "GMR", duty: "Medium", rows: [
+        { process: "IMP", models: "GMR200" },
+        { process: "HDP", models: "GMR1200 · GMR1800" },
+        { process: "Si Etch", models: "GMR600 · GMR1200" },
+        { process: "Dielectric Etch", models: "GMR600 · GMR1200" },
+        { process: "Strip/Ash", models: "GMR1800" },
+      ] },
+      { series: "GHC", duty: "Harsh", rows: [
+        { process: "PECVD", models: "GHC1800L · GHC3000L" },
+        { process: "LPCVD", models: "GHC1800T · GHC3000T" },
+        { process: "ALD", models: "GHC6000L" },
+        { process: "WCVD", models: "GHC1800L · GHC3000L" },
+      ] },
+      { series: "GHR", duty: "High H₂", rows: [
+        { process: "MOCVD", models: "GHR600 · GHR600N" },
+        { process: "Si EPI", models: "GHR700" },
+        { process: "SiC EPI", models: "GHR600" },
+      ] },
+      { series: "GS", duty: "Solar", rows: [
+        { process: "PECVD", models: "GS1800H · GS6000H" },
+        { process: "LPCVD", models: "GS1800H" },
+        { process: "ALD", models: "GS6000H" },
+      ] },
+    ],
+    assignNote: "モデル名末尾の文字：T 高温 · L 低温 · N ニッケル合金。読み方は«カタログ»のモデル名規則をご参照ください。",
+    sealTitle: "軸シール技術",
+    sealSub: "Grand Hitekドライポンプの全シリーズは、軸シール技術において次の性能を備えています。",
+    seals: [
+      { title: "ラビリンス設計", en: "Labyrinth Design", points: [
+        "メカニカルシール・ダブルリップシール・窒素シールを重ねた三重シールです。",
+        "シール性能に優れ、長寿命です。",
+        "内蔵の窒素パージがギア・ベアリング周辺を清浄に保ち、プロセスガスによる侵食を防ぎます。",
+      ] },
+      { title: "両端軸支持", en: "Double End Shaft Support", points: [
+        "ローターを両端で支えて振動を抑え、起動の信頼性を高めます。",
+        "過酷なプロセスに適しています。",
+      ] },
+      { title: "ベアリング · 潤滑", en: "Bearing & Lubrication", points: [
+        "高速セラミックボールベアリングで長寿命です。",
+        "熱安定性の高いパーフルオロ系潤滑油を使用し、過酷なプロセスに対応します。",
+      ] },
+    ],
+    specs: [
+      { value: "IE4モーター", label: "低エネルギー消費・効率最大93% · 自己冷却と水冷を併用する二重冷却" },
+    ],
+  },
 };
 
 // [홈페이지] 应用领域 — 산업별 응용 페이지(lingyuList/…)와 홈 «适配工艺». 이미지: site/images/applications.
@@ -1124,7 +1458,7 @@ const COPY: L4<Copy> = {
     ],
     rdTitle: "R&D 역량",
     rdItems: [
-      { title: "R&D 인력", points: ["R&D 인력 100명 이상 (전체 인력의 16%)", "박사 · 부교수급 4명", "깊은 산업 배경과 개발 경험"] },
+      { title: "R&D 인력", points: ["R&D 인력 150명 이상 (전체 인력의 25% 이상)", "박사 · 부교수급 4명", "깊은 산업 배경과 개발 경험"] },
       { title: "3대 R&D 거점", points: ["베이징 — 드라이 펌프", "상하이 — 통합 장비", "시안 — 분자 펌프"] },
       { title: "기술 플랫폼", points: ["진공 원리 기반 합리적 설계", "시험 기술 플랫폼", "시뮬레이션 플랫폼", "배기속도 시뮬레이션"] },
       { title: "IPD 통합 제품 개발", points: ["시장 수요 기반 혁신", "명확한 제품 로드맵", "안정적인 제품 성능 확보", "개발 주기 단축 · 출시 가속"] },
@@ -1861,7 +2195,7 @@ const COPY: L4<Copy> = {
     ],
     rdTitle: "R&D Capabilities",
     rdItems: [
-      { title: "R&D team", points: ["100+ R&D staff (16% of the workforce)", "4 doctors and associate professors", "Deep industry background and development experience"] },
+      { title: "R&D team", points: ["150+ R&D staff (25%+ of the workforce)", "4 doctors and associate professors", "Deep industry background and development experience"] },
       { title: "Three R&D bases", points: ["Beijing — dry pumps", "Shanghai — integrated machines", "Xi'an — molecular pumps"] },
       { title: "Technology platform", points: ["Rational design based on vacuum principles", "Testing technology platform", "Simulation platform", "Pumping speed simulation"] },
       { title: "IPD integrated product development", points: ["Innovation driven by market demand", "Clear product roadmap", "Stable product performance", "Shorter development cycles and faster launches"] },
@@ -2598,7 +2932,7 @@ const COPY: L4<Copy> = {
     ],
     rdTitle: "研发能力",
     rdItems: [
-      { title: "研发团队", points: ["研发人员100人以上（占员工总数16%）", "博士及副教授4名", "深厚的行业背景与开发经验"] },
+      { title: "研发团队", points: ["研发人员150人以上（占员工总数25%以上）", "博士及副教授4名", "深厚的行业背景与开发经验"] },
       { title: "三大研发基地", points: ["北京 — 干泵", "上海 — 一体机", "西安 — 分子泵"] },
       { title: "技术平台", points: ["基于真空原理的合理设计", "测试技术平台", "仿真平台", "抽速仿真"] },
       { title: "IPD集成产品开发", points: ["基于市场需求的创新", "清晰的产品路线图", "确保产品性能稳定", "缩短开发周期、加快上市节奏"] },
@@ -3335,7 +3669,7 @@ const COPY: L4<Copy> = {
     ],
     rdTitle: "R&D体制",
     rdItems: [
-      { title: "R&Dチーム", points: ["R&D人員100名以上（全従業員の16%）", "博士・准教授クラス4名", "深い業界知見と開発経験"] },
+      { title: "R&Dチーム", points: ["R&D人員150名以上（全従業員の25%以上）", "博士・准教授クラス4名", "深い業界知見と開発経験"] },
       { title: "3大R&D拠点", points: ["北京 — ドライポンプ", "上海 — 統合装置", "西安 — 分子ポンプ"] },
       { title: "技術プラットフォーム", points: ["真空原理に基づく合理的設計", "試験技術プラットフォーム", "シミュレーションプラットフォーム", "排気速度シミュレーション"] },
       { title: "IPD統合製品開発", points: ["市場ニーズに基づくイノベーション", "明確な製品ロードマップ", "安定した製品性能の確保", "開発期間の短縮・製品投入の加速"] },
@@ -3385,6 +3719,7 @@ function Bar({ value, max, highlight, label, display, wide }: { value: number; m
 
 export default function GrandhitekSection({ locale }: { locale: Locale }) {
   const c = COPY[locale];
+  const ex = ENRICH[locale];
   const faqs = FAQ_GRANDHITEK[locale];
   const inquiryHref = `/contact?lang=${locale}&type=inquiry&category=${SLUG}`;
   const quoteHref = `/contact?lang=${locale}&type=quote&category=${SLUG}`;
@@ -3539,6 +3874,50 @@ export default function GrandhitekSection({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      {/* ══ SYSTEM MAP (2026-12-04 보강) ══ */}
+      {ex && (
+        <section id="system-map" className="scroll-mt-20 bg-white border-b border-slate-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <SectionHead title={ex.mapTitle} sub={ex.mapSub} />
+            <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+              {ex.flow.map((f, i) => (
+                <li
+                  key={f.name}
+                  className={`relative rounded-xl px-3 py-4 text-center min-w-0 ${
+                    f.ours ? "bg-[var(--primary)] text-white" : "bg-[var(--bg-alt)] text-slate-700 border border-slate-200"
+                  }`}
+                >
+                  <span className={`block text-[11px] tabular-nums mb-1 ${f.ours ? "text-white/70" : "text-slate-400"}`}>{i + 1}</span>
+                  <span className="block text-sm font-bold leading-snug">{f.name}</span>
+                  {f.note && <span className={`block text-[11px] mt-1 ${f.ours ? "text-white/80" : "text-slate-500"}`}>{f.note}</span>}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-alt)] border border-slate-200 text-slate-700 px-4 py-2.5 text-sm font-bold">
+                {ex.chiller.name}
+              </span>
+              {ex.chiller.note && <span className="text-xs text-slate-500">{ex.chiller.note}</span>}
+            </div>
+            <p className="text-xs text-slate-500 mt-3">{ex.flowNote}</p>
+
+            <h3 className="text-lg font-black text-slate-900 mt-10 mb-4">{ex.stagesTitle}</h3>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {ex.stages.map((st) => (
+                <div key={st.title} className="border border-slate-200 rounded-xl p-4 min-w-0">
+                  <p className="text-sm font-bold text-[var(--primary)] mb-2">{st.title}</p>
+                  <ul className="space-y-1">
+                    {st.items.map((it) => (
+                      <li key={it} className="text-xs text-slate-600">{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ══ DRY PUMPS ══ */}
       <section id="dry-pumps" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
@@ -3723,6 +4102,37 @@ export default function GrandhitekSection({ locale }: { locale: Locale }) {
               )}
             </div>
           ))}
+
+          {ex && (
+            <div id="process-models" className="mt-12 scroll-mt-20">
+              <h3 className="text-lg font-black text-slate-900 mb-1">{ex.assignTitle}</h3>
+              <p className="text-sm text-slate-500 mb-4 leading-relaxed">{ex.assignSub}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {ex.assign.map((g) => (
+                  <div key={g.series} className="border border-slate-200 rounded-xl overflow-hidden min-w-0">
+                    <div className="flex items-baseline justify-between bg-[var(--bg-alt)] px-4 py-2.5 border-b border-slate-200">
+                      <span className="text-base font-black text-[var(--primary)]">{g.series}</span>
+                      <span className="text-[11px] font-semibold text-slate-500">{g.duty}</span>
+                    </div>
+                    <table className="w-full text-xs">
+                      <thead className="sr-only">
+                        <tr><th>{ex.assignCols.process}</th><th>{ex.assignCols.models}</th></tr>
+                      </thead>
+                      <tbody>
+                        {g.rows.map((r) => (
+                          <tr key={r.process} className="border-b border-slate-100 last:border-0">
+                            <th scope="row" className="text-left font-semibold text-slate-700 px-4 py-2 w-2/5">{r.process}</th>
+                            <td className="text-slate-600 px-4 py-2 tabular-nums">{r.models}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-slate-500 mt-3">{ex.assignNote}</p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -3938,6 +4348,31 @@ export default function GrandhitekSection({ locale }: { locale: Locale }) {
             ))}
           </div>
 
+          {ex && (
+            <div className="mt-12">
+              <h3 className="text-lg font-black text-slate-900 mb-1">{ex.sealTitle}</h3>
+              <p className="text-sm text-slate-500 mb-4 leading-relaxed">{ex.sealSub}</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {ex.seals.map((sl, i) => (
+                  <div key={sl.title} className="border border-slate-200 rounded-xl p-5 min-w-0">
+                    <p className="text-[11px] font-semibold text-[var(--accent)] tabular-nums mb-1">0{i + 1} · {sl.en}</p>
+                    <h4 className="text-base font-bold text-slate-900 mb-3">{sl.title}</h4>
+                    <ul className="space-y-2">
+                      {sl.points.map((pt) => (
+                        <li key={pt} className="text-xs text-slate-600 leading-relaxed pl-3 border-l-2 border-slate-200">{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {ex.specs.map((sp) => (
+                <p key={sp.value} className="mt-4 text-sm text-slate-700 bg-[var(--bg-alt)] rounded-xl px-4 py-3">
+                  <span className="font-bold text-[var(--primary)] mr-2">{sp.value}</span>
+                  {sp.label}
+                </p>
+              ))}
+            </div>
+          )}
           <h3 className="text-lg font-black text-slate-900 mt-12 mb-4">{c.challengeTitle}</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {c.challenges.map((ch) => (
