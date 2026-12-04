@@ -30,7 +30,7 @@ export const FAQ_GRANDHITEK: Record<GrandhitekLocale, GrandhitekFaq[]> = {
     },
     {
       q: "어떤 인증과 자격을 보유하고 있나요?",
-      a: "제품은 SEMI S2-0724·S6-0618·S8-0218·S22·F47-0706, ETL·UL·CE, ISO 9001:2015·ISO 14001:2015·ISO 45001:2018·ISO 27001·GB/T 29490 인증을 보유하고 있습니다. 회사는 국가급 전정특신 '작은 거인(小巨人)' 기업, 고신기술기업으로 지정됐으며 2015년 이후 누적 등록 특허는 220건 이상입니다.",
+      a: "제품은 SEMI S2-0724·S6-0618·S8-0218·S22·F47-0706, ETL·UL·CE, ISO 9001:2015·ISO 14001:2015·ISO 45001:2018 인증을 보유하고 있습니다. 회사는 ISO 27001·GB/T 29490 체계 인증을 갖췄고, 국가급 전정특신 '작은 거인(小巨人)' 기업, 고신기술기업으로 지정됐으며 2015년 이후 누적 등록 특허는 220건 이상입니다.",
     },
     {
       q: "GMR 시리즈의 에너지 절감 효과는 어느 정도인가요?",
@@ -68,7 +68,7 @@ export const FAQ_GRANDHITEK: Record<GrandhitekLocale, GrandhitekFaq[]> = {
     },
     {
       q: "What certifications and qualifications does Grand Hitek hold?",
-      a: "The pumps hold SEMI S2-0724, S6-0618, S8-0218, S22 and F47-0706; ETL, UL and CE; and ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, ISO 27001 and GB/T 29490. The company is a national-level specialized and sophisticated 'Little Giant' enterprise and a certified high-tech enterprise, with 220+ authorized patents since 2015.",
+      a: "The pumps hold SEMI S2-0724, S6-0618, S8-0218, S22 and F47-0706; ETL, UL and CE; and ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018. The company holds ISO 27001 and GB/T 29490 management system certifications and is a national-level specialized and sophisticated 'Little Giant' enterprise and a certified high-tech enterprise, with 220+ authorized patents since 2015.",
     },
     {
       q: "How much energy does the GMR series save?",
@@ -106,7 +106,7 @@ export const FAQ_GRANDHITEK: Record<GrandhitekLocale, GrandhitekFaq[]> = {
     },
     {
       q: "具备哪些认证与资质？",
-      a: "产品具备SEMI S2-0724、S6-0618、S8-0218、S22、F47-0706，ETL、UL、CE，以及ISO 9001:2015、ISO 14001:2015、ISO 45001:2018、ISO 27001、GB/T 29490认证。公司为国家级专精特新“小巨人”企业、高新技术企业，自2015年以来累计取得授权专利220项以上。",
+      a: "产品具备SEMI S2-0724、S6-0618、S8-0218、S22、F47-0706，ETL、UL、CE，以及ISO 9001:2015、ISO 14001:2015、ISO 45001:2018认证。公司通过ISO 27001、GB/T 29490体系认证，为国家级专精特新“小巨人”企业、高新技术企业，自2015年以来累计取得授权专利220项以上。",
     },
     {
       q: "GMR系列节能效果如何？",
@@ -144,7 +144,7 @@ export const FAQ_GRANDHITEK: Record<GrandhitekLocale, GrandhitekFaq[]> = {
     },
     {
       q: "どのような認証・資格を取得していますか？",
-      a: "製品はSEMI S2-0724・S6-0618・S8-0218・S22・F47-0706、ETL・UL・CE、ISO 9001:2015・ISO 14001:2015・ISO 45001:2018・ISO 27001・GB/T 29490を取得しています。会社は国家級「専精特新『小巨人』」企業、ハイテク企業に認定されており、2015年以降の累計登録特許は220件以上です。",
+      a: "製品はSEMI S2-0724・S6-0618・S8-0218・S22・F47-0706、ETL・UL・CE、ISO 9001:2015・ISO 14001:2015・ISO 45001:2018を取得しています。会社はISO 27001・GB/T 29490のシステム認証を取得し、国家級「専精特新『小巨人』」企業、ハイテク企業に認定されており、2015年以降の累計登録特許は220件以上です。",
     },
     {
       q: "GMRシリーズの省エネ効果はどの程度ですか？",
