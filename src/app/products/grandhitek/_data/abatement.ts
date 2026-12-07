@@ -110,7 +110,7 @@ const KO: PageCopy = {
       items: [
         { title: "통합 진공 시스템", body: "Alioth·Phecda는 진공 펌프와 배가스 처리를 한 프레임에 묶은 기종입니다.", img: { src: `${IMG}/system-phecda.webp`, w: 313, h: 311 }, page: "system" },
         { title: "드라이 진공 펌프", body: "스크러버 앞단에서 공정 가스를 배기하는 드라이 펌프 시리즈의 사양표입니다.", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
-        { title: "칠러 GLC", body: "식각·CVD·ALD 장비의 온도를 맞추는 다섯 모델입니다.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "칠러 GLC", body: "식각·CVD·ALD 장비의 온도를 맞추는 다섯 모델입니다.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
       alt: true,
     },
@@ -232,7 +232,7 @@ const EN: PageCopy = {
       items: [
         { title: "Integrated vacuum systems", body: "Alioth and Phecda put vacuum pumps and abatement in one frame.", img: { src: `${IMG}/system-phecda.webp`, w: 313, h: 311 }, page: "system" },
         { title: "Dry vacuum pumps", body: "Specification tables for the dry pumps that exhaust process gas ahead of the scrubber.", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
-        { title: "GLC chillers", body: "Five models that hold etch, CVD and ALD tools at temperature.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "GLC chillers", body: "Five models that hold etch, CVD and ALD tools at temperature.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
       alt: true,
     },

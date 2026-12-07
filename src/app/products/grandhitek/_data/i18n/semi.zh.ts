@@ -50,7 +50,7 @@ export const SEMI_ZH: PageCopy = {
       items: [
         { title: "集成真空系统", body: "把泵与尾气处理组合在一起的平台，例如用于 WCVD 和 PECVD 的 Alioth，或用于扩散、外延和 MOCVD 的 Phecda。", img: { src: `${IMG}/system-alioth.webp`, w: 465, h: 437 }, page: "system" },
         { title: "尾气处理设备 GLS", body: "共四种路线，其中燃烧水洗式对应氢气工序，等离子水洗式用来分解 PFC。", img: { src: `${IMG}/gls-burn.webp`, w: 339, h: 368 }, page: "abatement" },
-        { title: "温控机 GLC", body: "五个型号，从 HBM 刻蚀用的超低温型，到 CVD、ALD 用的高温型。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "温控机 GLC", body: "五个型号，从 HBM 刻蚀用的超低温型，到 CVD、ALD 用的高温型。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
     },
     { kind: "slot", name: "industries" },

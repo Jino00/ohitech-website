@@ -69,7 +69,7 @@ export const BATTERY_JA: PageCopy = {
       id: "related",
       title: "関連ページ",
       items: [
-        { title: "ドライポンプ仕様表", body: "GTとGLRの全モデルの電力・重量・騒音・寸法を1か所で確認できます。", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "ドライポンプ仕様表", body: "GTとGLRの全モデルの電力・重量・騒音・寸法を1か所で確認できます。", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
         { title: "太陽光", body: "GTも使われる、結晶引き上げ・セル・モジュール工程のポンプ選定です。", img: { src: `${IMG}/industry-solar.webp`, w: 800, h: 400 }, page: "solar" },
         { title: "技術", body: "ポンプの構造、シール、温度制御、省エネのデータをまとめています。", img: { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 }, page: "tech" },
       ],

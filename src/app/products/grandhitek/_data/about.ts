@@ -5,7 +5,7 @@ import { ABOUT_JA } from "./i18n/about.ja";
 /*
  * /products/grandhitek/about — 대표 검색어 «Grand Hitek(그랜드하이텍, 通嘉科技)».
  * 옛 쪽의 회사 소개·연혁·거점·R&D·인증·자격을 옮기고(유지보수·오버홀 줄은 계약 ③로 뺌), 숫자 표(출처·시점 병기)를 더했다.
- * 숫자: 12-07 재수집 소개·자격·연혁 페이지(content-inventory §11). 등록자본은 중·영 불일치(#1)라 싣지 않는다.
+ * 숫자: 12-07 재수집 소개·자격·연혁 페이지(content-inventory §11). 등록자본은 중·영 불일치(#1) — 중문 홈·소개 20000万元(2억 위안) 채택(영문 honors 31.5 million yuan보다 큰 값, Jino 12-07 22:51).
  * FAQ: 옛 6번(인증·자격 — 특허 270+로) + 새 2문항.
  */
 
@@ -31,6 +31,7 @@ const KO: PageCopy = {
         ["설립", "2012년 · 베이징 경제기술개발구(이좡)", "회사 소개"],
         ["임직원", "600명 이상(R&D 150명 이상, 약 25%)", "회사 소개"],
         ["공장 면적", "60,000㎡ 이상", "회사 소개 · 생산기지"],
+        ["등록 자본", "2억 위안(20,000만 위안)", "회사 홈페이지"],
         ["등록 특허", "270건 이상(발명 특허 80건 이상)", "2015년 이후 누적"],
         ["누적 출하", "35,000대 이상(반도체 5,000대 이상)", "회사 소개"],
         ["최장 안정 운전", "30,000시간 이상", "회사 소개"],
@@ -91,6 +92,7 @@ const EN: PageCopy = {
         ["Founded", "2012 · Beijing Economic-Technological Development Area (Yizhuang)", "Company profile"],
         ["Employees", "600+ (150+ in R&D, about 25%)", "Company profile"],
         ["Factory floor area", "60,000㎡+", "Company profile · production sites"],
+        ["Registered capital", "RMB 200 million (20,000 × 10,000 yuan)", "Company website"],
         ["Granted patents", "270+ (80+ invention patents)", "Cumulative since 2015"],
         ["Units shipped", "35,000+ (5,000+ for semiconductor)", "Company profile"],
         ["Longest stable run", "30,000+ hours", "Company profile"],

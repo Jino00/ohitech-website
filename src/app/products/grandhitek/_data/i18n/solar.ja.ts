@@ -52,7 +52,7 @@ export const SOLAR_JA: PageCopy = {
       items: [
         { title: "統合システム Mizar", body: "ブースターGMB6000の下にGS3000を積み重ねたポンプセットで、HJT PECVD a-SiとALDに推奨されます。", img: { src: `${IMG}/system-mizar.webp`, w: 458, h: 560 }, page: "system" },
         { title: "分子ポンプ GTP-G", body: "グリース潤滑型のGTP-G1400・G2400は、太陽電池の製造やITOガラスの工程で使われます。", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 }, page: "molecular" },
-        { title: "スクリューポンプ GT", body: "結晶引き上げ、真空コーティング、電池製造向けのスクリュー型ドライポンプです。", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "スクリューポンプ GT", body: "結晶引き上げ、真空コーティング、電池製造向けのスクリュー型ドライポンプです。", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
       ],
     },
     { kind: "slot", name: "industries" },

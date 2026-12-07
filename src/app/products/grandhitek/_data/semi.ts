@@ -58,7 +58,7 @@ const KO: PageCopy = {
       items: [
         { title: "통합 진공 시스템", body: "WCVD·PECVD용 Alioth, 확산·에피·MOCVD용 Phecda처럼 펌프와 배가스 처리를 묶은 기종이 있습니다.", img: { src: `${IMG}/system-alioth.webp`, w: 465, h: 437 }, page: "system" },
         { title: "배가스 처리 장치 GLS", body: "수소 공정용 연소식, PFC 분해용 플라즈마식 등 네 가지 방식의 스크러버입니다.", img: { src: `${IMG}/gls-burn.webp`, w: 339, h: 368 }, page: "abatement" },
-        { title: "칠러 GLC", body: "HBM 식각용 초저온부터 고온 CVD·ALD용까지 다섯 모델이 있습니다.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "칠러 GLC", body: "HBM 식각용 초저온부터 고온 CVD·ALD용까지 다섯 모델이 있습니다.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
     },
     { kind: "slot", name: "industries" },
@@ -128,7 +128,7 @@ const EN: PageCopy = {
       items: [
         { title: "Integrated vacuum systems", body: "Platforms that pair pumps with abatement, such as Alioth for WCVD and PECVD or Phecda for diffusion, epitaxy and MOCVD.", img: { src: `${IMG}/system-alioth.webp`, w: 465, h: 437 }, page: "system" },
         { title: "GLS abatement systems", body: "Scrubbers in four routes, including burn-wet for hydrogen steps and plasma-wet for breaking down PFCs.", img: { src: `${IMG}/gls-burn.webp`, w: 339, h: 368 }, page: "abatement" },
-        { title: "GLC chillers", body: "Five models, from an ultra-low-temperature unit for HBM etch to a high-temperature unit for CVD and ALD.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "GLC chillers", body: "Five models, from an ultra-low-temperature unit for HBM etch to a high-temperature unit for CVD and ALD.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
     },
     { kind: "slot", name: "industries" },

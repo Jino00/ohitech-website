@@ -102,7 +102,7 @@ export const ABATEMENT_JA: PageCopy = {
       items: [
         { title: "統合真空システム", body: "AliothとPhecdaは、真空ポンプと排ガス処理装置を一つのフレームにまとめた機種です。", img: { src: `${IMG}/system-phecda.webp`, w: 313, h: 311 }, page: "system" },
         { title: "ドライ真空ポンプ", body: "スクラバーの手前でプロセスガスを排気するドライポンプの仕様表です。", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
-        { title: "チラー GLC", body: "エッチング・CVD・ALD装置の温度を保つ5モデルです。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "チラー GLC", body: "エッチング・CVD・ALD装置の温度を保つ5モデルです。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
       alt: true,
     },

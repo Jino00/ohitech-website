@@ -43,7 +43,7 @@ export const DISPLAY_ZH: PageCopy = {
       title: "与泵一起评估的设备",
       items: [
         { title: "GTP 分子泵", body: "磁悬浮 GTP-M 用于显示和真空镀膜设备；脂润滑的 GTP-G1400、G2400 用于 ITO 玻璃和 LCD。", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 }, page: "molecular" },
-        { title: "温控机 GLC", body: "五个型号，面向半导体与显示生产中的刻蚀、CVD、扩散和 ALD 工序。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "温控机 GLC", body: "五个型号，面向半导体与显示生产中的刻蚀、CVD、扩散和 ALD 工序。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "干泵规格表", body: "GHC 与 GLR 全部型号的抽速、极限真空、功率和尺寸，在一处就能比较。", img: { src: `${IMG}/glr.webp`, w: 640, h: 621 }, page: "dry", hash: "specs" },
       ],
     },

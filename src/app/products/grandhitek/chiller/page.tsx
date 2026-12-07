@@ -28,7 +28,7 @@ export default async function ChillerPage({ searchParams }: { searchParams: SP }
     items: GLC_MODELS.map((m) => ({ name: `Grand Hitek ${m.model}`, description: `${m.range} · ${m.capacity}`, url: `${url}#specs`, image: `${BASE_URL}${IMG}/glc.webp` })),
   };
   return (
-    <Shell locale={locale} page="chiller" copy={copy} jsonLd={ghJsonLd("chiller", locale, copy, list)} heroImg={{ src: `${IMG}/glc.webp`, w: 640, h: 640, alt: "Grand Hitek GLC" }}>
+    <Shell locale={locale} page="chiller" copy={copy} jsonLd={ghJsonLd("chiller", locale, copy, list)} heroImg={{ src: `${IMG}/glc.webp`, w: 1200, h: 1200, alt: "Grand Hitek GLC" }}>
       <Blocks
         locale={locale}
         blocks={copy.blocks}

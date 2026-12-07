@@ -87,7 +87,7 @@ export const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade
     models: ["GT200S", "GT300S", "GT850S", "GT1800S", "GT3000S", "GT5000S"],
     speed: "200 – 4,500 m³/h",
     best: null,
-    img: { src: `${IMG}/gt.webp`, w: 640, h: 480 },
+    img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 },
   },
 ];
 
@@ -126,7 +126,7 @@ export const SYSTEMS: { id: string; name: string; zh: string; img: Img }[] = [
 
 // [홈페이지] 分子泵 — N₂ 抽速
 export const MOLECULAR: { id: string; models: string; speed: string; img: Img }[] = [
-  { id: "gtp-m", models: "GTP-M2201 · GTP-M3400 · GTP-M4500", speed: "N₂ 1,850 – 4,000 L/s", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 } },
+  { id: "gtp-m", models: "GTP-M2201 · GTP-M3400 · GTP-M4500", speed: "N₂ 1,850 – 4,300 L/s", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 } },
   { id: "gtp-g", models: "GTP-G300 · G800 · G1400 · G2400 · GTP-L4400", speed: "N₂ 300 – 4,200 L/s", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 } },
   { id: "gtp-h", models: "GTP-H80 · GTP-H80D", speed: "N₂ 90 L/s", img: { src: `${IMG}/gtp-h80.webp`, w: 373, h: 432 } },
 ];

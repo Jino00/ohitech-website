@@ -98,7 +98,7 @@ export const SYSTEM_ZH: PageCopy = {
       sub: "集成系统里用到的处理装置和温控机，也可以作为单独设备供货。",
       items: [
         { title: "尾气处理设备 GLS", body: "电加热、燃烧、等离子、催化复合四种路线的洗涤式处理装置，按工艺气体的种类来选。", img: { src: `${IMG}/gls-heat.webp`, w: 340, h: 368 }, page: "abatement" },
-        { title: "温控机 GLC", body: "-80 ℃ 到 +200 ℃ 共五个型号，小到装在腔体正下方的紧凑型，大到三通道型。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "温控机 GLC", body: "-80 ℃ 到 +200 ℃ 共五个型号，小到装在腔体正下方的紧凑型，大到三通道型。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "干式真空泵", body: "集成系统内部使用的 GHC、GS 等干泵系列规格表。", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
       ],
     },

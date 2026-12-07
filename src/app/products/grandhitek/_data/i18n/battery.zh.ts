@@ -69,7 +69,7 @@ export const BATTERY_ZH: PageCopy = {
       id: "related",
       title: "相关页面",
       items: [
-        { title: "干泵规格表", body: "GT 与 GLR 全部型号的功率、重量、噪音和尺寸，在一处就能看到。", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "干泵规格表", body: "GT 与 GLR 全部型号的功率、重量、噪音和尺寸，在一处就能看到。", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
         { title: "光伏", body: "拉晶、电池片和组件工序的选泵，其中同样用到 GT。", img: { src: `${IMG}/industry-solar.webp`, w: 800, h: 400 }, page: "solar" },
         { title: "技术", body: "泵的结构、密封、温度控制和节能数据。", img: { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 }, page: "tech" },
       ],

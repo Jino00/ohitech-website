@@ -106,7 +106,7 @@ const KO: PageCopy = {
       sub: "통합 시스템에 들어가는 처리 장치와 칠러는 단독 장비로도 공급합니다.",
       items: [
         { title: "배가스 처리 장치 GLS", body: "전기 가열·연소·플라즈마·촉매 복합 네 방식의 스크러버. 공정 가스 종류에 따라 방식을 고릅니다.", img: { src: `${IMG}/gls-heat.webp`, w: 340, h: 368 }, page: "abatement" },
-        { title: "칠러 GLC", body: "-80 ℃에서 +200 ℃까지 다섯 모델. 챔버 바로 아래 두는 소형부터 3채널형까지 있습니다.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "칠러 GLC", body: "-80 ℃에서 +200 ℃까지 다섯 모델. 챔버 바로 아래 두는 소형부터 3채널형까지 있습니다.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "드라이 진공 펌프", body: "통합 시스템 안에 들어가는 GHC·GS 등 드라이 펌프 시리즈의 사양표입니다.", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
       ],
     },
@@ -234,7 +234,7 @@ const EN: PageCopy = {
       sub: "The abatement units and chillers found inside integrated systems are also supplied as stand-alone equipment.",
       items: [
         { title: "GLS abatement systems", body: "Scrubbers in four routes — electric heat, burn, plasma and catalyst hybrid — chosen by the gases in your process.", img: { src: `${IMG}/gls-heat.webp`, w: 340, h: 368 }, page: "abatement" },
-        { title: "GLC chillers", body: "Five models from -80 ℃ to +200 ℃, from a compact unit that sits under the chamber to a three-channel type.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "GLC chillers", body: "Five models from -80 ℃ to +200 ℃, from a compact unit that sits under the chamber to a three-channel type.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "Dry vacuum pumps", body: "Specification tables for GHC, GS and the other dry pump series used inside the integrated systems.", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
       ],
     },

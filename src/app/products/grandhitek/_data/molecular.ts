@@ -5,7 +5,8 @@ import { MOLECULAR_JA } from "./i18n/molecular.ja";
 /*
  * /products/grandhitek/molecular-pump — 대표 검색어 «분자 펌프».
  * 사실: content-inventory §3(GTP-M 원리·공통 사양, GTP-G/L 표, GTP-H, 전용 전원).
- * 싣지 않음: GTP-M 모델별 사양표(병합 셀로 열↔모델 대응 확인 안 됨), N₂ 4,300 L/s(중·영 불일치 #4),
+ * N₂ 배기속도 상한: 중문 사양표 4,300 L/s 채택(영문표는 4,000까지 6개 값 — 큰 값이 유리, Jino 12-07 22:51). 모델별 대응은 확인 안 돼 범위로만 쓴다.
+ * 싣지 않음: GTP-M 모델별 사양표(병합 셀로 열↔모델 대응 확인 안 됨),
  *            전원의 적합 모델명(전원표 G2000/G4200 ↔ 목록 G2400/L4400 불일치).
  * 옛 쪽의 다섯째 산업 «LED·기타»는 여기 «다른 적용 분야» 구획으로 옮겼다(계약 ⑥).
  */
@@ -40,8 +41,8 @@ const KO: PageCopy = {
       sub: "용도에서 출발해 GTP 모델을 좁히는 OHI Tech 선정표입니다.",
       cols: ["용도", "먼저 볼 모델", "N₂ 배기속도", "고르는 이유"],
       rows: [
-        ["반도체 식각·PVD·HDP-CVD·이온주입", "GTP-M", "1,850 – 4,000 L/s", "비접촉 자기 베어링. 공정 가스 부하·목표 압력·플랜지에 맞춰 모델을 나눠 고릅니다."],
-        ["디스플레이·진공 코팅의 대형 챔버", "GTP-M · GTP-G2400", "2,050 – 4,000 L/s", "큰 배기속도가 필요하고 설치 각도가 자유로워야 할 때"],
+        ["반도체 식각·PVD·HDP-CVD·이온주입", "GTP-M", "1,850 – 4,300 L/s", "비접촉 자기 베어링. 공정 가스 부하·목표 압력·플랜지에 맞춰 모델을 나눠 고릅니다."],
+        ["디스플레이·진공 코팅의 대형 챔버", "GTP-M · GTP-G2400", "2,050 – 4,300 L/s", "큰 배기속도가 필요하고 설치 각도가 자유로워야 할 때"],
         ["광학 코팅·경질 코팅·범반도체 장비", "GTP-G800", "650 L/s", "중형 챔버용, 전단 펌프 4–10 L/s"],
         ["태양광 제조·ITO 유리·LCD·환경 시뮬레이션", "GTP-G1400 · GTP-G2400", "1,350 – 2,050 L/s", "임의 각도 설치, 그리스 윤활로 관리가 단순"],
         ["진공로·진공 소결·분진 섞인 가스", "GTP-L4400", "4,200 L/s", "분진이 섞인 가스도 배기 가능, 수직 ±5° 설치"],
@@ -89,7 +90,7 @@ const KO: PageCopy = {
     },
     {
       q: "GTP-M은 모델을 어떻게 고르나요?",
-      a: "GTP-M은 M2201·M3400·M4500 세 계열이 있고 흡기 플랜지는 VG200부터 ISO400F까지, N₂ 배기속도는 1,850–4,000 L/s 범위입니다. 공정 가스 부하, 목표 압력, 플랜지 규격에 따라 모델을 나눠 고르므로 OHI Tech가 조건을 확인한 뒤 모델과 사양을 안내합니다.",
+      a: "GTP-M은 M2201·M3400·M4500 세 계열이 있고 흡기 플랜지는 VG200부터 ISO400F까지, N₂ 배기속도는 1,850–4,300 L/s 범위입니다. 공정 가스 부하, 목표 압력, 플랜지 규격에 따라 모델을 나눠 고르므로 OHI Tech가 조건을 확인한 뒤 모델과 사양을 안내합니다.",
     },
   ],
 };
@@ -124,8 +125,8 @@ const EN: PageCopy = {
       sub: "OHI Tech's selection table: start from the application and narrow down to a GTP model.",
       cols: ["Application", "Model to check first", "N₂ pumping speed", "Why it fits"],
       rows: [
-        ["Semiconductor etch, PVD, HDP-CVD and implant", "GTP-M", "1,850 – 4,000 L/s", "Contact-free magnetic bearings; the model is chosen by gas load, target pressure and flange."],
-        ["Large display and vacuum-coating chambers", "GTP-M · GTP-G2400", "2,050 – 4,000 L/s", "When you need high speed and freedom in mounting angle"],
+        ["Semiconductor etch, PVD, HDP-CVD and implant", "GTP-M", "1,850 – 4,300 L/s", "Contact-free magnetic bearings; the model is chosen by gas load, target pressure and flange."],
+        ["Large display and vacuum-coating chambers", "GTP-M · GTP-G2400", "2,050 – 4,300 L/s", "When you need high speed and freedom in mounting angle"],
         ["Optical and hard coating, pan-semiconductor tools", "GTP-G800", "650 L/s", "Mid-size chambers; 4–10 L/s backing pump"],
         ["Solar manufacturing, ITO glass, LCD, environmental test", "GTP-G1400 · GTP-G2400", "1,350 – 2,050 L/s", "Any-angle mounting; grease lubrication keeps upkeep simple"],
         ["Vacuum furnaces, sintering, gas carrying dust", "GTP-L4400", "4,200 L/s", "Can pump gas that carries dust; mounted vertically within ±5°"],
@@ -173,7 +174,7 @@ const EN: PageCopy = {
     },
     {
       q: "How is a GTP-M model chosen?",
-      a: "GTP-M comes in three families — M2201, M3400 and M4500 — with inlet flanges from VG200 up to ISO400F and N₂ speeds between 1,850 and 4,000 L/s. The model depends on the process gas load, target pressure and flange, so OHI Tech confirms your conditions and then recommends a model with its specification.",
+      a: "GTP-M comes in three families — M2201, M3400 and M4500 — with inlet flanges from VG200 up to ISO400F and N₂ speeds between 1,850 and 4,300 L/s. The model depends on the process gas load, target pressure and flange, so OHI Tech confirms your conditions and then recommends a model with its specification.",
     },
   ],
 };

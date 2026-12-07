@@ -63,7 +63,7 @@ const KO: PageCopy = {
         {
           title: "공통 설계 원칙",
           tag: "GLC SERIES",
-          img: { src: `${IMG}/glc.webp`, w: 640, h: 640 },
+          img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 },
           body: "에너지 효율, 공간 절약, 이상 징후 예측, 안전 보호를 함께 고려했고 설치 형태를 여러 가지로 고를 수 있습니다.",
         },
       ],
@@ -177,7 +177,7 @@ const EN: PageCopy = {
         {
           title: "Shared design principles",
           tag: "GLC SERIES",
-          img: { src: `${IMG}/glc.webp`, w: 640, h: 640 },
+          img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 },
           body: "Energy efficiency, compact use of space, early fault warning and safety protection, with several installation formats to choose from.",
         },
       ],

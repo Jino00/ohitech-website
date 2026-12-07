@@ -56,7 +56,7 @@ export const CHILLER_JA: PageCopy = {
         {
           title: "共通の設計思想",
           tag: "GLC SERIES",
-          img: { src: `${IMG}/glc.webp`, w: 640, h: 640 },
+          img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 },
           body: "省エネルギー、省スペース、故障の早期警報、安全保護を備え、設置形態も複数から選べます。",
         },
       ],

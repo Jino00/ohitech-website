@@ -56,7 +56,7 @@ export const CHILLER_ZH: PageCopy = {
         {
           title: "共同的设计原则",
           tag: "GLC SERIES",
-          img: { src: `${IMG}/glc.webp`, w: 640, h: 640 },
+          img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 },
           body: "注重能效、紧凑用地、故障提前预警和安全保护，并提供多种安装形式可选。",
         },
       ],

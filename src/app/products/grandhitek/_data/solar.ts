@@ -60,7 +60,7 @@ const KO: PageCopy = {
       items: [
         { title: "통합 시스템 Mizar", body: "GS3000 위에 부스터 GMB6000을 쌓은 펌프 세트. HJT PECVD a-Si와 ALD에 권장됩니다.", img: { src: `${IMG}/system-mizar.webp`, w: 458, h: 560 }, page: "system" },
         { title: "분자 펌프 GTP-G", body: "그리스 윤활 GTP-G1400·G2400은 태양광 제조와 ITO 유리 공정에 쓰입니다.", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 }, page: "molecular" },
-        { title: "스크루 펌프 GT", body: "잉곳 성장과 진공 코팅, 2차전지 공정에 쓰는 스크루형 드라이 펌프입니다.", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "스크루 펌프 GT", body: "잉곳 성장과 진공 코팅, 2차전지 공정에 쓰는 스크루형 드라이 펌프입니다.", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
       ],
     },
     { kind: "slot", name: "industries" },
@@ -132,7 +132,7 @@ const EN: PageCopy = {
       items: [
         { title: "Mizar integrated system", body: "A pump set with a GS3000 stacked under a GMB6000 booster, recommended for HJT PECVD a-Si and ALD.", img: { src: `${IMG}/system-mizar.webp`, w: 458, h: 560 }, page: "system" },
         { title: "GTP-G molecular pumps", body: "The grease-lubricated GTP-G1400 and G2400 are used in solar manufacturing and ITO glass processes.", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 }, page: "molecular" },
-        { title: "GT screw pumps", body: "Screw-type dry pumps for crystal pulling, vacuum coating and battery production.", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "GT screw pumps", body: "Screw-type dry pumps for crystal pulling, vacuum coating and battery production.", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
       ],
     },
     { kind: "slot", name: "industries" },

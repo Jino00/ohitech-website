@@ -98,7 +98,7 @@ export const SYSTEM_JA: PageCopy = {
       sub: "統合システムに組み込まれる処理装置とチラーは、単体装置としても供給しています。",
       items: [
         { title: "排ガス処理装置 GLS", body: "電気加熱・燃焼・プラズマ・触媒複合の4方式のスクラバー。プロセスガスの種類に合わせて方式を選びます。", img: { src: `${IMG}/gls-heat.webp`, w: 340, h: 368 }, page: "abatement" },
-        { title: "チラー GLC", body: "-80 ℃から+200 ℃までの5モデル。チャンバー直下に置く小型機から3チャンネル型まであります。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "チラー GLC", body: "-80 ℃から+200 ℃までの5モデル。チャンバー直下に置く小型機から3チャンネル型まであります。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "ドライ真空ポンプ", body: "統合システムに組み込まれるGHC・GSなどドライポンプシリーズの仕様表です。", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
       ],
     },

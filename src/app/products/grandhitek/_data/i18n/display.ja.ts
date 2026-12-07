@@ -43,7 +43,7 @@ export const DISPLAY_JA: PageCopy = {
       title: "ポンプとあわせて検討する装置",
       items: [
         { title: "分子ポンプ GTP", body: "磁気浮上型のGTP-Mはディスプレイや真空コーティング装置に、グリース潤滑型のGTP-G1400・G2400はITOガラスやLCDに使われます。", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 }, page: "molecular" },
-        { title: "チラー GLC", body: "半導体・ディスプレイ生産のエッチング・CVD・拡散・ALD工程を想定した5モデルです。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "チラー GLC", body: "半導体・ディスプレイ生産のエッチング・CVD・拡散・ALD工程を想定した5モデルです。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "ドライポンプ仕様表", body: "GHCとGLRの全モデルの排気速度・到達真空・電力・寸法を1か所で比較できます。", img: { src: `${IMG}/glr.webp`, w: 640, h: 621 }, page: "dry", hash: "specs" },
       ],
     },

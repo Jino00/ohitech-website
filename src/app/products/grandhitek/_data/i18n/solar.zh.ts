@@ -52,7 +52,7 @@ export const SOLAR_ZH: PageCopy = {
       items: [
         { title: "Mizar 集成系统", body: "增压泵 GMB6000 下方叠放 GS3000 的泵组，推荐用于 HJT PECVD a-Si 和 ALD。", img: { src: `${IMG}/system-mizar.webp`, w: 458, h: 560 }, page: "system" },
         { title: "GTP-G 分子泵", body: "脂润滑的 GTP-G1400 和 G2400，用于光伏制造和 ITO 玻璃工艺。", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 }, page: "molecular" },
-        { title: "GT 螺杆泵", body: "用于拉晶、真空镀膜和电池生产的螺杆式干泵。", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "GT 螺杆泵", body: "用于拉晶、真空镀膜和电池生产的螺杆式干泵。", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
       ],
     },
     { kind: "slot", name: "industries" },

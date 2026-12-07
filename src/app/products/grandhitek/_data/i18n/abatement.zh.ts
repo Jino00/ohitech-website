@@ -102,7 +102,7 @@ export const ABATEMENT_ZH: PageCopy = {
       items: [
         { title: "集成真空系统", body: "Alioth 和 Phecda 把真空泵与尾气处理放在同一个机架里。", img: { src: `${IMG}/system-phecda.webp`, w: 313, h: 311 }, page: "system" },
         { title: "干式真空泵", body: "在洗涤式处理器之前负责抽走工艺气体的干泵规格表。", img: { src: `${IMG}/ghc.webp`, w: 575, h: 640 }, page: "dry" },
-        { title: "温控机 GLC", body: "五个型号，为刻蚀、CVD 和 ALD 设备保持温度。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "温控机 GLC", body: "五个型号，为刻蚀、CVD 和 ALD 设备保持温度。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
       alt: true,
     },

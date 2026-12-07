@@ -2,8 +2,10 @@ import type { SeriesId } from "./legacy";
 
 /*
  * 사양표(언어 무관 값) — 출처: Grand Hitek 중문 홈페이지 제품 상세 사양표(2026-12-07 재수집,
- * docs/mockups/grandhitek-hub/content-inventory.md). 영문판과 어긋나는 칸은 "—"로 비운다(값을 싣지 않음):
- *   GMR200 극한 진공(중 0.005 / 영 1×10⁻²) · GHR600 운전 전력(중 4.2 / 영 4.5) · GS6000(H) 소음(원문 칸 깨짐).
+ * docs/mockups/grandhitek-hub/content-inventory.md). 중·영 공식 사이트 값이 어긋난 칸은 고객에게 더 유리한 값을 쓴다(Jino 12-07 22:51):
+ *   GMR200 극한 진공 — 중문 0.005 mbar 채택(영문은 ＜1×10⁻² mbar; 낮은 압력이 유리) ·
+ *   GHR600 운전 전력 — 중문 4.2 kW 채택(영문은 4.5 kW; 낮은 전력이 유리).
+ *   GS6000(H) 소음은 원문 칸이 깨져 «—»로 둔다.
  * 열 순서는 우리 표 기준(배기속도 → 흡기/배기 → 극한 진공 → 전력 → 무게 → 소음 → 크기)이다.
  */
 
@@ -30,7 +32,7 @@ export const DRY_SPECS: Record<SeriesId, DrySpecRow[]> = {
     { model: "GLR5000", speed: "3,600", ports: "ISO160 / NW50", ult: "0.008", power: "30 / 7.5", weight: "970", noise: "< 80", dims: "1370×680×1400" },
   ],
   gmr: [
-    { model: "GMR200", speed: "210", ports: "ISO63 / NW25", ult: "—", power: "1.9 / 0.7", weight: "140", noise: "< 63", dims: "695×290×434" },
+    { model: "GMR200", speed: "210", ports: "ISO63 / NW25", ult: "0.005", power: "1.9 / 0.7", weight: "140", noise: "< 63", dims: "695×290×434" },
     { model: "GMR600", speed: "630", ports: "ISO100 / NW25", ult: "0.005", power: "4.8 / 0.8", weight: "203", noise: "< 63", dims: "685×275×706" },
     { model: "GMR1200", speed: "1,100", ports: "ISO100 / NW25", ult: "0.005", power: "4.8 / 1.0", weight: "203", noise: "< 63", dims: "685×275×706" },
     { model: "GMR1800", speed: "1,800", ports: "ISO160 / NW40", ult: "0.005", power: "6.5 / 1.7", weight: "350", noise: "< 63", dims: "901×390×780" },
@@ -56,7 +58,7 @@ export const DRY_SPECS: Record<SeriesId, DrySpecRow[]> = {
     { model: "GS6000(H)", speed: "5,500", ports: "ISO250 / NW40", ult: "0.005", power: "18.5 / 7.3", weight: "955", noise: "—", dims: "1125×517×969" },
   ],
   ghr: [
-    { model: "GHR600", speed: "600", ports: "NW50 / NW40", ult: "0.005", power: "8 / —", weight: "390", noise: "< 75", dims: "1016×400×806" },
+    { model: "GHR600", speed: "600", ports: "NW50 / NW40", ult: "0.005", power: "8 / 4.2", weight: "390", noise: "< 75", dims: "1016×400×806" },
     { model: "GHR700", speed: "650", ports: "NW50 / NW40", ult: "0.005", power: "8 / 3.2", weight: "410", noise: "< 75", dims: "1000×400×806" },
   ],
   gt: [

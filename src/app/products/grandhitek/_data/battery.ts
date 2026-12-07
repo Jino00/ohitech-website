@@ -78,7 +78,7 @@ const KO: PageCopy = {
       id: "related",
       title: "함께 보면 좋은 쪽",
       items: [
-        { title: "드라이 펌프 사양표", body: "GT·GLR 전 모델의 전력·무게·소음·크기를 한 표에서 비교합니다.", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "드라이 펌프 사양표", body: "GT·GLR 전 모델의 전력·무게·소음·크기를 한 표에서 비교합니다.", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
         { title: "태양광", body: "GT가 함께 쓰이는 잉곳 성장과 셀·모듈 공정의 펌프 선정입니다.", img: { src: `${IMG}/industry-solar.webp`, w: 800, h: 400 }, page: "solar" },
         { title: "기술·에너지", body: "펌프 구조와 밀봉, 온도 제어, 에너지 절감 자료를 모았습니다.", img: { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 }, page: "tech" },
       ],
@@ -169,7 +169,7 @@ const EN: PageCopy = {
       id: "related",
       title: "Related pages",
       items: [
-        { title: "Dry pump specification tables", body: "Power, weight, noise and size for every GT and GLR model in one place.", img: { src: `${IMG}/gt.webp`, w: 640, h: 480 }, page: "dry", hash: "series-gt" },
+        { title: "Dry pump specification tables", body: "Power, weight, noise and size for every GT and GLR model in one place.", img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 }, page: "dry", hash: "series-gt" },
         { title: "Solar PV", body: "Pump selection for crystal pulling, cell and module steps, where GT is used as well.", img: { src: `${IMG}/industry-solar.webp`, w: 800, h: 400 }, page: "solar" },
         { title: "Technology", body: "Pump construction, sealing, temperature control and energy-saving data.", img: { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 }, page: "tech" },
       ],

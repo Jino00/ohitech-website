@@ -52,7 +52,7 @@ const KO: PageCopy = {
       title: "디스플레이 라인에서 함께 보는 장비",
       items: [
         { title: "분자 펌프 GTP", body: "자기부상 GTP-M은 디스플레이·진공 코팅에, 그리스 윤활 GTP-G1400·G2400은 ITO 유리·LCD에 쓰입니다.", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 }, page: "molecular" },
-        { title: "칠러 GLC", body: "반도체와 디스플레이의 식각·CVD·확산·ALD 공정을 대상으로 한 다섯 모델입니다.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "칠러 GLC", body: "반도체와 디스플레이의 식각·CVD·확산·ALD 공정을 대상으로 한 다섯 모델입니다.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "드라이 펌프 사양표", body: "GHC·GLR 전 모델의 배기속도·극한 진공·전력·크기를 한 표로 비교합니다.", img: { src: `${IMG}/glr.webp`, w: 640, h: 621 }, page: "dry", hash: "specs" },
       ],
     },
@@ -116,7 +116,7 @@ const EN: PageCopy = {
       title: "Equipment to review alongside the pumps",
       items: [
         { title: "GTP molecular pumps", body: "The maglev GTP-M serves display and vacuum-coating tools; the grease-lubricated GTP-G1400 and G2400 are used for ITO glass and LCD.", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 }, page: "molecular" },
-        { title: "GLC chillers", body: "Five models aimed at etch, CVD, diffusion and ALD steps in semiconductor and display production.", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "GLC chillers", body: "Five models aimed at etch, CVD, diffusion and ALD steps in semiconductor and display production.", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
         { title: "Dry pump specification tables", body: "Compare pumping speed, ultimate vacuum, power and size for every GHC and GLR model in one place.", img: { src: `${IMG}/glr.webp`, w: 640, h: 621 }, page: "dry", hash: "specs" },
       ],
     },

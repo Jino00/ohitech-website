@@ -50,7 +50,7 @@ export const SEMI_JA: PageCopy = {
       items: [
         { title: "統合真空システム", body: "ポンプと排ガス処理を組み合わせたプラットフォームです。WCVD・PECVD向けのAlioth、拡散・エピタキシー・MOCVD向けのPhecdaなどがあります。", img: { src: `${IMG}/system-alioth.webp`, w: 465, h: 437 }, page: "system" },
         { title: "排ガス処理装置 GLS", body: "4方式のスクラバーで、水素を使うプロセス向けの燃焼＋湿式や、PFCを分解するプラズマ＋湿式などがあります。", img: { src: `${IMG}/gls-burn.webp`, w: 339, h: 368 }, page: "abatement" },
-        { title: "チラー GLC", body: "HBMエッチング向けの超低温機から、CVD・ALD向けの高温機まで5モデルです。", img: { src: `${IMG}/glc.webp`, w: 640, h: 640 }, page: "chiller" },
+        { title: "チラー GLC", body: "HBMエッチング向けの超低温機から、CVD・ALD向けの高温機まで5モデルです。", img: { src: `${IMG}/glc.webp`, w: 1200, h: 1200 }, page: "chiller" },
       ],
     },
     { kind: "slot", name: "industries" },
