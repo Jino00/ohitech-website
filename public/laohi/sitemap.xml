@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.ohitech.co.kr/laohi/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/technology.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/product.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/procedure.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/evidence.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/clinics.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/distributors.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/resources.html</loc></url>
 </urlset>
