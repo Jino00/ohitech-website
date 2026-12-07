@@ -1,5 +1,5 @@
 (function(){
-  /* language + gate + form: same logic as the live index.html */
+  /* language + gate + form: */
   var doc=document.documentElement;
   function setLang(l){doc.lang=l;document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('laohi-lang',l)}catch(e){}}
@@ -17,7 +17,7 @@
   var bg=document.getElementById('burger'),mn=document.getElementById('menu');
   bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
   mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');bg.setAttribute('aria-expanded',false)})});
-  /* hero signature — ported from ../index-v1.html (#wave), recoloured to the black/white system.
+  /* hero signature — first-version concept animation, recoloured to the black/white system.
      Concept cross-section: laser pulse on patch -> shockwave into dermis / fat. Red = laser only. */
   var cv=document.getElementById('wave');if(!cv)return;var ctx=cv.getContext('2d');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
