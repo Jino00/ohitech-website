@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시안 — /products/grandhitek 첫 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<style>
+  :root{--primary:#0f2b46;--primary-light:#1a4a7a;--accent:#2d8cf0;--bg-alt:#f8f9fb;--line:#e2e8f0;--muted:#64748b;--ink:#0f172a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'SUIT',-apple-system,sans-serif;color:var(--ink);background:#fff}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1216px;margin:0 auto;padding:0 32px}
+  /* 사이트 공통 헤더(그대로) */
+  .gnav{height:64px;border-bottom:1px solid var(--line);background:#fff}
+  .gnav .wrap{display:flex;align-items:center;height:100%;justify-content:space-between}
+  .gnav img{height:28px}
+  .gnav ul{display:flex;gap:72px;list-style:none;font-weight:700;font-size:16px}
+  .gnav .q{background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:12px 16px;border-radius:6px}
+  /* 신규: Grand Hitek 브랜드 서브 메뉴 */
+  .bnav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .bnav .wrap{display:flex;align-items:center;height:60px;gap:36px}
+  .bnav .brand{display:flex;align-items:center;gap:10px;padding-right:28px;border-right:1px solid var(--line);height:32px}
+  .bnav .brand img{height:30px}
+  .bnav .brand span{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
+  .bnav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600;color:#334155}
+  .bnav li.on{color:var(--primary);box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:19px;margin-bottom:-19px}
+  .bnav .cta{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;border-radius:6px}
+  /* 히어로 */
+  .hero{background:var(--primary);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:440px;padding-top:48px;padding-bottom:48px}
+  .crumb{font-size:12px;color:#94a3b8;margin-bottom:22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:#7cc0ff;margin-bottom:14px}
+  .hero h1{font-size:46px;line-height:1.18;font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
+  .hero p{font-size:16px;line-height:1.7;color:#cbd5e1;max-width:540px;margin-bottom:28px}
+  .btns{display:flex;gap:10px}
+  .b1{background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:6px}
+  .b2{border:1px solid #475569;color:#e2e8f0;font-weight:600;font-size:15px;padding:14px 22px;border-radius:6px}
+  .hero .pic{background:#fff;border-radius:14px;padding:22px}
+  .hero .pic img{width:100%;display:block}
+  /* 숫자 띠 */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin-top:-1px}
+  .stats div{padding:18px 20px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:24px;font-weight:900;color:var(--primary)}
+  .stats small{font-size:12px;color:var(--muted)}
+  /* 제품 카드 */
+  section{padding:64px 0}
+  .alt{background:var(--bg-alt)}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card .img{height:200px;display:flex;align-items:center;justify-content:center;background:#f1f5f9}
+  .card .img img{max-height:170px;max-width:80%}
+  .card .t{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:19px;font-weight:800}
+  .card .m{font-size:13px;color:var(--muted)}
+  .card .s{font-size:13px;font-weight:700;color:var(--primary)}
+  .card .go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--accent)}
+  .inds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ind{border-radius:12px;overflow:hidden;position:relative;height:170px}
+  .ind img{width:100%;height:100%;object-fit:cover;display:block}
+  .ind span{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(transparent,rgba(15,43,70,.85))}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .tool{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}
+  .tool b{display:block;font-size:15px;margin-bottom:4px}
+  .tool small{font-size:12px;color:var(--muted)}
+  .note{position:fixed;right:16px;bottom:16px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12px;padding:8px 12px;border-radius:6px}
+</style>
+</head>
+<body>
+<!-- 1) 사이트 공통 헤더: 지금과 같음 -->
+<div class="gnav"><div class="wrap">
+  <img src="../../../public/images/logo-header.png" alt="OHI Tech">
+  <ul><li>홈</li><li>회사소개</li><li>제품/솔루션</li><li>인사이트</li><li>문의하기</li></ul>
+  <span class="q">견적요청</span>
+</div></div>
+
+<!-- 2) 신규: Grand Hitek 전용 메뉴(하위 페이지 이동) -->
+<div class="bnav"><div class="wrap">
+  <div class="brand"><img src="../../../public/images/products/grandhitek/logo.webp" alt="Grand Hitek"><span>한국 공식 총판<br>OHI Tech</span></div>
+  <ul>
+    <li class="on">홈</li><li>드라이 진공 펌프</li><li>통합 진공 시스템</li><li>분자 펌프</li><li>적용 산업 ▾</li><li>기술·에너지</li><li>Grand Hitek 소개</li>
+  </ul>
+  <a class="cta">견적·선정 문의</a>
+</div></div>
+
+<!-- 3) 히어로 -->
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="crumb">홈 › 제품/솔루션 › Grand Hitek</div>
+    <div class="eyebrow">GRAND HITEK · 通嘉科技</div>
+    <h1>공정에 맞는 드라이 진공 펌프,<br>한국 공식 총판이 고릅니다</h1>
+    <p>반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프까지. OHI Tech가 공정 조건에 맞는 모델 선정부터 견적·공급까지 한국에서 직접 맡습니다.</p>
+    <div class="btns"><a class="b1">공정별 모델 선정 문의</a><a class="b2">전체 라인업 보기</a></div>
+  </div>
+  <div class="pic"><img src="../../../public/images/categories/vacuum-pump.jpg" alt="Grand Hitek 드라이 진공 펌프 라인업"></div>
+</div></div>
+
+<div class="wrap">
+  <div class="stats">
+    <div><b>2012</b><small>설립 · 중국 베이징</small></div>
+    <div><b>600+</b><small>임직원</small></div>
+    <div><b>60,000㎡+</b><small>총 공장 면적</small></div>
+    <div><b>220+</b><small>누적 등록 특허</small></div>
+    <div><b>30,000+</b><small>누적 출하 대수 (2024)</small></div>
+    <div><b>15%</b><small>중국 본토 반도체 점유율 (2025)</small></div>
+  </div>
+</div>
+
+<!-- 4) 제품군: 각 카드 → 하위 페이지 -->
+<section><div class="wrap">
+  <h2>제품</h2>
+  <p class="sub">제품군을 고르면 시리즈별 사양과 공정별 권장 모델 페이지로 이동합니다.</p>
+  <div class="cards">
+    <a class="card"><div class="img"><img src="../../../public/images/products/grandhitek/glr.webp"></div>
+      <div class="t"><h3>드라이 진공 펌프</h3><div class="m">GLR · GMR · GHC · GS · GHR 시리즈</div><div class="s">최대 배기속도 110 – 5,500 m³/h</div><span class="go">시리즈·사양 보기 →</span></div></a>
+    <a class="card"><div class="img"><img src="../../../public/images/products/grandhitek/system-merak.webp"></div>
+      <div class="t"><h3>통합 진공 시스템</h3><div class="m">Mizar · Megrez · Merak · Alioth · Phecda</div><div class="s">펌프·부스터·배가스 처리 일체형</div><span class="go">시스템 구성 보기 →</span></div></a>
+    <a class="card"><div class="img"><img src="../../../public/images/products/grandhitek/gtp-m.webp"></div>
+      <div class="t"><h3>분자 펌프</h3><div class="m">GTP-M 자기부상 · GTP-G/L · GTP-H</div><div class="s">N₂ 90 – 4,300 L/s</div><span class="go">모델 보기 →</span></div></a>
+  </div>
+</div></section>
+
+<!-- 5) 적용 산업: 각 타일 → 산업별 페이지 -->
+<section class="alt"><div class="wrap">
+  <h2>적용 산업</h2>
+  <p class="sub">산업을 고르면 그 산업의 공정과 권장 시리즈를 모아 보여 줍니다.</p>
+  <div class="inds">
+    <a class="ind"><img src="../../../public/images/products/grandhitek/industry-semiconductor.webp"><span>반도체</span></a>
+    <a class="ind"><img src="../../../public/images/products/grandhitek/industry-display.webp"><span>디스플레이</span></a>
+    <a class="ind"><img src="../../../public/images/products/grandhitek/industry-solar.webp"><span>태양광</span></a>
+    <a class="ind"><img src="../../../public/images/products/grandhitek/industry-battery.webp"><span>2차전지</span></a>
+  </div>
+  <div class="tools">
+    <a class="tool"><b>공정별 선정 가이드 →</b><small>Etch·CVD·ALD 등 공정별 권장 모델</small></a>
+    <a class="tool"><b>에너지 절감 →</b><small>소비전력·전기요금 비교</small></a>
+    <a class="tool"><b>카탈로그 →</b><small>모델 명명 규칙·타사 대응 모델</small></a>
+    <a class="tool"><b>자주 묻는 질문 →</b><small>선정·납기·공급 관련 FAQ</small></a>
+  </div>
+</div></section>
+
+<div class="note">시안 — 실제 사이트 아님 · 2026-12-07</div>
+</body>
+</html>
