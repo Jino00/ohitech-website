@@ -6,7 +6,7 @@
 
 ```nginx
     # LaOhi B2B 정적 페이지 (2026-12-08)
-    location = /laohi { return 301 /laohi/; }
+    location = /laohi { return 301 /laohi/$is_args$args; }
     location /laohi/ {
         alias /home/ubuntu/ohitech/ohitech-website/.next/standalone/public/laohi/;
         index index.html;
