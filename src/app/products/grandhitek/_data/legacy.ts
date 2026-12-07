@@ -260,6 +260,7 @@ export function fxText(locale: Locale, text: string): string {
   return text.replace(/\{(a|u):([\d.]+)\}/g, (_, k: string, n: string) => money(locale, Number(n), k === "a" ? "approx" : "unit"));
 }
 
+// 절감액 요약(costHighlights의 {a:…})은 표 값 차이와 맞춘다: 600급 sgm−gmr = 52,122,000 · 1200급 147,168,000−75,336,000 = 71,832,000 (각각 −50%·−49%).
 export const COST_RMB = [
   { cls: "600", gmr: 52_122_000, ixm: 79_847_400, sgm: 104_244_000 },
   { cls: "1200", gmr: 75_336_000, ixm: 88_607_400, sgm: 147_168_000 },
@@ -1372,7 +1373,7 @@ export const COPY: L4<Copy> = {
     costTitle: "5년 유틸리티 비용 (원, 2026.10 환율 환산)",
     cls: (n) => `${n}급`,
     powerHighlights: ["GMR600 vs SGM600A: −50% (−0.8 kW)", "GMR1200 vs SGM1200A: −44% (−0.8 kW)"],
-    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52000000})", "GMR1200 vs SGM1200A: −49% ({a:70000000})"],
+    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52122000})", "GMR1200 vs SGM1200A: −49% ({a:71832000})"],
     conditions:
       "산출 조건: 12인치 웨이퍼 10만 장 생산능력 팹에서 600급·1200급 중부하(Medium) 펌프 각 1,000대를 5년간 운전, 전력+PCW+N₂ 비용 합산. 전력 {u:1}/kWh, N₂ {u:0.25}/m³, PCW {u:0.5}/m³.",
     energySource: "실제 절감 효과는 공정·운전 조건에 따라 다릅니다.",
@@ -2111,7 +2112,7 @@ export const COPY: L4<Copy> = {
     costTitle: "5-year utility cost (US$, converted at Oct 2026 rates)",
     cls: (n) => `${n} class`,
     powerHighlights: ["GMR600 vs SGM600A: −50% (−0.8 kW)", "GMR1200 vs SGM1200A: −44% (−0.8 kW)"],
-    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52000000})", "GMR1200 vs SGM1200A: −49% ({a:70000000})"],
+    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52122000})", "GMR1200 vs SGM1200A: −49% ({a:71832000})"],
     conditions:
       "Assumptions: a 12-inch fab with 100,000-wafer capacity running 1,000 medium-duty pumps each of the 600 and 1200 class for five years; power + PCW + N₂ costs. Power {u:1}/kWh, N₂ {u:0.25}/m³, PCW {u:0.5}/m³.",
     energySource: "Actual savings vary with process and operating conditions.",
@@ -2850,7 +2851,7 @@ export const COPY: L4<Copy> = {
     costTitle: "5年运行成本（RMB）",
     cls: (n) => `${n}级`,
     powerHighlights: ["GMR600 vs SGM600A：−50%（−0.8 kW）", "GMR1200 vs SGM1200A：−44%（−0.8 kW）"],
-    costHighlights: ["GMR600 vs SGM600A：−50%（约0.52亿元）", "GMR1200 vs SGM1200A：−49%（约7,000万元）"],
+    costHighlights: ["GMR600 vs SGM600A：−50%（约5,212万元）", "GMR1200 vs SGM1200A：−49%（约7,183万元）"],
     conditions:
       "测算条件：12英寸产能10万片晶圆厂，600级、1200级Medium泵各1,000台运行5年，含电力+PCW+N₂成本。电价1.0 RMB/kWh，N₂ 0.25 RMB/m³，PCW 0.5 RMB/m³。",
     energySource: "实际节能效果因工艺与运行条件而异。",
@@ -3589,7 +3590,7 @@ export const COPY: L4<Copy> = {
     costTitle: "5年間のユーティリティコスト（円、2026年10月レート換算）",
     cls: (n) => `${n}クラス`,
     powerHighlights: ["GMR600 vs SGM600A：−50%（−0.8 kW）", "GMR1200 vs SGM1200A：−44%（−0.8 kW）"],
-    costHighlights: ["GMR600 vs SGM600A：−50%（{a:52000000}）", "GMR1200 vs SGM1200A：−49%（{a:70000000}）"],
+    costHighlights: ["GMR600 vs SGM600A：−50%（{a:52122000}）", "GMR1200 vs SGM1200A：−49%（{a:71832000}）"],
     conditions:
       "試算条件：12インチ・生産能力10万枚のファブで、600クラス・1200クラスのMediumポンプ各1,000台を5年間運転、電力＋PCW＋N₂コストの合計。電力{u:1}/kWh、N₂ {u:0.25}/m³、PCW {u:0.5}/m³。",
     energySource: "実際の削減効果はプロセス・運転条件により異なります。",

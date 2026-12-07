@@ -12,8 +12,8 @@ const CATEGORY_PATH_OVERRIDE: Record<string, string> = {
 
 /** slug → 카테고리 주소. sub가 있으면 하위 주소(주소를 바꾼 카테고리는 하위 없이 브랜드 홈). */
 export function categoryPath(slug: string, sub?: string | null): string {
-  const override = CATEGORY_PATH_OVERRIDE[slug];
-  if (override) return override;
+  // 요청값이 그대로 들어오므로 `constructor` 같은 Object 기본 속성 이름은 없는 키로 취급한다.
+  if (Object.hasOwn(CATEGORY_PATH_OVERRIDE, slug)) return CATEGORY_PATH_OVERRIDE[slug];
   return sub ? `/products/${slug}/${sub}` : `/products/${slug}`;
 }
 

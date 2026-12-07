@@ -20,7 +20,8 @@ import { BASE_URL, ghJsonLd, ghMetadata } from "../../_seo";
 type SP = Promise<Record<string, string | string[] | undefined>>;
 type P = Promise<{ industry: string }>;
 
-const BY_SLUG: Record<string, IndustryKey> = Object.fromEntries((Object.keys(INDUSTRY_SLUG) as IndustryKey[]).map((k) => [INDUSTRY_SLUG[k], k]));
+// Map이라 `constructor`·`__proto__` 같은 Object 기본 속성 이름은 없는 키로 취급(→ 404).
+const BY_SLUG = new Map<string, IndustryKey>((Object.keys(INDUSTRY_SLUG) as IndustryKey[]).map((k) => [INDUSTRY_SLUG[k], k]));
 const CONTENT: Record<IndustryKey, L4Page> = { semi: SEMI, display: DISPLAY, solar: SOLAR, battery: BATTERY };
 const HERO: Record<IndustryKey, string> = {
   semi: `${IMG}/industry-semiconductor.webp`,
@@ -36,7 +37,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params, searchParams }: { params: P; searchParams: SP }): Promise<Metadata> {
-  const key = BY_SLUG[(await params).industry];
+  const key = BY_SLUG.get((await params).industry);
   if (!key) return {};
   const locale = getLocale(await searchParams);
   return ghMetadata(key, locale, CONTENT[key][locale], HERO[key]);
@@ -83,7 +84,7 @@ function slotsFor(key: IndustryKey, locale: Locale, labels: Record<string, strin
 }
 
 export default async function IndustryPage({ params, searchParams }: { params: P; searchParams: SP }) {
-  const key = BY_SLUG[(await params).industry];
+  const key = BY_SLUG.get((await params).industry);
   if (!key) notFound();
   const locale = getLocale(await searchParams);
   const copy = CONTENT[key][locale];
