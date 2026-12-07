@@ -73,7 +73,6 @@ type NavCopy = {
   ctaQuote: string;
   faqTitle: string;
   more: string;
-  backToHub: string;
 };
 
 export const NAV: Record<Locale, NavCopy> = {
@@ -102,7 +101,6 @@ export const NAV: Record<Locale, NavCopy> = {
     ctaQuote: "견적 요청",
     faqTitle: "자주 묻는 질문",
     more: "자세히 보기",
-    backToHub: "Grand Hitek 홈으로",
   },
   en: {
     label: {
@@ -129,7 +127,6 @@ export const NAV: Record<Locale, NavCopy> = {
     ctaQuote: "Request a quote",
     faqTitle: "Frequently asked questions",
     more: "Learn more",
-    backToHub: "Back to Grand Hitek home",
   },
   zh: {
     label: {
@@ -156,7 +153,6 @@ export const NAV: Record<Locale, NavCopy> = {
     ctaQuote: "索取报价",
     faqTitle: "常见问题",
     more: "查看详情",
-    backToHub: "返回 Grand Hitek 首页",
   },
   ja: {
     label: {
@@ -183,7 +179,6 @@ export const NAV: Record<Locale, NavCopy> = {
     ctaQuote: "お見積り依頼",
     faqTitle: "よくある質問",
     more: "詳しく見る",
-    backToHub: "Grand Hitekホームへ",
   },
 };
 

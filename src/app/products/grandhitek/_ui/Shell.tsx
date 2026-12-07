@@ -84,11 +84,6 @@ export default function Shell({
                     <Link href={inquiryHref} className="bg-[var(--accent)] hover:bg-[var(--accent-light)] text-white font-bold text-[15px] px-5 py-3 rounded-md transition-colors">
                       {n.ctaInquiry}
                     </Link>
-                    {page !== "home" && (
-                      <Link href={pageHref("home", locale)} className="border border-slate-500 text-slate-200 hover:border-white hover:text-white font-semibold text-[15px] px-5 py-3 rounded-md transition-colors">
-                        {n.backToHub}
-                      </Link>
-                    )}
                   </>
                 )}
               </div>
