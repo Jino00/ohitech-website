@@ -20,3 +20,4 @@ Disallow: /api/
 Disallow: /admin
 
 Sitemap: https://www.ohitech.co.kr/sitemap.xml
+Sitemap: https://www.ohitech.co.kr/laohi/sitemap.xml
