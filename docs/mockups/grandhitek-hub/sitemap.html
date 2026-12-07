@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>구성도 — /products/grandhitek</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'SUIT',-apple-system,sans-serif;color:#0f172a;background:#fff;padding:40px 48px;width:1440px}
+  h1{font-size:26px;font-weight:900;margin-bottom:6px}
+  .lead{color:#64748b;font-size:14px;margin-bottom:28px}
+  .root{display:inline-block;background:#0f2b46;color:#fff;border-radius:10px;padding:14px 20px;font-weight:800;font-size:16px}
+  .root small{display:block;font-weight:500;font-size:12px;color:#93c5fd;margin-top:4px}
+  .row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px;position:relative}
+  .row:before{content:"";position:absolute;left:8%;right:8%;top:-14px;border-top:2px solid #cbd5e1}
+  .n{border:1.5px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;position:relative}
+  .n:before{content:"";position:absolute;left:50%;top:-16px;height:14px;border-left:2px solid #cbd5e1}
+  .n b{display:block;font-size:15px;margin-bottom:4px}
+  .n code{font-size:11px;color:#2d8cf0;word-break:break-all}
+  .n ul{margin-top:8px;padding-left:16px;font-size:12px;color:#475569;line-height:1.6}
+  .n.new{border-color:#2d8cf0}
+  .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:4px}
+  .t1{background:#dbeafe;color:#1d4ed8}.t2{background:#fef3c7;color:#92400e}
+  .side{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:34px}
+  .box{border-radius:10px;padding:16px 18px;font-size:13px;line-height:1.7}
+  .box h3{font-size:14px;margin-bottom:6px}
+  .g{background:#f8f9fb;border:1px solid #e2e8f0}
+  .r{background:#fff7ed;border:1px solid #fed7aa}
+  .y{background:#f0f9ff;border:1px solid #bae6fd}
+</style>
+</head>
+<body>
+<h1>Grand Hitek 브랜드 홈 구성도 (안)</h1>
+<p class="lead">지금: <b>/products/vacuum-pump</b> 한 페이지에 14개 구역(세로 약 19,100px). 바꾸면: 브랜드 홈 + 하위 페이지. 기존 14개 구역의 내용을 하위 페이지로 나눠 옮긴다(새 문구는 최소).</p>
+
+<div class="root">/products/grandhitek — Grand Hitek 홈 <small>히어로 · 숫자 띠 · 제품군 카드 3 · 적용 산업 4 · 바로가기(선정 가이드·에너지·카탈로그·FAQ) · 문의</small></div>
+
+<div class="row">
+  <div class="n new"><b>드라이 진공 펌프</b><code>/grandhitek/dry-vacuum-pump</code>
+    <ul><li>시리즈 카드 GLR·GMR·GHC·GS·GHR</li><li>공정별 선정</li><li>카탈로그·타사 대응 모델</li></ul>
+    <small>← 지금의 드라이 펌프·공정별 선정·카탈로그</small></div>
+  <div class="n new"><b>통합 진공 시스템</b><code>/grandhitek/integrated-system</code>
+    <ul><li>Mizar·Megrez·Merak·Alioth·Phecda</li><li>진공 시스템 구성(칠러 연결)</li></ul>
+    <small>← 지금의 통합 시스템·진공 시스템</small></div>
+  <div class="n new"><b>분자 펌프</b><code>/grandhitek/molecular-pump</code>
+    <ul><li>GTP-M 자기부상</li><li>GTP-G·L 그리스 윤활</li><li>GTP-H 계측기용 · 전용 전원</li></ul>
+    <small>← 지금의 분자 펌프 (+공식 홈페이지 내용 보강)</small></div>
+  <div class="n new"><b>적용 산업 <span class="tag t1">4쪽</span></b><code>/grandhitek/industries/{semiconductor|display|solar|battery}</code>
+    <ul><li>산업별 공정·권장 시리즈</li><li>반도체: 고객 실적</li></ul>
+    <small>← 지금의 적용 산업·반도체 실적</small></div>
+  <div class="n new"><b>기술·에너지</b><code>/grandhitek/technology</code>
+    <ul><li>핵심 기술(PPACS®·모터·코팅)</li><li>에너지 절감 비교</li></ul>
+    <small>← 지금의 기술·에너지 절감</small></div>
+  <div class="n new"><b>Grand Hitek 소개</b><code>/grandhitek/about</code>
+    <ul><li>회사·연혁·R&D 센터</li><li>인증·자격</li><li>서비스·부품(공급 범위만)</li></ul>
+    <small>← 지금의 회사 소개·인증·서비스</small></div>
+</div>
+
+<div class="side">
+  <div class="box g"><h3>공통 장치</h3>
+    · 모든 하위 페이지 위에 Grand Hitek 전용 메뉴(고정)<br>
+    · 화면마다 «한국 공식 총판 OHI Tech» + 문의 버튼<br>
+    · FAQ는 홈 하단 + 관련 하위 페이지에 나눠 배치<br>
+    · 4개 언어(ko·en·zh·ja) 동일 구조</div>
+  <div class="box y"><h3>주소 이동 (검색 노출 보존)</h3>
+    · /products/vacuum-pump → /products/grandhitek (영구 이동)<br>
+    · 옛 /products/semiconductor-parts/dry-vacuum-pump → 새 주소로 직행(이동 2번 금지)<br>
+    · 사이트맵·hreflang·구조화 데이터(ItemList, Product 타입 금지) 새 주소로<br>
+    · 배포 후 GSC·네이버 색인 재요청 + IndexNow</div>
+  <div class="box r"><h3>넣지 않는 것</h3>
+    · 펌프 유지보수·재생 코팅(수리 파트너 확정 전)<br>
+    · 뉴스(Edwards 특허분쟁 기사 포함)<br>
+    · Grand Hitek 직통 연락처(한국 창구 = OHI Tech)<br>
+    · 공식 사이트 디자인 복제 — 구조만 참고</div>
+</div>
+</body>
+</html>
