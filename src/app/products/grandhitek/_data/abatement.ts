@@ -22,7 +22,7 @@ const KO: PageCopy = {
     cmpTitle: "네 방식 비교",
     cmpSub: "방식마다 열원과 운전 온도, 처리 유량, 맞는 가스가 다릅니다. 사양표를 바탕으로 OHI Tech가 정리했습니다.",
     cmpCols: "방식|모델|운전 온도|처리 유량|흡기 포트|전원|맞는 가스·공정",
-    cmpNote: "출처: Grand Hitek GLS 사양 자료(중문·영문 일치). 연소식 처리 유량은 정격 600 slm, 최대 1,200 slm입니다. 전원은 모두 3상 208 V AC, 50/60 Hz입니다.",
+    cmpNote: "연소식 처리 유량은 정격 600 slm, 최대 1,200 slm입니다. 전원은 모두 3상 208 V AC, 50/60 Hz입니다.",
   },
   lists: {
     routeName: ["전기 가열 수세식 (Heat-Wet)", "연소 수세식 (Burn-Wet)", "플라즈마 수세식 (Plasma-Wet)", "촉매 복합식 (Catalyst Hybrid)"],
@@ -144,7 +144,7 @@ const EN: PageCopy = {
     cmpTitle: "The four routes compared",
     cmpSub: "Heat source, operating temperature, treatment flow and suitable gases differ by route. OHI Tech compiled this from the specification data.",
     cmpCols: "Route|Model|Operating temperature|Treatment flow|Inlet ports|Power supply|Suitable gases and processes",
-    cmpNote: "Source: Grand Hitek GLS specification data (Chinese and English versions match). The burn-wet unit is rated at 600 slm with a maximum of 1,200 slm. All routes run on three-phase 208 V AC, 50/60 Hz.",
+    cmpNote: "The burn-wet unit is rated at 600 slm with a maximum of 1,200 slm. All routes run on three-phase 208 V AC, 50/60 Hz.",
   },
   lists: {
     routeName: ["Heat-wet (electric heating)", "Burn-wet (combustion)", "Plasma-wet", "Catalyst hybrid"],

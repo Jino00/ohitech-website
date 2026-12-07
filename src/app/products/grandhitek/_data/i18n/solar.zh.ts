@@ -15,7 +15,7 @@ export const SOLAR_ZH: PageCopy = {
     gsTitle: "GS 系列一览",
     gsSub: "GS 系列是光伏电池片产线的主力，这里按抽速、运行功率、重量和占地重新排列。",
     gsCols: "型号|最大抽速 (m³/h)|极限真空 (mbar)|运行功率 (kW)|重量 (kg)|占地 长×宽 (mm)",
-    gsNote: "来源：Grand Hitek GS 规格表。运行功率取自该表的运行数值。电源 380–480 V。",
+    gsNote: "运行功率取自该表的运行数值。电源 380–480 V。",
   },
   blocks: [
     {

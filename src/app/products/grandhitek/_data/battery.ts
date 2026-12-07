@@ -26,7 +26,7 @@ const KO: PageCopy = {
     gtTitle: "GT 시리즈 빠른 비교",
     gtSub: "배터리 공정에 권장되는 스크루형 GT 여섯 모델입니다.",
     gtCols: "모델|최대 배기속도 (m³/h)|극한 진공 (mbar)|정격 전력 (kW)|흡기 / 배기|크기 L×W×H (mm)",
-    gtNote: "출처: Grand Hitek GT 사양표. 전원 380–480 V. 1,800 m³/h급 이상은 모터 두 개 구성입니다.",
+    gtNote: "전원 380–480 V. 1,800 m³/h급 이상은 모터 두 개 구성입니다.",
   },
   blocks: [
     {
@@ -117,7 +117,7 @@ const EN: PageCopy = {
     gtTitle: "GT series at a glance",
     gtSub: "The six screw-type GT models recommended for battery processes.",
     gtCols: "Model|Max. pumping speed (m³/h)|Ultimate vacuum (mbar)|Rated power (kW)|Inlet / outlet|Size L×W×H (mm)",
-    gtNote: "Source: Grand Hitek GT specification table. Supply 380–480 V. Models from the 1,800 m³/h class up use two motors.",
+    gtNote: "Supply 380–480 V. Models from the 1,800 m³/h class up use two motors.",
   },
   blocks: [
     {
@@ -144,7 +144,7 @@ const EN: PageCopy = {
         ["Solid-state cells", "Dry mixing · fibrillation · isostatic pressing", "GT", "Next-generation processes"],
         ["Composite current collectors", "Magnetron sputtering · evaporation", "GT", "Vacuum coating steps"],
       ],
-      note: "Source: Grand Hitek lithium-battery industry page (checked December 2026). The final choice is made after we confirm your process conditions.",
+      note: "The final choice is made after we confirm your process conditions.",
     },
     { kind: "slot", name: "glr" },
     { kind: "slot", name: "gtSpecs" },

@@ -15,7 +15,7 @@ export const SOLAR_JA: PageCopy = {
     gsTitle: "GSシリーズ一覧",
     gsSub: "太陽電池セルラインの主力であるGSシリーズを、排気速度・運転電力・重量・設置面積で並べ替えた表です。",
     gsCols: "モデル|最大排気速度 (m³/h)|到達真空 (mbar)|運転電力 (kW)|重量 (kg)|設置面積 L×W (mm)",
-    gsNote: "出典：Grand Hitek GS仕様表。運転電力は同表の運転時の値です。電源は380〜480 V。",
+    gsNote: "運転電力は同表の運転時の値です。電源は380〜480 V。",
   },
   blocks: [
     {

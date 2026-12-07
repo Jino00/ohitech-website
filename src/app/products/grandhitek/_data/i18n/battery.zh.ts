@@ -17,7 +17,7 @@ export const BATTERY_ZH: PageCopy = {
     gtTitle: "GT 系列一览",
     gtSub: "推荐用于电池工艺的六个螺杆式 GT 型号。",
     gtCols: "型号|最大抽速 (m³/h)|极限真空 (mbar)|额定功率 (kW)|进气 / 排气|尺寸 长×宽×高 (mm)",
-    gtNote: "来源：Grand Hitek GT 规格表。电源 380–480 V。1,800 m³/h 级及以上型号为双电机。",
+    gtNote: "电源 380–480 V。1,800 m³/h 级及以上型号为双电机。",
   },
   blocks: [
     {
@@ -44,7 +44,7 @@ export const BATTERY_ZH: PageCopy = {
         ["固态电池", "干混 · 纤维化 · 等静压", "GT", "下一代工艺"],
         ["复合集流体", "磁控溅射 · 蒸镀", "GT", "真空镀膜工序"],
       ],
-      note: "来源：Grand Hitek 锂电池行业页面（2026 年 12 月核对）。最终选型要在确认工艺条件之后做出。",
+      note: "最终选型要在确认工艺条件之后做出。",
     },
     { kind: "slot", name: "glr" },
     { kind: "slot", name: "gtSpecs" },

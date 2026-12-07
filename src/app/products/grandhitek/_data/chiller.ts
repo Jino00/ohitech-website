@@ -21,7 +21,7 @@ const KO: PageCopy = {
     specTitle: "모델별 사양",
     specSub: "다섯 모델의 온도 범위, 냉각·가열 능력, 설치 면적, 열매체, 차단기, 크기, 무게입니다.",
     specCols: "모델|온도 범위|능력|설치 면적|열매체|차단기|크기 (mm)|무게",
-    specNote: "출처: Grand Hitek GLC 사양 자료(중문·영문 일치). 온도 안정도는 ±0.1 ℃이며, U9200S·R6000S·C9100T·H9200S는 대기 상태, P8000S는 공정 운전 상태 기준입니다. H9200S·U9200S·R6000S 전원은 3상 AC 208 V, 50/60 Hz. 제어 모드와 원격 인터페이스는 선택 사양입니다.",
+    specNote: "온도 안정도는 ±0.1 ℃이며, U9200S·R6000S·C9100T·H9200S는 대기 상태, P8000S는 공정 운전 상태 기준입니다. H9200S·U9200S·R6000S 전원은 3상 AC 208 V, 50/60 Hz. 제어 모드와 원격 인터페이스는 선택 사양입니다.",
   },
   blocks: [
     {
@@ -135,7 +135,7 @@ const EN: PageCopy = {
     specTitle: "Specifications by model",
     specSub: "Temperature range, cooling or heating capacity, footprint, heat-transfer fluid, breaker, size and weight for the five models.",
     specCols: "Model|Temperature range|Capacity|Footprint|Fluid|Breaker|Size (mm)|Weight",
-    specNote: "Source: Grand Hitek GLC specification data (Chinese and English versions match). Temperature stability is ±0.1 ℃, measured at standby for U9200S, R6000S, C9100T and H9200S and during process operation for P8000S. H9200S, U9200S and R6000S run on three-phase 208 V AC, 50/60 Hz. Control modes and remote interfaces are optional.",
+    specNote: "Temperature stability is ±0.1 ℃, measured at standby for U9200S, R6000S, C9100T and H9200S and during process operation for P8000S. H9200S, U9200S and R6000S run on three-phase 208 V AC, 50/60 Hz. Control modes and remote interfaces are optional.",
   },
   blocks: [
     {

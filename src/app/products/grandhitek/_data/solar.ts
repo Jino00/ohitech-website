@@ -23,7 +23,7 @@ const KO: PageCopy = {
     gsTitle: "GS 시리즈 빠른 비교",
     gsSub: "태양광 셀 공정의 주력인 GS 시리즈를 배기속도·운전 전력·무게·설치 면적 기준으로 다시 정리했습니다.",
     gsCols: "모델|최대 배기속도 (m³/h)|극한 진공 (mbar)|운전 전력 (kW)|무게 (kg)|바닥 면적 L×W (mm)",
-    gsNote: "출처: Grand Hitek GS 사양표. 운전 전력은 사양표의 운전 전력 값입니다. 전원 380–480 V.",
+    gsNote: "운전 전력은 사양표의 운전 전력 값입니다. 전원 380–480 V.",
   },
   blocks: [
     {
@@ -95,7 +95,7 @@ const EN: PageCopy = {
     gsTitle: "GS series at a glance",
     gsSub: "The GS series, the workhorse of solar cell lines, rearranged by pumping speed, running power, weight and footprint.",
     gsCols: "Model|Max. pumping speed (m³/h)|Ultimate vacuum (mbar)|Running power (kW)|Weight (kg)|Footprint L×W (mm)",
-    gsNote: "Source: Grand Hitek GS specification table. Running power is the operating figure from that table. Supply 380–480 V.",
+    gsNote: "Running power is the operating figure from that table. Supply 380–480 V.",
   },
   blocks: [
     {

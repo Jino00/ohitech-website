@@ -14,7 +14,7 @@ export const ABATEMENT_ZH: PageCopy = {
     cmpTitle: "四种路线对比",
     cmpSub: "加热方式、运行温度、处理流量和适用气体因路线而异。OHI Tech 依据规格资料整理。",
     cmpCols: "路线|型号|运行温度|处理流量|进气口|电源|适用气体与工艺",
-    cmpNote: "来源：Grand Hitek GLS 规格资料（中英文版本一致）。燃烧水洗型额定 600 slm，最大 1,200 slm。所有路线均使用三相 208 V AC、50/60 Hz。",
+    cmpNote: "燃烧水洗型额定 600 slm，最大 1,200 slm。所有路线均使用三相 208 V AC、50/60 Hz。",
   },
   lists: {
     routeName: ["电加热 + 水洗 · Heat-Wet", "燃烧 + 水洗 · Burn-Wet", "等离子 + 水洗 · Plasma-Wet", "催化 + 热源复合 · Catalyst Hybrid"],
