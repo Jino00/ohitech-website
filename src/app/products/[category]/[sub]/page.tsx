@@ -31,7 +31,7 @@ const VALID_SUBS: Record<string, string[]> = {
 };
 
 // 노출 보류 서브: 메뉴/사이트맵 미노출 + noindex (페이지 자체는 직접 URL로 유지, 재노출 쉬움)
-// dry-vacuum-pump는 삭제(2026-10-22) — next.config.ts에서 /products/vacuum-pump로 리다이렉트.
+// dry-vacuum-pump는 삭제(2026-10-22) — next.config.ts에서 /products/grandhitek(브랜드 홈)으로 1홉 리다이렉트.
 const HIDDEN_SUBS = new Set(["oring"]);
 
 export async function generateMetadata({

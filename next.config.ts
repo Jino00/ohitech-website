@@ -28,8 +28,11 @@ const nextConfig: NextConfig = {
       { source: "/insights/power-distribution/:path*",    destination: "/insights", permanent: true },
       { source: "/insights/hvac-solution",                destination: "/insights", permanent: true },
       { source: "/insights/hvac-solution/:path*",         destination: "/insights", permanent: true },
-      // 옛 숨김 펌프 하위 페이지 → 새 드라이 진공 펌프 카테고리(Grand Hitek 한국 총판).
-      { source: "/products/semiconductor-parts/dry-vacuum-pump", destination: "/products/vacuum-pump", permanent: true },
+      // Grand Hitek 브랜드 홈 이전(2026-12-07): 옛 진공 펌프 주소는 모두 최종 주소로 1홉 영구 이동(체인 금지).
+      // ?lang= 쿼리는 그대로 따라간다. /products?category=vacuum-pump 는 src/app/products/page.tsx가 같은 곳으로 보낸다.
+      { source: "/products/semiconductor-parts/dry-vacuum-pump", destination: "/products/grandhitek", permanent: true },
+      { source: "/products/vacuum-pump",                         destination: "/products/grandhitek", permanent: true },
+      { source: "/products/vacuum-pump/:path*",                  destination: "/products/grandhitek", permanent: true },
       // 삭제한 제품 카테고리(src/lib/removedCategories.ts) — 로케일(?lang=)은 쿼리로 그대로 따라간다.
       { source: "/products/laser-equipment",            destination: "/products", permanent: true },
       { source: "/products/laser-equipment/:path*",     destination: "/products", permanent: true },

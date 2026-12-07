@@ -14,18 +14,17 @@ import {
   ThermalJsonLd,
   SemiconductorJsonLd,
   EvJsonLd,
-  VacuumPumpJsonLd,
 } from "../_seo";
 
 const BASE_URL = "https://www.ohitech.co.kr";
 // laser-equipment·power-distribution은 삭제(src/lib/removedCategories.ts) — 여기 없으면 /products로 리다이렉트된다.
-const VALID_CATEGORIES = ["semiconductor-parts", "ev-charging", "thermal-management", "vacuum-pump"];
+// vacuum-pump는 /products/grandhitek(브랜드 홈)으로 이전 — next.config.ts에서 1홉 영구 이동하므로 여기 오지 않는다.
+const VALID_CATEGORIES = ["semiconductor-parts", "ev-charging", "thermal-management"];
 
 const CATEGORY_H1: Record<string, { ko: string; en: string; zh: string; ja: string }> = {
   "semiconductor-parts":  { ko: "반도체 장비 부품",      en: "Semiconductor Equipment Parts",       zh: "半导体设备零部件",       ja: "半導体装置部品" },
   "ev-charging":          { ko: "EV 충전 솔루션",        en: "EV Charging Solutions",                zh: "电动车充电解决方案",     ja: "EV充電ソリューション" },
   "thermal-management":   { ko: "열관리 솔루션",          en: "Thermal Management Solutions",         zh: "热管理解决方案",         ja: "熱管理ソリューション" },
-  "vacuum-pump":          { ko: "드라이 진공 펌프",       en: "Dry Vacuum Pumps",                     zh: "干式真空泵",             ja: "ドライ真空ポンプ" },
 };
 
 export async function generateMetadata({
@@ -114,7 +113,6 @@ export default async function CategoryPage({
   const isThermal = category === "thermal-management";
   const isSemiconductor = category === "semiconductor-parts";
   const isEV = category === "ev-charging";
-  const isVacuumPump = category === "vacuum-pump";
 
   const catEntry = CATEGORY_H1[category];
   const h1Text = catEntry
@@ -126,7 +124,6 @@ export default async function CategoryPage({
       {isThermal && <ThermalJsonLd locale={locale} />}
       {isSemiconductor && <SemiconductorJsonLd locale={locale} />}
       {isEV && <EvJsonLd locale={locale} />}
-      {isVacuumPump && <VacuumPumpJsonLd locale={locale} />}
       <Header locale={locale} />
       <main className="pt-16 min-h-screen bg-[var(--bg-alt)]">
         <section className="hero-gradient py-20">
