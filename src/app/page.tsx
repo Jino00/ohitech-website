@@ -6,6 +6,7 @@ import { getLocale, localizedField, lp, lq, buildAlternates } from "@/lib/locale
 import { t } from "@/i18n/dictionaries";
 import { getDb } from "@/db/schema";
 import { REMOVED_CATEGORIES_SQL } from "@/lib/removedCategories";
+import { categoryPath } from "@/lib/categoryPath";
 
 const BASE_URL = "https://www.ohitech.co.kr";
 
@@ -263,7 +264,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
             {/* Featured first card */}
             {featured && (
               <Link
-                href={`/products${lq(locale, `category=${featured.slug}`)}`}
+                href={`${categoryPath(featured.slug)}${lp(locale)}`}
                 className="card-hover group lg:col-span-2 bg-[var(--primary)] rounded-xl p-8 flex flex-col justify-between min-h-[260px]"
               >
                 <div>
@@ -287,7 +288,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                 return (
                   <Link
                     key={cat.id}
-                    href={`/products${lq(locale, `category=${cat.slug}`)}`}
+                    href={`${categoryPath(cat.slug)}${lp(locale)}`}
                     className="card-hover group flex items-center gap-5 bg-[var(--bg-alt)] rounded-xl px-6 py-5 border border-gray-100 hover:border-[var(--accent)]/30"
                   >
                     <span className="text-xs font-black text-[var(--accent)] w-6 shrink-0 tabular-nums">0{idx + 2}</span>

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { redirect, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,6 +7,7 @@ import { t } from "@/i18n/dictionaries";
 import { getDb } from "@/db/schema";
 import ProductList from "./ProductList";
 import { REMOVED_CATEGORIES_SQL } from "@/lib/removedCategories";
+import { categoryPath } from "@/lib/categoryPath";
 import {
   PRODUCTS_META,
   getMetaForCategory,
@@ -39,7 +40,7 @@ function ProductsCollectionJsonLd({
         "@type": "ListItem",
         position: index + 1,
         name: locale === "ko" ? c.name_ko : locale === "zh" ? c.name_zh : locale === "ja" ? c.name_ja : c.name_en,
-        url: `${BASE_URL}/products/${c.slug}`,
+        url: `${BASE_URL}${categoryPath(c.slug)}`,
       })),
     },
   };
@@ -98,6 +99,11 @@ export default async function ProductsPage({
   // Redirect legacy ?category=X URLs to path-based URLs
   if (categorySlug) {
     const langParam = lp(locale);
+    // 주소를 옮긴 카테고리(vacuum-pump → /products/grandhitek)는 옛 경유지 없이 최종 주소로 바로 영구 이동(1홉).
+    const moved = categoryPath(categorySlug);
+    if (moved !== `/products/${categorySlug}`) {
+      permanentRedirect(`${moved}${langParam}`);
+    }
     if (subSlug) {
       redirect(`/products/${categorySlug}/${subSlug}${langParam}`);
     } else {

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { articles } from "./insights/_data";
 import { GOOGLE_NOINDEX_SLUGS } from "./insights/_seo";
+import { ALL_PAGES, pageUrl } from "./products/grandhitek/_data/site";
 
 const BASE = "https://www.ohitech.co.kr";
 
@@ -38,7 +39,7 @@ const productCategories: { slug: string; priority: number; lastModified: Date }[
   { slug: "thermal-management",   priority: 0.8, lastModified: new Date("2026-05-19") },
   // 삭제(2026-10-22): laser-equipment·power-distribution — src/lib/removedCategories.ts
   // (인사이트 카테고리 laser-equipment·power-distribution·hvac-solution도 삭제 → next.config.ts 리다이렉트)
-  { slug: "vacuum-pump",          priority: 0.8, lastModified: new Date("2026-10-22") },
+  // vacuum-pump는 /products/grandhitek 브랜드 홈으로 이전(2026-12-07) — 아래 grandhitek 쪽 목록으로 싣는다.
 ];
 
 const semiconductorSubs: { slug: string; priority: number }[] = [
@@ -46,7 +47,7 @@ const semiconductorSubs: { slug: string; priority: number }[] = [
   { slug: "wafer-carrier",   priority: 0.8 },
   { slug: "rps-repair",      priority: 0.8 },
   // 노출 보류(2026-07): oring — 메뉴/사이트맵 미노출 + noindex
-  // dry-vacuum-pump는 삭제(2026-10-22) → /products/vacuum-pump 리다이렉트
+  // dry-vacuum-pump는 삭제(2026-10-22) → /products/grandhitek 리다이렉트
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -70,6 +71,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: cat.lastModified,
       changeFrequency: "monthly",
       priority: cat.priority,
+      alternates: alt(url),
+    });
+  }
+
+  // Grand Hitek 브랜드 홈 + 하위 쪽(쪽 목록 정본: src/app/products/grandhitek/_data/site.ts).
+  for (const key of ALL_PAGES) {
+    const url = `${BASE}${pageUrl(key)}`;
+    entries.push({
+      url,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "monthly",
+      priority: key === "home" ? 0.9 : 0.8,
       alternates: alt(url),
     });
   }

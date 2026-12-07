@@ -1,5 +1,3 @@
-import { FAQ_GRANDHITEK } from "./grandhitek-faq";
-
 const BASE_URL = "https://www.ohitech.co.kr";
 
 // 제품 카탈로그에 schema.org `Product` 타입은 의도적으로 쓰지 않는다.
@@ -173,33 +171,6 @@ export const TECO_META = {
   },
 };
 
-export const VACUUM_PUMP_META = {
-  ko: {
-    title: "드라이 진공 펌프 | Grand Hitek 한국 총판 — OHI Tech",
-    description:
-      "OHI Tech는 Grand Hitek(通嘉科技) 한국 총판입니다. 반도체·디스플레이·태양광·2차전지·LED 공정용 GLR·GMR·GHC·GS·GHR 드라이 진공 펌프와 GTP 분자 펌프를 공급하고 공정별 선정·견적을 지원합니다.",
-    keywords: "드라이 진공 펌프, 디스플레이 진공펌프, 태양광 진공펌프, 2차전지 진공펌프, 배터리 진공펌프, LED 진공펌프, 드라이 진공펌프, 드라이 펌프, 진공펌프, 반도체 진공펌프, 건식 진공펌프, 오일프리 진공펌프, 루츠 펌프, 다단 루츠 펌프, 클로 펌프, 클로 드라이 펌프, Etch 진공펌프, CVD 진공펌프, PECVD 펌프, LPCVD 펌프, ALD 펌프, 로드락 펌프, 수소 진공펌프, 분자 펌프, 터보 분자 펌프, 자기부상 분자 펌프, 통합 진공 시스템, 스크러버, Grand Hitek, Grandhitek, 그랜드하이텍, 通嘉科技, 통가과기, GLR, GMR, GHC, GS, GHR, GTP, dry vacuum pump, dry pump",
-  },
-  en: {
-    title: "Grand Hitek Dry Vacuum Pumps — Korea Distributor | OHI Tech",
-    description:
-      "Grand Hitek Master Distributor for Korea: GLR, GMR, GHC, GS and GHR dry vacuum pumps and GTP molecular pumps for semiconductor, display, solar and battery fabs.",
-    keywords: "dry vacuum pump, dry pump, semiconductor vacuum pump, display vacuum pump, solar PV vacuum pump, lithium battery vacuum pump, LED vacuum pump, multistage Roots dry pump, claw dry pump, etch dry pump, CVD dry pump, PECVD pump, LPCVD pump, ALD pump, load lock pump, hydrogen vacuum pump, molecular pump, turbo molecular pump, maglev molecular pump, integrated vacuum system, Grand Hitek, Grandhitek, 通嘉科技, GLR, GMR, GHC, GS, GHR, GTP",
-  },
-  zh: {
-    title: "干式真空泵 | 通嘉科技韩国总代理 — OHI Tech",
-    description:
-      "OHI Tech是通嘉科技韩国总代理，供应适用于半导体、新型显示、光伏、锂电、LED工艺的GLR、GMR、GHC、GS、GHR系列干式真空泵与GTP分子泵，并提供按工艺选型与报价支持。",
-    keywords: "干式真空泵, 干泵, 半导体真空泵, 显示面板真空泵, 光伏真空泵, 锂电真空泵, LED真空泵, 多级罗茨干泵, 爪式干泵, 刻蚀干泵, CVD干泵, PECVD干泵, LPCVD干泵, ALD干泵, 氢气真空泵, 分子泵, 磁悬浮分子泵, 集成一体机, 通嘉科技, Grand Hitek, GLR, GMR, GHC, GS, GHR, GTP",
-  },
-  ja: {
-    title: "ドライ真空ポンプ | Grand Hitek韓国総代理店 — OHI Tech",
-    description:
-      "OHI TechはGrand Hitek（通嘉科技）の韓国総代理店です。半導体・ディスプレイ・太陽光・リチウム電池・LED向けGLR・GMR・GHC・GS・GHRドライ真空ポンプとGTP分子ポンプを供給し、プロセス別の選定とお見積りをサポートします。",
-    keywords: "ドライ真空ポンプ, ドライポンプ, 半導体真空ポンプ, ディスプレイ真空ポンプ, 太陽光真空ポンプ, リチウム電池真空ポンプ, LED真空ポンプ, 多段ルーツドライポンプ, クロードライポンプ, Etch真空ポンプ, CVD真空ポンプ, PECVDポンプ, LPCVDポンプ, ALDポンプ, ロードロックポンプ, 水素真空ポンプ, 分子ポンプ, 磁気浮上分子ポンプ, 真空統合システム, Grand Hitek, 通嘉科技, GLR, GMR, GHC, GS, GHR, GTP",
-  },
-};
-
 export const PRODUCTS_META = {
   ko: {
     title: "제품 & 솔루션 — OHI Tech",
@@ -344,7 +315,6 @@ export function getMetaForCategory(category: string, locale: Locale) {
     case "semiconductor-parts": return SEMICONDUCTOR_META[locale];
     case "ev-charging":        return EV_META[locale];
     case "power-distribution": return TECO_META[locale];
-    case "vacuum-pump":        return VACUUM_PUMP_META[locale];
     default:                   return PRODUCTS_META[locale];
   }
 }
@@ -400,7 +370,6 @@ const CATEGORY_CRUMB = {
   "semiconductor-parts": { ko: "반도체 장비 부품", en: "Semiconductor Equipment Parts", zh: "半导体设备零部件", ja: "半導体装置部品" },
   "ev-charging":         { ko: "EV 충전 솔루션", en: "EV Charging Solutions", zh: "电动车充电解决方案", ja: "EV充電ソリューション" },
   "power-distribution":  { ko: "배전 & 드론 솔루션", en: "Power Distribution & Drone", zh: "配电与无人机解决方案", ja: "配電・ドローンソリューション" },
-  "vacuum-pump":         { ko: "드라이 진공 펌프", en: "Dry Vacuum Pumps", zh: "干式真空泵", ja: "ドライ真空ポンプ" },
 } as const;
 
 function buildBreadcrumb(locale: Locale, category: keyof typeof CATEGORY_CRUMB) {
@@ -727,7 +696,7 @@ export function SemiconductorJsonLd({ locale, faq }: { locale: Locale; faq?: Faq
         foundingDate: "1992",
         hasCredential: ["ISO 9001", "SEMI E47.1", "SEMI M1", "SEMI E1", "RoHS"],
       },
-      // 드라이 진공 펌프는 반도체 하위가 아니라 /products/vacuum-pump 카테고리(VacuumPumpJsonLd)에 있다.
+      // 드라이 진공 펌프는 반도체 하위가 아니라 Grand Hitek 브랜드 홈(/products/grandhitek)에 있다.
       catalogList("Semiconductor Equipment Parts — OHI Tech", [
         {
           name: "Electrostatic Chuck (ESC)",
@@ -979,104 +948,4 @@ export function TecoJsonLd({ locale }: { locale: Locale }) {
   );
 }
 
-export function VacuumPumpJsonLd({ locale }: { locale: Locale }) {
-  // 출처: Grand Hitek 공식 홈페이지(2026-10-22 수집)·회사소개서(2025.12). 화면(GrandhitekSection)과 같은 사실만 쓴다.
-  const url = `${BASE_URL}/products/vacuum-pump`;
-  const img = `${BASE_URL}/images/products/grandhitek`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        name: "OHI Tech",
-        url: BASE_URL,
-        description: "Master Distributor for Korea of Grand Hitek — dry vacuum pumps for semiconductor, display, solar PV, lithium battery and LED, integrated vacuum systems and molecular pumps",
-        areaServed: ["KR", "CN", "SG", "JP", "TW"],
-      },
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/products/vacuum-pump#grandhitek`,
-        name: "Beijing Grand Hitek Co., Ltd.",
-        alternateName: ["Grand Hitek", "Grandhitek", "通嘉科技", "北京通嘉宏瑞科技股份有限公司"],
-        logo: `${img}/logo.webp`,
-        foundingDate: "2012",
-        address: { "@type": "PostalAddress", addressCountry: "CN", addressLocality: "Beijing" },
-        numberOfEmployees: { "@type": "QuantitativeValue", minValue: 600 },
-        hasCredential: [
-          "SEMI S2-0724",
-          "SEMI S6-0618",
-          "SEMI S8-0218",
-          "SEMI S22",
-          "SEMI F47-0706",
-          "ETL",
-          "UL",
-          "CE",
-          "ISO 9001:2015",
-          "ISO 14001:2015",
-          "ISO 45001:2018",
-          "ISO 27001",
-          "GB/T 29490",
-        ],
-      },
-      catalogList("Dry Vacuum Pumps & Vacuum Systems — Grand Hitek", [
-        {
-          name: "Grand Hitek GLR / GLR-P Series Multistage Roots Dry Vacuum Pump",
-          description:
-            "Multistage Roots dry pump for clean and general processes: GLR120 to GLR5000 and GLR-P (GLR3000P, GLR5000), 110–4,500 m³/h maximum pumping speed. Recommended for semiconductor load lock, transfer, PVD and coater; display PVD, LL/TC, evaporation and Lami bonding; and lithium battery production processes.",
-          image: `${img}/glr.webp`,
-          url: `${url}#series-glr`,
-        },
-        {
-          name: "Grand Hitek GMR Series Multistage Roots Dry Vacuum Pump",
-          description:
-            "Multistage Roots dry pump mainly for semiconductor etch and ion implantation chambers: GMR200, GMR600, GMR1200, GMR1800 (210–1,800 m³/h). Low energy consumption (GMR600 0.8 kW, GMR1200 1.0 kW), corrosion resistance and a small footprint.",
-          image: `${img}/gmr.webp`,
-          url: `${url}#series-gmr`,
-        },
-        {
-          name: "Grand Hitek GHC Series Integrated Claw Dry Vacuum Pump",
-          description:
-            "Integrated claw dry pump with strong dust handling for harsh processes: GHC200 to GHC6000 (220–5,500 m³/h). Recommended for ALD, PECVD, LPCVD, SACVD, MOCVD and metal etch.",
-          image: `${img}/ghc.webp`,
-          url: `${url}#series-ghc`,
-        },
-        {
-          name: "Grand Hitek GS Series Integrated Claw Dry Vacuum Pump",
-          description: "New integrated claw dry pump for clean, general and harsh processes: GS1800 to GS6000 (1,800–5,500 m³/h), widely used in solar PV — recommended for cell PECVD, LPCVD and ALD (GS-S for crystal pulling).",
-          image: `${img}/gs.webp`,
-          url: `${url}#series-gs`,
-        },
-        {
-          name: "Grand Hitek GHR Series Multistage Roots Dry Vacuum Pump",
-          description: "Multistage Roots dry pump for high-flow H2 processes: GHR600, GHR700 (600–650 m³/h). Recommended for MOCVD, Si EPI, SiC EPI and HJT.",
-          image: `${img}/ghr.webp`,
-          url: `${url}#series-ghr`,
-        },
-        {
-          name: "Grand Hitek Integrated Vacuum Systems — Mizar, Megrez, Merak, Alioth, Phecda",
-          description:
-            "Integrated systems combining dry pumps with boosters, chillers, exhaust gas abatement or plasma units to reduce hookup costs, facility points, footprint and installation time.",
-          image: `${img}/system-merak.webp`,
-          url: `${url}#systems`,
-        },
-        {
-          name: "Grand Hitek GTP Molecular Pumps",
-          description:
-            "Magnetically levitated GTP-M (N2 1,850–4,300 L/s), grease-lubricated GTP-G/L (N2 300–4,200 L/s) and instrument GTP-H80/H80D (N2 90 L/s) molecular pumps.",
-          image: `${img}/gtp-m.webp`,
-          url: `${url}#molecular`,
-        },
-      ]),
-      buildBreadcrumb(locale, "vacuum-pump"),
-      faqPage(FAQ_GRANDHITEK[locale]),
-    ],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
+// VacuumPumpJsonLd는 /products/grandhitek 브랜드 홈(src/app/products/grandhitek/_seo.ts)으로 옮겼다(2026-12-07).

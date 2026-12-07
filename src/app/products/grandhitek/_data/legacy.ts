@@ -1,48 +1,40 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import type { Locale } from "@/i18n/dictionaries";
-import { FAQ_GRANDHITEK } from "./grandhitek-faq";
 
 /*
- * /products/vacuum-pump — Grand Hitek(北京通嘉宏瑞科技股份有限公司, 通嘉科技) 드라이 진공 펌프
- *   (반도체·디스플레이·태양광·2차전지·LED·산업용 진공 — 홈페이지 응용 분야 기준, 2026-10-22 Jino «반도체용만 있는 게 아니잖아»).
+ * Grand Hitek(北京通嘉宏瑞科技股份有限公司, 通嘉科技) 브랜드 홈 /products/grandhitek 의 기존 데이터·4개 언어 문구.
+ * 옛 한 페이지(/products/vacuum-pump, GrandhitekSection.tsx)에서 그대로 옮겨 와 쪽별로 나눠 쓴다(2026-12-07).
  *
- * 출처 두 가지만 쓴다. 자료에 없는 내용은 넣지 않는다.
- *  [홈페이지] www.grandhitek.com.cn · en.grandhitek.com.cn (2026-10-22 수집) — 라인업 모델·최대 배기속도,
- *             공정별 권장 제품, 통합 시스템·분자 펌프·서비스, 연혁·거점·자격. 두 자료가 어긋나면 이쪽(더 최근)을 쓴다.
- *  [회사소개서] Grand Hitek Company Introduction (2025.12) — 반도체 카탈로그·명명 규칙·타사 대응 모델,
- *             ETCH 추천표, 공정 난제 대응, 고객 실적, GMR 에너지 비교, 제품 인증, R&D.
+ * 출처(화면엔 표기하지 않음):
+ *  [홈페이지] www.grandhitek.com.cn · en.grandhitek.com.cn (2026-10-22 수집, 2026-12-07 재수집 — docs/mockups/grandhitek-hub/content-inventory.md)
+ *  [회사소개서] Grand Hitek Company Introduction (2025.12) · [회사소개 261204]
+ *  - 숫자는 두 출처가 일치하거나 단일 출처일 때만 싣는다. 중문↔영문이 어긋나는 값은 싣지 않는다.
  *  - 경쟁사 비교·점유율 수치에는 출처 문구를 붙인다. 고객사 마스킹(SXX·S**C 등)은 원문 그대로.
- *  - 고객사 로고(제3자 상표)는 쓰지 않는다. Grand Hitek 직통 연락처는 넣지 않는다(한국 창구 = OHI Tech).
- * 이미지: 홈페이지 제품 사진·로고 우선, 기술 도식은 회사소개서에서 추출(사용 허락: Jino 2026-10-22).
+ *  - 고객사 로고(제3자 상표)·Grand Hitek 직통 연락처·특허 분쟁은 넣지 않는다(한국 창구 = OHI Tech).
+ *  - 유지보수·오버홀·수리 서비스는 우리 약속처럼 보이지 않게 싣지 않는다(계약 ③, content-inventory «제외/주의»).
  */
+export const SLUG = "vacuum-pump";
+export const IMG = "/images/products/grandhitek";
 
-const SLUG = "vacuum-pump";
-const IMG = "/images/products/grandhitek";
-
-type L4<T = string> = Record<Locale, T>;
-type Img = { src: string; w: number; h: number };
+export type L4<T = string> = Record<Locale, T>;
+export type Img = { src: string; w: number; h: number };
 
 /* ─────────────────────────────────────────────
    LANGUAGE-NEUTRAL DATA
 ───────────────────────────────────────────── */
 
-type SeriesId = "glr" | "gmr" | "ghc" | "gs" | "ghr";
-type Mech = "roots" | "claw";
-type Grade = "clean" | "general" | "medium" | "harsh";
+export type SeriesId = "glr" | "gmr" | "ghc" | "gs" | "ghr" | "gt";
+export type Mech = "roots" | "claw" | "screw";
+export type Grade = "clean" | "general" | "medium" | "harsh";
 
 // [홈페이지] 제품 상세 사양표 — Model / Maximum Pumping Speed (m³/h)
-const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; models: string[]; speed: string; best: string[] | null; img: Img }[] = [
+export const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; models: string[]; speed: string; best: string[] | null; img: Img }[] = [
   {
     id: "glr",
     name: "GLR",
     mech: "roots",
     grades: ["clean", "general"],
     models: ["GLR120", "GLR500", "GLR600", "GLR1200", "GLR2000", "GLR3000", "GLR3500", "GLR5000"],
-    speed: "110 – 4,500 m³/h",
+    speed: "110 – 3,600 m³/h",
     best: ["Load Lock", "Transfer", "PVD", "Coater"],
     img: { src: `${IMG}/glr.webp`, w: 640, h: 621 },
   },
@@ -86,11 +78,22 @@ const DRY_SERIES: { id: SeriesId; name: string; mech: Mech; grades: Grade[]; mod
     best: ["MOCVD", "Si EPI", "SiC EPI", "HJT"],
     img: { src: `${IMG}/ghr.webp`, w: 604, h: 640 },
   },
+  // [홈페이지 12-07] 螺杆真空泵 GT 시리즈 — 锂电·光伏拉晶·真空镀膜(ProductDetail/43, 영문 44와 수치 일치)
+  {
+    id: "gt",
+    name: "GT",
+    mech: "screw",
+    grades: ["general"],
+    models: ["GT200S", "GT300S", "GT850S", "GT1800S", "GT3000S", "GT5000S"],
+    speed: "200 – 4,500 m³/h",
+    best: null,
+    img: { src: `${IMG}/gt.webp`, w: 1200, h: 900 },
+  },
 ];
 
 // [홈페이지] 半导体 응용 페이지 «应用挑战及应用领域» 표 — 1 = ●
-type Ch = 0 | 1;
-const PROCESS_TABLE: { process: string; series: string; cond: Ch; corr: Ch; dust: Ch; heat: Ch; comb: Ch; h2: Ch; fab68?: boolean }[] = [
+export type Ch = 0 | 1;
+export const PROCESS_TABLE: { process: string; series: string; cond: Ch; corr: Ch; dust: Ch; heat: Ch; comb: Ch; h2: Ch; fab68?: boolean }[] = [
   { process: "Load Lock", series: "GLR", cond: 0, corr: 0, dust: 0, heat: 0, comb: 0, h2: 0 },
   { process: "Transfer", series: "GLR", cond: 0, corr: 0, dust: 0, heat: 0, comb: 0, h2: 0 },
   { process: "PVD", series: "GLR", cond: 0, corr: 0, dust: 0, heat: 0, comb: 0, h2: 0 },
@@ -113,7 +116,7 @@ const PROCESS_TABLE: { process: string; series: string; cond: Ch; corr: Ch; dust
   { process: "HJT", series: "GHR", cond: 0, corr: 0, dust: 0, heat: 0, comb: 0, h2: 1 },
 ];
 
-const SYSTEMS: { id: string; name: string; zh: string; img: Img }[] = [
+export const SYSTEMS: { id: string; name: string; zh: string; img: Img }[] = [
   { id: "mizar", name: "Mizar", zh: "开阳", img: { src: `${IMG}/system-mizar.webp`, w: 458, h: 560 } },
   { id: "megrez", name: "Megrez", zh: "天权", img: { src: `${IMG}/system-megrez.webp`, w: 266, h: 445 } },
   { id: "merak", name: "Merak", zh: "天璇", img: { src: `${IMG}/system-merak.webp`, w: 560, h: 557 } },
@@ -122,13 +125,13 @@ const SYSTEMS: { id: string; name: string; zh: string; img: Img }[] = [
 ];
 
 // [홈페이지] 分子泵 — N₂ 抽速
-const MOLECULAR: { id: string; models: string; speed: string; img: Img }[] = [
+export const MOLECULAR: { id: string; models: string; speed: string; img: Img }[] = [
   { id: "gtp-m", models: "GTP-M2201 · GTP-M3400 · GTP-M4500", speed: "N₂ 1,850 – 4,300 L/s", img: { src: `${IMG}/gtp-m.webp`, w: 372, h: 480 } },
   { id: "gtp-g", models: "GTP-G300 · G800 · G1400 · G2400 · GTP-L4400", speed: "N₂ 300 – 4,200 L/s", img: { src: `${IMG}/gtp-g2400.webp`, w: 388, h: 480 } },
   { id: "gtp-h", models: "GTP-H80 · GTP-H80D", speed: "N₂ 90 L/s", img: { src: `${IMG}/gtp-h80.webp`, w: 373, h: 432 } },
 ];
 
-const SERVICE_IMG: (Img | null)[] = [
+export const SERVICE_IMG: (Img | null)[] = [
   null,
   { src: `${IMG}/service-y2o3.webp`, w: 640, h: 480 },
   { src: `${IMG}/service-cleaning.webp`, w: 640, h: 480 },
@@ -137,7 +140,7 @@ const SERVICE_IMG: (Img | null)[] = [
 
 // [회사소개서] p.15 반도체 카탈로그. 타사 대응 모델 표기(Edxx·Ebxx)는 원문 그대로.
 // 원문 Medium 200 행의 «GM200»은 같은 자료의 ETCH 추천표·설치 실적·홈페이지 표기(GMR200)로 통일.
-const CATALOG: { duty: string; series: string; mech: Mech; speed: string; model: string; ed: string; eb: string; set?: boolean }[] = [
+export const CATALOG: { duty: string; series: string; mech: Mech; speed: string; model: string; ed: string; eb: string; set?: boolean }[] = [
   { duty: "Light", series: "GLR", mech: "roots", speed: "120", model: "GLR120", ed: "IXL120N", eb: "EVS-20(P/N)" },
   { duty: "Light", series: "GLR", mech: "roots", speed: "600", model: "GLR600", ed: "iXL600N", eb: "EVS-100(P/N)" },
   { duty: "Light", series: "GLR", mech: "roots", speed: "1,200", model: "GLR1200", ed: "IXL1000N", eb: "EVS-200(P/N)" },
@@ -158,7 +161,7 @@ const CATALOG: { duty: string; series: string; mech: Mech; speed: string; model:
 ];
 
 // [회사소개서] p.7 Key Customers recognition — 고객명은 원문 표기
-const KEY_CUSTOMERS = [
+export const KEY_CUSTOMERS = [
   { name: "SXX", process: "Logic", units: "400+", best: "23,000h+" },
   { name: "CXMT", process: "DRAM", units: "800+", best: "17,000h+" },
   { name: "HH Group", process: "Logic", units: "700+", best: "12,000h+" },
@@ -168,7 +171,7 @@ const KEY_CUSTOMERS = [
 ];
 
 // [회사소개서] p.21 Semi Installbase(China) — 마스킹 원문 그대로, qty는 원문에 있는 값만
-const INSTALL_BASE: { customer: string | L4; qty?: string; rows: { module: string; models: string; hours: string; qty?: string }[] }[] = [
+export const INSTALL_BASE: { customer: string | L4; qty?: string; rows: { module: string; models: string; hours: string; qty?: string }[] }[] = [
   { customer: "S**C", qty: "412", rows: [
     { module: "CVD", models: "GHC6000, GHC3000, GHC1800T", hours: "30,000+" },
     { module: "CVD", models: "GHC1800T", hours: "10,000+" },
@@ -220,20 +223,20 @@ const INSTALL_BASE: { customer: string | L4; qty?: string; rows: { module: strin
 ];
 
 // [회사소개서] p.19 GMR 에너지 비교 — 시리즈명은 원문(GMR·iXM·SGM). [홈페이지] GMR 사양표 운전전력 0.8/1.0 kW와 일치.
-const POWER_KW = [
+export const POWER_KW = [
   { cls: "600", gmr: 0.8, ixm: 1.1, sgm: 1.6 },
   { cls: "1200", gmr: 1.0, ixm: 1.3, sgm: 1.8 },
 ];
 // 금액 표시 통화 — Jino 2026-10-22 19:08: 한국어는 원화, 영어는 US$, 일본어는 엔화로 환산(중국어는 RMB 원값).
 // 환율: ECB 기준환율 2026-10-21 교차환산(EUR = 1.1234 USD = 177.36 JPY = 7.4999 CNY = 1489.15 KRW). 바꿀 땐 여기 한 곳만.
-const CNY_TO: Partial<Record<Locale, { code: "KRW" | "USD" | "JPY"; rate: number }>> = {
+export const CNY_TO: Partial<Record<Locale, { code: "KRW" | "USD" | "JPY"; rate: number }>> = {
   ko: { code: "KRW", rate: 198.556 },
   en: { code: "USD", rate: 0.149789 },
   ja: { code: "JPY", rate: 23.6483 },
 };
 
 /** RMB 금액을 로케일 통화로. bar = 막대 값, approx = «약 ○○» 요약, unit = 단가. zh는 RMB 그대로. */
-function money(locale: Locale, rmb: number, kind: "bar" | "approx" | "unit"): string {
+export function money(locale: Locale, rmb: number, kind: "bar" | "approx" | "unit"): string {
   const fx = CNY_TO[locale];
   if (!fx) return kind === "bar" ? rmb.toLocaleString("en-US") : `${rmb} RMB`;
   const v = rmb * fx.rate;
@@ -242,17 +245,28 @@ function money(locale: Locale, rmb: number, kind: "bar" | "approx" | "unit"): st
   return kind === "bar" ? `${(v / 1e8).toFixed(1)}億円` : kind === "approx" ? `約${(v / 1e8).toFixed(1)}億円` : `約${v.toFixed(1)}円`;
 }
 
+/** 대당 연간 비용처럼 수백만 원 단위 금액 — 천 단위 구분. ko 만 원, en US$, ja 円, zh RMB 원값. */
+export function moneyMid(locale: Locale, rmb: number): string {
+  const fx = CNY_TO[locale];
+  if (!fx) return `${Math.round(rmb).toLocaleString("en-US")} RMB`;
+  const v = rmb * fx.rate;
+  if (fx.code === "KRW") return `약 ${Math.round(v / 10000).toLocaleString("ko-KR")}만 원`;
+  if (fx.code === "USD") return `≈ US$${Math.round(v).toLocaleString("en-US")}`;
+  return `約${Math.round(v).toLocaleString("ja-JP")}円`;
+}
+
 /** 문구 안의 {a:RMB}(요약 금액)·{u:RMB}(단가) 자리표시를 로케일 통화로 바꾼다. */
-function fxText(locale: Locale, text: string): string {
+export function fxText(locale: Locale, text: string): string {
   return text.replace(/\{(a|u):([\d.]+)\}/g, (_, k: string, n: string) => money(locale, Number(n), k === "a" ? "approx" : "unit"));
 }
 
-const COST_RMB = [
+// 절감액 요약(costHighlights의 {a:…})은 표 값 차이와 맞춘다: 600급 sgm−gmr = 52,122,000 · 1200급 147,168,000−75,336,000 = 71,832,000 (각각 −50%·−49%).
+export const COST_RMB = [
   { cls: "600", gmr: 52_122_000, ixm: 79_847_400, sgm: 104_244_000 },
   { cls: "1200", gmr: 75_336_000, ixm: 88_607_400, sgm: 147_168_000 },
 ];
 
-const CERTS = {
+export const CERTS = {
   // [회사소개 261204] 19쪽 — SEMI S22, ISO 27001, GB/T 29490 추가(2026-12-04)
   semi: ["SEMI S2-0724", "SEMI S6-0618", "SEMI S8-0218", "SEMI S22", "SEMI F47-0706"],
   naeu: ["ETL", "UL", "CE"],
@@ -266,7 +280,7 @@ const CERTS = {
  *  자료끼리 어긋나는 사양 수치(운전전력·배기속도 등)는 싣지 않는다. 용어: 배가스·스크러버(Slack #sales-pump-grandhhitek 12-04).
  *  4개 언어 모두 채움(없는 언어는 블록이 숨는다).
  */
-type EnrichCopy = {
+export type EnrichCopy = {
   mapTitle: string;
   mapSub: string;
   flow: { name: string; note?: string }[];
@@ -285,7 +299,7 @@ type EnrichCopy = {
   specs: { value: string; label: string }[];
 };
 
-const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
+export const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
   ko: {
     mapTitle: "진공 시스템 한눈에 보기",
     mapSub: "핵심 공정의 기반은 진공입니다. Grand Hitek 라인업은 진공 형성부터 배가스 처리까지 진공 시스템의 핵심 단계를 커버합니다.",
@@ -379,7 +393,7 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
     stagesTitle: "Lineup",
     stages: [
       { title: "Vacuum Generation", items: ["Dry vacuum pumps", "Molecular pumps", "Integrated systems"] },
-      { title: "Vacuum Maintenance", items: ["Vacuum valves", "CMS", "Secondary piping"] },
+      { title: "Holding Vacuum", items: ["Vacuum valves", "CMS", "Secondary piping"] },
       { title: "Exhaust Gas Treatment", items: ["Scrubbers"] },
       { title: "Temperature Control · Parts", items: ["Chillers", "Heating jackets", "Sealing rings"] },
     ],
@@ -593,9 +607,9 @@ const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
 };
 
 // [홈페이지] 应用领域 — 산업별 응용 페이지(lingyuList/…)와 홈 «适配工艺». 이미지: site/images/applications.
-type ChKey = "cond" | "corr" | "dust" | "heat" | "comb" | "h2" | "pyro" | "freq" | "moist" | "solv";
-type IndustryId = "semi" | "display" | "solar" | "battery" | "led";
-const INDUSTRIES: { id: IndustryId; img: Img | null; anchor?: Anchor }[] = [
+export type ChKey = "cond" | "corr" | "dust" | "heat" | "comb" | "h2" | "pyro" | "freq" | "moist" | "solv";
+export type IndustryId = "semi" | "display" | "solar" | "battery" | "led";
+export const INDUSTRIES: { id: IndustryId; img: Img | null; anchor?: Anchor }[] = [
   { id: "semi", img: { src: `${IMG}/industry-semiconductor.webp`, w: 800, h: 400 }, anchor: "selection" },
   { id: "display", img: { src: `${IMG}/industry-display.webp`, w: 800, h: 400 } },
   { id: "solar", img: { src: `${IMG}/industry-solar.webp`, w: 800, h: 400 } },
@@ -603,17 +617,17 @@ const INDUSTRIES: { id: IndustryId; img: Img | null; anchor?: Anchor }[] = [
   { id: "led", img: null, anchor: "molecular" },
 ];
 
-const STATOR_IMG: Img = { src: `${IMG}/stator-rotor.webp`, w: 233, h: 213 };
-const PMSM_IMG: Img = { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 };
+export const STATOR_IMG: Img = { src: `${IMG}/stator-rotor.webp`, w: 233, h: 213 };
+export const PMSM_IMG: Img = { src: `${IMG}/pmsm-motor.webp`, w: 720, h: 514 };
 
-const ANCHORS = ["industries", "system-map", "dry-pumps", "selection", "systems", "molecular", "services", "references", "energy", "technology", "catalog", "certifications", "company", "faq"] as const;
-type Anchor = (typeof ANCHORS)[number];
+export const ANCHORS = ["industries", "system-map", "dry-pumps", "selection", "systems", "molecular", "services", "references", "energy", "technology", "catalog", "certifications", "company", "faq"] as const;
+export type Anchor = (typeof ANCHORS)[number];
 
 /* ─────────────────────────────────────────────
    LOCALIZED COPY
 ───────────────────────────────────────────── */
 
-type Copy = {
+export type Copy = {
   eyebrow: string;
   title: string;
   lead: string;
@@ -732,7 +746,7 @@ type Copy = {
   ctaDesc: string;
 };
 
-const COPY: L4<Copy> = {
+export const COPY: L4<Copy> = {
   ko: {
     eyebrow: "Grand Hitek · 通嘉科技 — 한국 총판 OHI Tech",
     title: "드라이 진공 펌프",
@@ -761,9 +775,9 @@ const COPY: L4<Copy> = {
       { value: "2012", label: "설립 · 중국 베이징" },
       { value: "600+", label: "임직원" },
       { value: "60,000㎡+", label: "총 공장 면적" },
-      { value: "220+", label: "누적 등록 특허 (2015년~)" },
-      { value: "30,000+", label: "누적 출하 대수 (2024, 반도체 2,000+)" },
-      { value: "15%", label: "중국 본토 반도체 점유율 (2025)" },
+      { value: "270+", label: "누적 등록 특허 (2015년~)" },
+      { value: "35,000+", label: "누적 출하 대수 (반도체 5,000+)" },
+      { value: "15%", label: "중국 본토 반도체 점유율 (2025, 회사 자료)" },
     ],
 
     indTitle: "적용 산업",
@@ -1005,7 +1019,7 @@ const COPY: L4<Copy> = {
     dryTitle: "드라이 진공 펌프",
     drySub: "아래 버튼으로 산업별로 쓰이는 시리즈와 적용 공정을 볼 수 있습니다.",
     lbl: { mech: "구조", speed: "최대 배기속도", models: "모델", grade: "적용 공정", best: "권장 공정 (반도체)", markets: "주요 산업", options: "사양 옵션" },
-    mech: { roots: "다단 루츠 (Multistage Roots)", claw: "일체형 클로 (Integrated Claw)" },
+    mech: { roots: "다단 루츠 (Multistage Roots)", claw: "일체형 클로 (Integrated Claw)", screw: "스크루 (Screw)" },
     grade: { clean: "클린", general: "일반", medium: "중간", harsh: "가혹" },
     seriesDesc: {
       glr: "클린·일반 공정용 다단 루츠 드라이 펌프입니다. 신뢰성이 높고 운전 비용이 매우 낮습니다.",
@@ -1013,6 +1027,7 @@ const COPY: L4<Copy> = {
       ghc: "클린·일반·가혹 공정 모두에 쓰는 신형 일체형 클로 드라이 펌프입니다. 분진 처리 능력이 매우 강해 가혹 공정의 우선 선택지이며, 운전 비용이 매우 낮습니다.",
       gs: "클린·일반·가혹 공정에 쓰는 신형 일체형 클로 드라이 펌프입니다. 신뢰성이 높고 운전 비용이 매우 낮습니다.",
       ghr: "고유량 수소(H₂) 적용을 위해 개발된 다단 루츠 드라이 펌프입니다. 중간·가혹 공정용으로 배기 능력이 강하고 신뢰성이 높습니다.",
+      gt: "일반 진공·저압 공정과 분진이 많은 현장을 위한 스크루 드라이 펌프입니다. 배기가 빠르고 도달 진공이 깊으며 분진에 강해 산업용 진공 라인에 잘 맞고, 쓰는 기간 전체의 운전 비용을 낮게 유지합니다.",
     },
     seriesMarkets: {
       glr: "반도체 · 디스플레이 · LED · 2차전지 · 태양광",
@@ -1020,9 +1035,10 @@ const COPY: L4<Copy> = {
       ghc: "반도체 · 디스플레이",
       gs: "태양광 등",
       ghr: "반도체 · LED · 태양광",
+      gt: "2차전지 · 태양광 잉곳 성장 · 진공 코팅",
     },
     seriesOptions: { gmr: "N: 니켈합금 (부식성 공정)", ghc: "T: 고온 · Z: 초고온 · L: 저온" },
-    glrP: "GLR-P 시리즈: GLR3000P · GLR5000 (3,380 – 4,500 m³/h)",
+    glrP: "P 표기 모델: GLR2000(P) · GLR3000(P)",
     gsBest: "태양광(PV) 공정 등",
 
     recLbl: {"process": "공정", "application": "적용 분야", "series": "권장", "note": "비고", "dot": "● = 해당 공정의 주요 과제"},
@@ -1357,7 +1373,7 @@ const COPY: L4<Copy> = {
     costTitle: "5년 유틸리티 비용 (원, 2026.10 환율 환산)",
     cls: (n) => `${n}급`,
     powerHighlights: ["GMR600 vs SGM600A: −50% (−0.8 kW)", "GMR1200 vs SGM1200A: −44% (−0.8 kW)"],
-    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52000000})", "GMR1200 vs SGM1200A: −49% ({a:70000000})"],
+    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52122000})", "GMR1200 vs SGM1200A: −49% ({a:71832000})"],
     conditions:
       "산출 조건: 12인치 웨이퍼 10만 장 생산능력 팹에서 600급·1200급 중부하(Medium) 펌프 각 1,000대를 5년간 운전, 전력+PCW+N₂ 비용 합산. 전력 {u:1}/kWh, N₂ {u:0.25}/m³, PCW {u:0.5}/m³.",
     energySource: "실제 절감 효과는 공정·운전 조건에 따라 다릅니다.",
@@ -1422,7 +1438,7 @@ const COPY: L4<Copy> = {
       "고신기술기업(高新技术企业) — GR202311004449, 2023.11",
       "베이징시 전정특신 중소기업 — 2024ZJTX1752, 2024.10 ~ 2027.10",
       "베이징시 신기술·신제품 — XCP2023IC0015, 진공 펌프 GS1800-1800C, 2023.12",
-      "발명 특허 ZL 2023 1 0292694.X · ZL 2023 1 0338837.6 등, 누적 등록 특허 220건 이상 (2015년~)",
+      "발명 특허 ZL 2023 1 0292694.X · ZL 2023 1 0338837.6 등, 누적 등록 특허 270건 이상 (2015년~)",
     ],
 
     companyTitle: "회사 소개",
@@ -1431,31 +1447,30 @@ const COPY: L4<Copy> = {
     history: [
       { year: "2026", items: ["베이징·우한·항저우 3곳 부지 확보·증설", "일본·싱가포르 자회사 설립"] },
       { year: "2025", items: ["중국 본토 반도체 점유율 15%로 상승", "통합 시스템·GHR 시리즈 출시", "반도체 전 공정 커버", "시리즈 B+ 투자 완료", "해외 시장 첫 진출"] },
-      { year: "2024", items: ["GLR 시리즈 개발·검증", "누적 출하 30,000대+ (반도체 2,000대+)", "디스플레이 분야 중국 내 점유율 65% 초과"] },
+      { year: "2024", items: ["GLR 시리즈 개발·검증", "누적 출하 30,000대 돌파", "디스플레이 분야 중국 내 점유율 65% 초과"] },
       { year: "2023", items: ["GS·GMR 등 시리즈 잇따라 출시 (태양광·반도체 공정)", "태양광 셀 분야 점유율 50% 돌파", "베이징 이좡 기지 증설·가동, 월 2,000대 안정 생산"] },
       { year: "2022", items: ["GS 시리즈 개발·검증", "신규 펌프 생산능력 월 300대 달성"] },
       { year: "2021", items: ["시리즈 A 투자 완료", "반도체 시장 정식 진입"] },
       { year: "2020", items: ["소량 검증 통과"] },
-      { year: "2019", items: ["GHC 시리즈 검증 통과·소량 출하", "화동 지역 부품 재생·진공 펌프 유지보수 사업 가속"] },
+      { year: "2019", items: ["GHC 시리즈 검증 통과·소량 출하"] },
       { year: "2018", items: ["소프트웨어 저작권 다수 취득", "DP 제어 시스템 개발", "GHC 시리즈 고객사 데모"] },
       { year: "2017", items: ["GHC·MB 시리즈 개발", "디스플레이·반도체 가혹 공정 진입"] },
-      { year: "2016", items: ["우시(无锡) 생산기지 설립", "화중 지역 진공 펌프 유지보수 사업 확대", "DP 고객사 공정 데모 시작"] },
+      { year: "2016", items: ["우시(无锡) 생산기지 설립", "DP 고객사 공정 데모 시작"] },
       { year: "2015", items: ["핵심 부품 개발 성공, 자체 개발 시작"] },
-      { year: "2012", items: ["회사 설립, 무역 사업과 브랜드 진공 펌프 유지보수 서비스 시작"] },
+      { year: "2012", items: ["베이징에서 회사 설립"] },
     ],
     basesTitle: "생산 · R&D · 서비스 거점",
-    basesSummary: "중국 본토와 일본·싱가포르에 4대 생산기지·4대 R&D 기지·7대 운영·서비스 센터를 두고 있으며, 총 공장 면적은 60,000㎡ 이상입니다.",
+    basesSummary: "중국 본토와 일본·싱가포르 등에 생산기지 3곳과 R&D 센터 4곳을 두고 있으며, 공장 면적은 모두 합쳐 60,000㎡를 넘습니다.",
     basesCols: ["지역", "역할", "상태"],
     bases: [
-      { loc: "베이징 (본사, 이좡)", role: "경영 본부(신규 캠퍼스 건설 중) · R&D 본부 · 판매 플랫폼 · 신규 펌프·스크러버·칠러 생산 · 펌프 오버홀", status: "운영", building: false },
+      { loc: "베이징 (본사, 이좡)", role: "경영 본부(신규 캠퍼스 건설 중) · R&D 본부 · 판매 플랫폼 · 신규 펌프·스크러버·칠러 생산", status: "운영", building: false },
       { loc: "허베이 랑팡", role: "생산 · 부품 세정", status: "운영", building: false },
-      { loc: "상하이 민항", role: "통합 장비 R&D·생산 · 브랜드 펌프 오버홀", status: "운영", building: false },
-      { loc: "산시 시안", role: "분자 펌프 R&D · 오버홀", status: "운영", building: false },
+      { loc: "상하이 민항", role: "통합 장비 R&D·생산", status: "운영", building: false },
+      { loc: "산시 시안", role: "분자 펌프 R&D", status: "운영", building: false },
       { loc: "일본", role: "기술센터 (2026 자회사 설립)", status: "운영", building: false },
-      { loc: "싱가포르", role: "펌프 오버홀 · 판매 플랫폼, 싱가포르·말레이시아 대상 (2026 자회사 설립)", status: "운영", building: false },
+      { loc: "싱가포르", role: "판매 플랫폼, 싱가포르·말레이시아 대상 (2026 자회사 설립)", status: "운영", building: false },
       { loc: "저장 항저우", role: "신규 펌프 생산", status: "건설 중", building: true },
-      { loc: "후베이 우한", role: "펌프 오버홀 · 생산", status: "건설 중", building: true },
-      { loc: "쓰촨 청두", role: "펌프 오버홀", status: "건설 중", building: true },
+      { loc: "후베이 우한", role: "생산", status: "건설 중", building: true },
     ],
     rdTitle: "R&D 역량",
     rdItems: [
@@ -1499,9 +1514,9 @@ const COPY: L4<Copy> = {
       { value: "2012", label: "Founded · Beijing, China" },
       { value: "600+", label: "Employees" },
       { value: "60,000㎡+", label: "Total factory area" },
-      { value: "220+", label: "Authorized patents (since 2015)" },
-      { value: "30,000+", label: "Units shipped (2024; 2,000+ for semiconductor)" },
-      { value: "15%", label: "Semiconductor share, mainland China (2025)" },
+      { value: "270+", label: "Authorized patents (since 2015)" },
+      { value: "35,000+", label: "Units shipped to date (5,000+ for semiconductor)" },
+      { value: "15%", label: "Semiconductor share, mainland China (2025, company data)" },
     ],
 
     indTitle: "Industries & Applications",
@@ -1598,7 +1613,7 @@ const COPY: L4<Copy> = {
                             "text": "HJT (high-flow H₂)"
                       }
                 ],
-                "note": "The GS series serves clean, general and harsh processes with high reliability and extremely low operating cost."
+                "note": "GS pumps handle clean, general and harsh duty alike; they are dependable and inexpensive to run."
           },
           "battery": {
                 "name": "Lithium-ion Battery",
@@ -1743,14 +1758,15 @@ const COPY: L4<Copy> = {
     dryTitle: "Dry Vacuum Pumps",
     drySub: "Use the buttons below to see which series and processes apply to each industry.",
     lbl: { mech: "Mechanism", speed: "Max pumping speed", models: "Models", grade: "Process duty", best: "Recommended (semiconductor)", markets: "Industries", options: "Options" },
-    mech: { roots: "Multistage Roots", claw: "Integrated Claw" },
+    mech: { roots: "Multistage Roots", claw: "Integrated Claw", screw: "Screw" },
     grade: { clean: "Clean", general: "General", medium: "Medium", harsh: "Harsh" },
     seriesDesc: {
-      glr: "Multistage Roots dry pump for clean and general processes, with high reliability and extremely low operating cost.",
+      glr: "Multistage Roots dry pump built for clean and general duty. It is dependable in service and very inexpensive to run.",
       gmr: "Multistage Roots dry pump for clean and general processes, mainly used in semiconductor etch and ion implantation chambers. Low energy consumption, corrosion resistance and a small footprint.",
-      ghc: "New integrated claw dry pump for clean, general and harsh processes. Its strong dust handling makes it the first choice for harsh applications, at extremely low operating cost.",
-      gs: "New integrated claw dry pump for clean, general and harsh processes, with high reliability and extremely low operating cost.",
+      ghc: "Integrated claw dry pump that covers clean, general and harsh duty. Because it copes so well with powder, it is the usual pick for harsh steps, and its running cost stays very low.",
+      gs: "Integrated claw dry pump for clean, general and harsh duty; dependable in service and very inexpensive to run.",
       ghr: "Multistage Roots dry pump developed for high-flow hydrogen (H₂) applications in medium and harsh processes, with strong pumping capacity and high reliability.",
+      gt: "Screw-type dry pump for general vacuum duty, low-pressure steps and dusty sites. It pumps down fast, reaches a deep vacuum and copes well with powder, so it suits industrial vacuum lines while keeping running costs low over its service life.",
     },
     seriesMarkets: {
       glr: "Semiconductor · display · LED · lithium battery · solar PV",
@@ -1758,9 +1774,10 @@ const COPY: L4<Copy> = {
       ghc: "Semiconductor · display",
       gs: "Solar PV and more",
       ghr: "Semiconductor · LED · solar PV",
+      gt: "Lithium battery · PV crystal pulling · vacuum coating",
     },
     seriesOptions: { gmr: "N: nickel alloy (corrosive processes)", ghc: "T: high temp · Z: ultra-high temp · L: low temp" },
-    glrP: "GLR-P series: GLR3000P · GLR5000 (3,380 – 4,500 m³/h)",
+    glrP: "P-type models: GLR2000(P) · GLR3000(P)",
     gsBest: "Solar PV processes and more",
 
     recLbl: {"process": "Process", "application": "Application", "series": "Series", "note": "Note", "dot": "● = key challenge of the process"},
@@ -2095,7 +2112,7 @@ const COPY: L4<Copy> = {
     costTitle: "5-year utility cost (US$, converted at Oct 2026 rates)",
     cls: (n) => `${n} class`,
     powerHighlights: ["GMR600 vs SGM600A: −50% (−0.8 kW)", "GMR1200 vs SGM1200A: −44% (−0.8 kW)"],
-    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52000000})", "GMR1200 vs SGM1200A: −49% ({a:70000000})"],
+    costHighlights: ["GMR600 vs SGM600A: −50% ({a:52122000})", "GMR1200 vs SGM1200A: −49% ({a:71832000})"],
     conditions:
       "Assumptions: a 12-inch fab with 100,000-wafer capacity running 1,000 medium-duty pumps each of the 600 and 1200 class for five years; power + PCW + N₂ costs. Power {u:1}/kWh, N₂ {u:0.25}/m³, PCW {u:0.5}/m³.",
     energySource: "Actual savings vary with process and operating conditions.",
@@ -2128,7 +2145,7 @@ const COPY: L4<Copy> = {
     ],
     paramNotes: ["Different challenges require different dry pump mechanical designs.", "Pump temperature control is a core factor.", "Each application needs tailored nitrogen purge settings."],
     conceptTitle: "PPACS® Product Concept",
-    conceptLead: "Better performance · lower energy consumption · smaller footprint · lower cost · safer operation",
+    conceptLead: "Higher performance, less energy, a smaller footprint, lower cost and safer operation",
     concepts: [
       { title: "Performance Enhanced", desc: "Stability · reliability · consistency" },
       { title: "Power Optimized", desc: "Cut vacuum system energy consumption by 30–50% by 2030" },
@@ -2160,7 +2177,7 @@ const COPY: L4<Copy> = {
       "High-tech enterprise — GR202311004449, Nov 2023",
       "Beijing specialized and sophisticated SME — 2024ZJTX1752, Oct 2024 – Oct 2027",
       "Beijing new technology & new product — XCP2023IC0015, vacuum pump GS1800-1800C, Dec 2023",
-      "Invention patents ZL 2023 1 0292694.X, ZL 2023 1 0338837.6 and more; 220+ authorized patents since 2015",
+      "Invention patents ZL 2023 1 0292694.X, ZL 2023 1 0338837.6 and more; 270+ authorized patents since 2015",
     ],
 
     companyTitle: "About Grand Hitek",
@@ -2169,31 +2186,30 @@ const COPY: L4<Copy> = {
     history: [
       { year: "2026", items: ["Land secured to expand production in Beijing, Wuhan and Hangzhou", "Japanese and Singapore subsidiaries established"] },
       { year: "2025", items: ["Semiconductor share in mainland China rose to 15%", "Integrated machines and GHR series launched", "Full semiconductor process coverage", "Series B+ financing completed", "First overseas market entry"] },
-      { year: "2024", items: ["GLR series developed and verified", "Cumulative shipments 30,000+ units (2,000+ for semiconductor)", "Domestic share in advanced displays exceeded 65%"] },
+      { year: "2024", items: ["GLR series developed and verified", "Cumulative shipments passed 30,000 units", "Domestic share in advanced displays exceeded 65%"] },
       { year: "2023", items: ["GS, GMR and other series launched for solar PV and semiconductor processes", "Share in PV cells exceeded 50%", "Beijing Yizhuang base expanded, stable output of 2,000 units/month"] },
       { year: "2022", items: ["GS series developed and verified", "New pump capacity reached 300 units/month"] },
       { year: "2021", items: ["Series A financing completed", "Officially entered the semiconductor market"] },
       { year: "2020", items: ["Small-batch verification passed"] },
-      { year: "2019", items: ["GHC series verified and shipped in small batches", "Parts recycling and pump service business accelerated in East China"] },
+      { year: "2019", items: ["GHC series verified and shipped in small batches"] },
       { year: "2018", items: ["Multiple software copyrights obtained", "DP control system developed", "GHC series client demos"] },
       { year: "2017", items: ["GHC and MB series developed", "Entered display and semiconductor harsh process applications"] },
-      { year: "2016", items: ["Wuxi production base established", "Pump maintenance business expanded in Central China", "DP client process demos started"] },
+      { year: "2016", items: ["Wuxi production base established", "DP client process demos started"] },
       { year: "2015", items: ["Key components developed; independent development began"] },
-      { year: "2012", items: ["Company founded; started trading and branded vacuum pump service"] },
+      { year: "2012", items: ["Company founded in Beijing"] },
     ],
     basesTitle: "Production, R&D and Service Network",
-    basesSummary: "Four production bases, four R&D bases and seven O&M service centers across mainland China, Japan and Singapore, with more than 60,000㎡ of total factory area.",
+    basesSummary: "Grand Hitek runs three production bases and four R&D centers in mainland China, Japan, Singapore and elsewhere, on a combined factory floor area above 60,000㎡.",
     basesCols: ["Location", "Role", "Status"],
     bases: [
-      { loc: "Beijing (HQ, E-Town)", role: "Management headquarters (new campus under construction) · R&D headquarters · sales platform · production of new pumps, scrubbers and chillers · pump overhaul", status: "Operating", building: false },
+      { loc: "Beijing (HQ, E-Town)", role: "Management headquarters (new campus under construction) · R&D headquarters · sales platform · production of new pumps, scrubbers and chillers", status: "Operating", building: false },
       { loc: "Langfang, Hebei", role: "Production · parts cleaning", status: "Operating", building: false },
-      { loc: "Minhang, Shanghai", role: "All-in-one machine R&D and production · branded pump overhaul", status: "Operating", building: false },
-      { loc: "Xi'an, Shaanxi", role: "Molecular pump R&D and overhaul", status: "Operating", building: false },
+      { loc: "Minhang, Shanghai", role: "All-in-one machine R&D and production", status: "Operating", building: false },
+      { loc: "Xi'an, Shaanxi", role: "Molecular pump R&D", status: "Operating", building: false },
       { loc: "Japan", role: "Technology center (subsidiary established 2026)", status: "Operating", building: false },
-      { loc: "Singapore", role: "Pump overhaul and sales platform covering Singapore and Malaysia (subsidiary established 2026)", status: "Operating", building: false },
+      { loc: "Singapore", role: "Sales platform covering Singapore and Malaysia (subsidiary established 2026)", status: "Operating", building: false },
       { loc: "Hangzhou, Zhejiang", role: "Production of new pumps", status: "Under construction", building: true },
-      { loc: "Wuhan, Hubei", role: "Pump overhaul and production", status: "Under construction", building: true },
-      { loc: "Chengdu, Sichuan", role: "Pump overhaul", status: "Under construction", building: true },
+      { loc: "Wuhan, Hubei", role: "Production", status: "Under construction", building: true },
     ],
     rdTitle: "R&D Capabilities",
     rdItems: [
@@ -2213,7 +2229,7 @@ const COPY: L4<Copy> = {
     eyebrow: "通嘉科技 Grand Hitek — 韩国总代理 OHI Tech",
     title: "干式真空泵",
     lead:
-      "通嘉科技（北京通嘉宏瑞科技股份有限公司，Grand Hitek）成立于2012年，深耕干式真空泵装备及系统集成方案，集研发、生产与服务于一体。公司依托独创的PPACS®产品理念自研全系列干式真空泵与精密核心配件，产品广泛应用于半导体、光伏、锂电、新型显示、LED、工业真空等领域，适配真空镀膜、刻蚀、离子注入等晶圆级高端制程。OHI Tech作为通嘉科技韩国总代理，为客户提供按工艺条件的选型与报价支持。",
+      "通嘉科技（Grand Hitek，全称北京通嘉宏瑞科技股份有限公司）2012 年成立于北京，专注干式真空泵设备与系统集成方案，研发、生产和服务一体运营。公司依托独创的PPACS®产品理念自研全系列干式真空泵与精密核心配件，产品广泛应用于半导体、光伏、锂电、新型显示、LED、工业真空等领域，适配真空镀膜、刻蚀、离子注入等晶圆级高端制程。OHI Tech作为通嘉科技韩国总代理，为客户提供按工艺条件的选型与报价支持。",
     badge: "韩国总代理",
     ctaInquiry: "立即咨询",
     ctaQuote: "索取报价",
@@ -2237,9 +2253,9 @@ const COPY: L4<Copy> = {
       { value: "2012", label: "成立 · 中国北京" },
       { value: "600+", label: "员工" },
       { value: "60,000㎡+", label: "总厂区面积" },
-      { value: "220+", label: "累计授权专利（2015年起）" },
-      { value: "30,000+", label: "累计出货台数（2024年，半导体2,000+）" },
-      { value: "15%", label: "半导体大陆市占率（2025年）" },
+      { value: "270+", label: "累计授权专利（2015年起）" },
+      { value: "35,000+", label: "已交付总台数（半导体领域5,000+）" },
+      { value: "15%", label: "中国大陆半导体份额（2025年，公司数据）" },
     ],
 
     indTitle: "应用领域",
@@ -2336,7 +2352,7 @@ const COPY: L4<Copy> = {
                             "text": "HJT（高流量H₂）"
                       }
                 ],
-                "note": "GS系列可应用于清洁、一般及苛刻工艺，可靠性高，使用成本极低。"
+                "note": "GS 系列在洁净、一般、严苛三类工况下都能用，运行稳定，使用费用很低。"
           },
           "battery": {
                 "name": "锂电",
@@ -2375,7 +2391,7 @@ const COPY: L4<Copy> = {
                 "rows": [
                       {
                             "label": "GLR",
-                            "text": "广泛应用于FPD/LED等行业"
+                            "text": "用于 FPD、LED 等多个市场"
                       },
                       {
                             "label": "GHR",
@@ -2481,14 +2497,15 @@ const COPY: L4<Copy> = {
     dryTitle: "干式真空泵",
     drySub: "通过下方按钮查看各行业使用的系列与适配工艺。",
     lbl: { mech: "结构", speed: "最大抽速", models: "型号", grade: "适用工艺", best: "推荐工艺（半导体）", markets: "主要行业", options: "可选版本" },
-    mech: { roots: "多级罗茨", claw: "新型一体爪式" },
+    mech: { roots: "多级罗茨", claw: "新型一体爪式", screw: "螺杆式" },
     grade: { clean: "清洁", general: "一般", medium: "中等", harsh: "苛刻" },
     seriesDesc: {
-      glr: "可应用于清洁工艺、一般工艺的多级罗茨干泵，可靠性高，使用成本极低。",
-      gmr: "可应用于清洁工艺以及一般严苛工艺的多级罗茨干泵，主要适用于半导体刻蚀与离子注入工艺腔；低能耗、抗腐蚀、占地面积少。",
-      ghc: "可应用于清洁工艺、一般工艺和苛刻工艺的新型一体爪式干泵，处理粉尘能力极强，是苛刻工艺应用的优选，使用成本极低。",
-      gs: "可应用于清洁工艺、一般工艺和苛刻工艺的新型一体爪式干泵，可靠性高，使用成本极低。",
+      glr: "面向洁净和一般工况的多级罗茨干泵，运行稳定，使用费用很低。",
+      gmr: "面向洁净及一般严苛工况的多级罗茨干泵，主要用在半导体刻蚀和离子注入腔体；耗电少、耐腐蚀、占地小。",
+      ghc: "一体爪式干泵，洁净、一般、严苛工况都能覆盖；耐粉尘能力突出，严苛工况通常首先考虑它，使用费用很低。",
+      gs: "一体爪式干泵，洁净、一般、严苛工况均可使用，运行稳定，使用费用很低。",
       ghr: "面向高流量H₂应用开发的多级罗茨干泵，适用于中等及严苛制程，抽气能力强、可靠性高。",
+      gt: "螺杆结构干泵，面向一般真空、低压制程以及粉尘较多的现场。抽气快、能达到较深的真空，耐粉尘，适合工业真空产线，整个使用期内的运行费用也较低。",
     },
     seriesMarkets: {
       glr: "半导体 · 面板显示 · LED · 锂电 · 光伏",
@@ -2496,9 +2513,10 @@ const COPY: L4<Copy> = {
       ghc: "半导体 · 面板显示",
       gs: "光伏等",
       ghr: "半导体 · LED · 光伏",
+      gt: "锂电池 · 光伏单晶拉制 · 真空镀膜",
     },
     seriesOptions: { gmr: "N：镍合金（腐蚀性工艺）", ghc: "T：高温 · Z：超高温 · L：低温" },
-    glrP: "GLR-P系列：GLR3000P · GLR5000（3,380 – 4,500 m³/h）",
+    glrP: "带P型号：GLR2000(P) · GLR3000(P)",
     gsBest: "光伏工艺等",
 
     recLbl: {"process": "工艺", "application": "应用", "series": "推荐", "note": "备注", "dot": "● = 该工艺的主要挑战"},
@@ -2742,27 +2760,27 @@ const COPY: L4<Copy> = {
                             "note": "磁悬浮分子泵"
                       },
                       {
-                            "process": "太阳能制造、ITO导电玻璃、液晶平板、环境模拟",
+                            "process": "光伏制造 · ITO 玻璃 · 液晶面板 · 环境模拟",
                             "series": "GTP-G1400 · G2400",
                             "note": "脂润滑，可任意角度安装"
                       },
                       {
-                            "process": "泛半导体装备、光学镀膜、硬质涂层设备",
+                            "process": "泛半导体设备 · 光学镀膜 · 硬质涂层",
                             "series": "GTP-G800",
                             "note": "脂润滑分子泵"
                       },
                       {
-                            "process": "光学镀膜、真空炉、真空烧结、环境模拟",
+                            "process": "光学镀膜 · 真空炉 · 真空烧结 · 环境模拟",
                             "series": "GTP-L4400",
                             "note": "可抽除含粉尘气体"
                       },
                       {
-                            "process": "科学仪器、检漏仪、质谱分析、扫描电镜",
+                            "process": "科学仪器 · 检漏仪 · 质谱 · 扫描电镜",
                             "series": "GTP-G300",
                             "note": "振动小、噪声小"
                       },
                       {
-                            "process": "质谱分析、痕量元素分析、电子显微镜",
+                            "process": "质谱 · 痕量元素分析 · 电子显微镜",
                             "series": "GTP-H80",
                             "note": "仪器用小型分子泵"
                       },
@@ -2792,11 +2810,11 @@ const COPY: L4<Copy> = {
     sysTitle: "真空集成一体机",
     sysSub: "将真空泵、增压泵、尾气处理等设备集成为一体的5款一体机。",
     sysDesc: {
-      mizar: "采用机械增压泵-机械增压泵-干泵结构的集成式叠泵系统，可应用于清洁、一般及苛刻工艺，可靠性高、使用成本低。",
-      megrez: "针对WN及部分重SiO₂粉尘工艺（HARP、PE-TEOS等）开发的等离子集成一体机，将等离子发生器与真空泵集成，安全高效地延长干泵使用寿命。",
-      merak: "模块化设计的双层多泵型集成模块，可灵活集成各类真空泵、冷水机等设备并按需增减模块；适用于半导体Etch、PVD等工艺，大幅降低Hookup成本与Facility点位需求，缩短安装时间。",
+      mizar: "把机械增压泵与干泵上下叠装的一体式泵组，洁净、一般、严苛工况都能用，运行稳定、使用费用低。",
+      megrez: "为 WN 以及 HARP、PE-TEOS 这类 SiO₂ 粉尘较重的工艺而开发，把等离子发生器和真空泵做成一台，让干泵用得更久。",
+      merak: "上下两层的多泵模块化系统，真空泵、冷水机等可按模块增减；用于半导体刻蚀、PVD 等，能明显减少 Hookup 费用和厂务点位，并缩短安装时间。",
       alioth: "集成式多泵型模块（真空泵+尾气处理系统），专为提升工艺安全与设备运行稳定性设计，显著降低TCO、Hookup成本与Facility点位需求，节省占地并缩短安装时间。",
-      phecda: "面向Diffusion、EPI、MOCVD等工艺的集成单泵型模块，包含干泵与尾气处理系统；安全可靠、运行稳定、可预测性维护、占地更小。",
+      phecda: "单泵型一体机，由干泵和尾气处理装置组成，面向扩散、外延、MOCVD；安全、运行平稳、支持预测性维护、占地更小。",
     },
     aliothFigures: "Hookup费用 70%↓ · Facility连接点位 85%↓ · 占地尺寸 20%↓ · 安装时间 80%↓ · 取得SEMI S2/S6/F47认证",
 
@@ -2804,8 +2822,8 @@ const COPY: L4<Copy> = {
     molSub: "所示抽速为N₂抽速。",
     mol: {
       "gtp-m": { title: "磁悬浮分子泵 GTP-M", desc: "磁轴承无接触、无摩擦、无需润滑及免维护，五自由度主动控制，可各方位安装。应用设备：刻蚀机、金属沉积系统、硅外延系统、PVD、CVD、SiC晶体生长系统等。" },
-      "gtp-g": { title: "脂润滑分子泵 GTP-G · L", desc: "寿命长、节能（G系列可任意角度安装），适用于太阳能制造、ITO导电玻璃、液晶平板、光学镀膜与硬质涂层、真空炉、科学仪器等。" },
-      "gtp-h": { title: "仪器分子泵 GTP-H80 · H80D", desc: "质谱仪等高端仪器用小型高真空分子泵。H80D为多进气口的分流式分子泵，一台即可起到以往2-3台泵的效果，适用于检漏等场景。" },
+      "gtp-g": { title: "脂润滑分子泵 GTP-G · L", desc: "寿命长、省电（G 系列可任意角度安装），用于光伏制造、ITO 玻璃、液晶面板、光学镀膜和硬质涂层、真空炉、科学仪器等。" },
+      "gtp-h": { title: "仪器分子泵 GTP-H80 · H80D", desc: "用于质谱仪等高端仪器的小型高真空分子泵。H80D 有多个进气口（分流式），一台可替代过去两三台泵，常用于检漏。" },
     },
     molPower: "亦提供分子泵系列适配电源（基于IGBT的数控电源）。",
 
@@ -2833,7 +2851,7 @@ const COPY: L4<Copy> = {
     costTitle: "5年运行成本（RMB）",
     cls: (n) => `${n}级`,
     powerHighlights: ["GMR600 vs SGM600A：−50%（−0.8 kW）", "GMR1200 vs SGM1200A：−44%（−0.8 kW）"],
-    costHighlights: ["GMR600 vs SGM600A：−50%（约0.52亿元）", "GMR1200 vs SGM1200A：−49%（约7,000万元）"],
+    costHighlights: ["GMR600 vs SGM600A：−50%（约5,212万元）", "GMR1200 vs SGM1200A：−49%（约7,183万元）"],
     conditions:
       "测算条件：12英寸产能10万片晶圆厂，600级、1200级Medium泵各1,000台运行5年，含电力+PCW+N₂成本。电价1.0 RMB/kWh，N₂ 0.25 RMB/m³，PCW 0.5 RMB/m³。",
     energySource: "实际节能效果因工艺与运行条件而异。",
@@ -2898,40 +2916,39 @@ const COPY: L4<Copy> = {
       "高新技术企业 — GR202311004449，2023.11",
       "北京市“专精特新”中小企业 — 2024ZJTX1752，2024.10 – 2027.10",
       "北京市新技术新产品（服务）— XCP2023IC0015，真空泵 GS1800-1800C，2023.12",
-      "发明专利 ZL 2023 1 0292694.X、ZL 2023 1 0338837.6 等；自2015年以来累计授权专利220项以上",
+      "发明专利 ZL 2023 1 0292694.X、ZL 2023 1 0338837.6 等；2015年至今获授权专利逾270项",
     ],
 
     companyTitle: "公司介绍",
-    companyLead: "北京通嘉宏瑞科技股份有限公司（通嘉科技 / Grand Hitek）— 总部位于北京亦庄，干式真空泵装备及系统技术服务供应商，应用于半导体、光伏、新型显示及LED照明、锂电等行业",
+    companyLead: "通嘉科技（Grand Hitek，全称北京通嘉宏瑞科技股份有限公司）总部在北京亦庄，提供干式真空泵设备与系统技术服务，产品用于半导体、光伏、显示面板、LED 照明、锂电池等行业。",
     historyTitle: "发展历程",
     history: [
-      { year: "2026", items: ["北京、武汉、杭州三地摘地扩产", "日本子公司、新加坡子公司成立"] },
-      { year: "2025", items: ["半导体大陆市占率提升至15%", "集成一体机、GHR系列上市", "半导体实现全工艺覆盖", "完成B+轮融资", "海外市场破冰"] },
-      { year: "2024", items: ["GLR系列研制成功&验证", "累计出货30,000+台，其中半导体行业2,000+台", "新型显示领域国产市占率超65%"] },
-      { year: "2023", items: ["GS、GMR等多系列产品相继推出，覆盖光伏、半导体等多元工艺需求", "光伏电池片市占率突破50%", "北京亦庄基地扩建投产，稳定产量2,000台/月"] },
+      { year: "2026", items: ["在北京、武汉、杭州三地取得用地，扩大产能", "在日本和新加坡设立子公司"] },
+      { year: "2025", items: ["中国大陆半导体份额升至 15%", "推出集成系统与 GHR 系列", "产品覆盖半导体全部工艺", "B+ 轮融资完成", "首次进入海外市场"] },
+      { year: "2024", items: ["GLR 系列完成开发与验证", "出货总量突破3万台", "显示面板领域国内份额超过 65%"] },
+      { year: "2023", items: ["GS、GMR 等系列陆续推出，满足光伏和半导体多种工艺", "光伏电池片领域份额超过 50%", "北京亦庄基地扩建后投产，月产稳定在 2,000 台"] },
       { year: "2022", items: ["GS系列研制成功&验证", "新泵产能达成300台/月"] },
       { year: "2021", items: ["A轮融资完成", "半导体市场正式导入"] },
       { year: "2020", items: ["小批量验证通过"] },
-      { year: "2019", items: ["GHC系列验证通过&小批量出货", "华东地区零件再生及真空泵维保业务提速"] },
+      { year: "2019", items: ["GHC 系列完成验证，开始小批量交付"] },
       { year: "2018", items: ["获得多项软件著作权", "DP控制系统开发成功", "GHC系列客户端Demo"] },
       { year: "2017", items: ["GHC系列、MB系列研制成功", "切入新型显示及半导体严苛制程"] },
-      { year: "2016", items: ["无锡生产基地建立", "华中地区真空泵维保业务迅速开展", "开始DP客户端工艺Demo"] },
-      { year: "2015", items: ["关键部件研发成功，开启自主化探索"] },
-      { year: "2012", items: ["公司成立，开始贸易业务及品牌真空泵运维服务"] },
+      { year: "2016", items: ["无锡生产基地建立", "开始DP客户端工艺Demo"] },
+      { year: "2015", items: ["核心部件自主研发成功，开始走自主路线"] },
+      { year: "2012", items: ["公司在北京创立"] },
     ],
     basesTitle: "生产 · 研发 · 服务网络",
-    basesSummary: "在中国大陆及日本、新加坡布局四大生产基地、四大研发基地及七大运维服务中心，总厂区面积超60,000平方米。",
+    basesSummary: "在中国大陆以及日本、新加坡等地设有3个生产基地和4个研发中心，各厂区合计面积在6万平方米以上。",
     basesCols: ["地区", "职能", "状态"],
     bases: [
-      { loc: "北京（总部，亦庄）", role: "管理总部（新园区建设中） · 研发总部 · 销售平台 · 新泵、尾气处理器、冷水机生产 · 泵运维", status: "运营中", building: false },
+      { loc: "北京（总部，亦庄）", role: "管理总部（新园区建设中） · 研发总部 · 销售平台 · 新泵、尾气处理器、冷水机生产", status: "运营中", building: false },
       { loc: "河北廊坊", role: "生产 · 零部件清洗", status: "运营中", building: false },
-      { loc: "上海闵行", role: "一体机研发与生产 · 品牌泵运维", status: "运营中", building: false },
-      { loc: "陕西西安", role: "分子泵研发与运维", status: "运营中", building: false },
+      { loc: "上海闵行", role: "一体机研发与生产", status: "运营中", building: false },
+      { loc: "陕西西安", role: "分子泵研发", status: "运营中", building: false },
       { loc: "日本", role: "技术中心（2026年成立子公司）", status: "运营中", building: false },
-      { loc: "新加坡", role: "泵运维与销售平台，辐射新加坡与马来西亚（2026年成立子公司）", status: "运营中", building: false },
+      { loc: "新加坡", role: "销售平台，辐射新加坡与马来西亚（2026年成立子公司）", status: "运营中", building: false },
       { loc: "浙江杭州", role: "新泵生产", status: "建设中", building: true },
-      { loc: "湖北武汉", role: "泵运维与生产", status: "建设中", building: true },
-      { loc: "四川成都", role: "泵运维", status: "建设中", building: true },
+      { loc: "湖北武汉", role: "生产", status: "建设中", building: true },
     ],
     rdTitle: "研发能力",
     rdItems: [
@@ -2975,9 +2992,9 @@ const COPY: L4<Copy> = {
       { value: "2012", label: "設立・中国 北京" },
       { value: "600+", label: "従業員" },
       { value: "60,000㎡+", label: "総工場面積" },
-      { value: "220+", label: "累計登録特許（2015年〜）" },
-      { value: "30,000+", label: "累計出荷台数（2024年、半導体2,000+）" },
-      { value: "15%", label: "中国本土の半導体シェア（2025年）" },
+      { value: "270+", label: "累計登録特許（2015年〜）" },
+      { value: "35,000+", label: "累計出荷台数（半導体5,000+）" },
+      { value: "15%", label: "中国本土の半導体シェア（2025年、会社資料）" },
     ],
 
     indTitle: "対応産業",
@@ -3219,7 +3236,7 @@ const COPY: L4<Copy> = {
     dryTitle: "ドライ真空ポンプ",
     drySub: "下のボタンで、産業ごとに使われるシリーズと対応プロセスを確認できます。",
     lbl: { mech: "構造", speed: "最大排気速度", models: "モデル", grade: "対応プロセス", best: "推奨プロセス（半導体）", markets: "主な産業", options: "仕様オプション" },
-    mech: { roots: "多段ルーツ", claw: "一体型クロー" },
+    mech: { roots: "多段ルーツ", claw: "一体型クロー", screw: "スクリュー式" },
     grade: { clean: "クリーン", general: "一般", medium: "中程度", harsh: "過酷" },
     seriesDesc: {
       glr: "クリーン・一般プロセス向けの多段ルーツ式ドライポンプです。信頼性が高く、運転コストが非常に低いのが特長です。",
@@ -3227,6 +3244,7 @@ const COPY: L4<Copy> = {
       ghc: "クリーン・一般・過酷プロセスのすべてに使える新型一体型クロー式ドライポンプです。粉塵処理能力が非常に高く過酷プロセスの第一選択で、運転コストも非常に低く抑えられます。",
       gs: "クリーン・一般・過酷プロセス向けの新型一体型クロー式ドライポンプです。信頼性が高く、運転コストが非常に低いのが特長です。",
       ghr: "高流量水素（H₂）用途向けに開発された多段ルーツ式ドライポンプです。中程度・過酷プロセスに対応し、排気能力が高く信頼性に優れます。",
+      gt: "一般真空・低圧プロセス・粉じんの多い現場向けのスクリュー式ドライポンプです。排気が速く到達真空が深く、粉じんに強いため産業用真空ラインに向き、使用期間全体の運転コストを抑えます。",
     },
     seriesMarkets: {
       glr: "半導体・ディスプレイ・LED・リチウム電池・太陽光",
@@ -3234,9 +3252,10 @@ const COPY: L4<Copy> = {
       ghc: "半導体・ディスプレイ",
       gs: "太陽光など",
       ghr: "半導体・LED・太陽光",
+      gt: "リチウム電池・太陽光インゴット育成・真空コーティング",
     },
     seriesOptions: { gmr: "N：ニッケル合金（腐食性プロセス）", ghc: "T：高温・Z：超高温・L：低温" },
-    glrP: "GLR-Pシリーズ：GLR3000P・GLR5000（3,380〜4,500 m³/h）",
+    glrP: "P付きモデル：GLR2000(P)・GLR3000(P)",
     gsBest: "太陽光プロセスなど",
 
     recLbl: {"process": "プロセス", "application": "用途", "series": "推奨", "note": "備考", "dot": "● = そのプロセスの主な課題"},
@@ -3571,7 +3590,7 @@ const COPY: L4<Copy> = {
     costTitle: "5年間のユーティリティコスト（円、2026年10月レート換算）",
     cls: (n) => `${n}クラス`,
     powerHighlights: ["GMR600 vs SGM600A：−50%（−0.8 kW）", "GMR1200 vs SGM1200A：−44%（−0.8 kW）"],
-    costHighlights: ["GMR600 vs SGM600A：−50%（{a:52000000}）", "GMR1200 vs SGM1200A：−49%（{a:70000000}）"],
+    costHighlights: ["GMR600 vs SGM600A：−50%（{a:52122000}）", "GMR1200 vs SGM1200A：−49%（{a:71832000}）"],
     conditions:
       "試算条件：12インチ・生産能力10万枚のファブで、600クラス・1200クラスのMediumポンプ各1,000台を5年間運転、電力＋PCW＋N₂コストの合計。電力{u:1}/kWh、N₂ {u:0.25}/m³、PCW {u:0.5}/m³。",
     energySource: "実際の削減効果はプロセス・運転条件により異なります。",
@@ -3636,7 +3655,7 @@ const COPY: L4<Copy> = {
       "ハイテク企業（高新技術企業）— GR202311004449、2023年11月",
       "北京市「専精特新」中小企業 — 2024ZJTX1752、2024年10月〜2027年10月",
       "北京市新技術・新製品 — XCP2023IC0015、真空ポンプ GS1800-1800C、2023年12月",
-      "発明特許 ZL 2023 1 0292694.X・ZL 2023 1 0338837.6 など、累計登録特許220件以上（2015年〜）",
+      "発明特許 ZL 2023 1 0292694.X・ZL 2023 1 0338837.6 など、累計登録特許270件以上（2015年〜）",
     ],
 
     companyTitle: "会社紹介",
@@ -3645,31 +3664,30 @@ const COPY: L4<Copy> = {
     history: [
       { year: "2026", items: ["北京・武漢・杭州の3拠点で用地を確保し増産", "日本子会社・シンガポール子会社を設立"] },
       { year: "2025", items: ["中国本土の半導体シェアが15%に上昇", "統合システム（一体機）・GHRシリーズを発売", "半導体の全プロセスをカバー", "シリーズB+資金調達を完了", "海外市場に初進出"] },
-      { year: "2024", items: ["GLRシリーズの開発・検証に成功", "累計出荷30,000台以上（うち半導体2,000台以上）", "新型ディスプレイ分野の国内シェアが65%を超過"] },
+      { year: "2024", items: ["GLRシリーズの開発・検証に成功", "累計出荷30,000台を突破", "新型ディスプレイ分野の国内シェアが65%を超過"] },
       { year: "2023", items: ["GS・GMRなど複数シリーズを相次いで発売（太陽光・半導体プロセス）", "太陽電池セル分野のシェアが50%を突破", "北京・亦庄拠点を拡張稼働、月産2,000台を安定生産"] },
       { year: "2022", items: ["GSシリーズの開発・検証に成功", "新品ポンプの生産能力が月300台に到達"] },
       { year: "2021", items: ["シリーズA資金調達を完了", "半導体市場に正式参入"] },
       { year: "2020", items: ["小ロット検証に合格"] },
-      { year: "2019", items: ["GHCシリーズの検証に合格・小ロット出荷", "華東地域で部品再生・真空ポンプ保守事業が加速"] },
+      { year: "2019", items: ["GHCシリーズの検証に合格・小ロット出荷"] },
       { year: "2018", items: ["複数のソフトウェア著作権を取得", "DP制御システムの開発に成功", "GHCシリーズの顧客デモ"] },
       { year: "2017", items: ["GHC・MBシリーズの開発に成功", "新型ディスプレイ・半導体の過酷プロセスに参入"] },
-      { year: "2016", items: ["無錫生産拠点を設立", "華中地域で真空ポンプ保守事業を拡大", "DPの顧客プロセスデモを開始"] },
+      { year: "2016", items: ["無錫生産拠点を設立", "DPの顧客プロセスデモを開始"] },
       { year: "2015", items: ["主要部品の開発に成功し、自社開発を開始"] },
-      { year: "2012", items: ["会社設立、貿易事業とブランド真空ポンプの保守サービスを開始"] },
+      { year: "2012", items: ["北京で会社設立"] },
     ],
     basesTitle: "生産・R&D・サービス拠点",
-    basesSummary: "中国本土と日本・シンガポールに4大生産拠点・4大R&D拠点・7大運用サービスセンターを展開し、総工場面積は60,000㎡を超えます。",
+    basesSummary: "中国本土と日本・シンガポールなどに生産拠点3か所とR&Dセンター4か所を持ち、工場面積は合計60,000㎡を超えます。",
     basesCols: ["地域", "役割", "状況"],
     bases: [
-      { loc: "北京（本社・亦庄）", role: "経営本部（新キャンパス建設中）・R&D本部・販売プラットフォーム・新品ポンプ／スクラバー／チラーの生産・ポンプのオーバーホール", status: "稼働中", building: false },
+      { loc: "北京（本社・亦庄）", role: "経営本部（新キャンパス建設中）・R&D本部・販売プラットフォーム・新品ポンプ／スクラバー／チラーの生産", status: "稼働中", building: false },
       { loc: "河北・廊坊", role: "生産・部品洗浄", status: "稼働中", building: false },
-      { loc: "上海・閔行", role: "統合装置（一体機）のR&D・生産・ブランドポンプのオーバーホール", status: "稼働中", building: false },
-      { loc: "陝西・西安", role: "分子ポンプのR&D・オーバーホール", status: "稼働中", building: false },
+      { loc: "上海・閔行", role: "統合装置（一体機）のR&D・生産", status: "稼働中", building: false },
+      { loc: "陝西・西安", role: "分子ポンプのR&D", status: "稼働中", building: false },
       { loc: "日本", role: "技術センター（2026年 子会社設立）", status: "稼働中", building: false },
-      { loc: "シンガポール", role: "ポンプのオーバーホール・販売プラットフォーム、シンガポール・マレーシア向け（2026年 子会社設立）", status: "稼働中", building: false },
+      { loc: "シンガポール", role: "販売プラットフォーム、シンガポール・マレーシア向け（2026年 子会社設立）", status: "稼働中", building: false },
       { loc: "浙江・杭州", role: "新品ポンプの生産", status: "建設中", building: true },
-      { loc: "湖北・武漢", role: "ポンプのオーバーホール・生産", status: "建設中", building: true },
-      { loc: "四川・成都", role: "ポンプのオーバーホール", status: "建設中", building: true },
+      { loc: "湖北・武漢", role: "生産", status: "建設中", building: true },
     ],
     rdTitle: "R&D体制",
     rdItems: [
@@ -3685,921 +3703,3 @@ const COPY: L4<Copy> = {
     ctaDesc: "適用プロセス、必要な排気速度、プロセスガス条件をお知らせいただければ、OHI Techが最適なモデル選定とお見積りをサポートします。",
   },
 };
-
-/* ─────────────────────────────────────────────
-   SMALL PIECES
-───────────────────────────────────────────── */
-
-function SectionHead({ title, sub }: { title: string; sub?: string }) {
-  return (
-    <div className="mb-8">
-      <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-2">{title}</h2>
-      {sub && <p className="text-sm text-slate-500 leading-relaxed max-w-3xl">{sub}</p>}
-    </div>
-  );
-}
-
-function Dot({ on }: { on: Ch }) {
-  // 빈 칸에 sr-only(position:absolute)를 두면 가로 스크롤 박스 밖으로 새어 모바일 페이지 폭을 넓힌다 — 아무것도 그리지 않는다.
-  return on ? <span className="text-[var(--accent)]">●</span> : null;
-}
-
-function Bar({ value, max, highlight, label, display, wide }: { value: number; max: number; highlight: boolean; label: string; display: string; wide?: boolean }) {
-  const pct = Math.max(4, Math.round((value / max) * 100));
-  return (
-    <div className="flex items-center gap-2">
-      <span className={`w-10 shrink-0 text-xs font-semibold ${highlight ? "text-[var(--accent)]" : "text-slate-500"}`}>{label}</span>
-      <div className="flex-1 min-w-0 h-5 bg-slate-100 rounded">
-        <div className={`h-5 rounded ${highlight ? "bg-[var(--accent)]" : "bg-slate-300"}`} style={{ width: `${pct}%` }} />
-      </div>
-      <span className={`${wide ? "w-24 text-[11px]" : "w-10 text-xs"} shrink-0 text-right tabular-nums ${highlight ? "font-semibold text-[var(--accent)]" : "text-slate-600"}`}>{display}</span>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   COMPONENT
-───────────────────────────────────────────── */
-
-export default function GrandhitekSection({ locale }: { locale: Locale }) {
-  const c = COPY[locale];
-  const ex = ENRICH[locale];
-  const faqs = FAQ_GRANDHITEK[locale];
-  const inquiryHref = `/contact?lang=${locale}&type=inquiry&category=${SLUG}`;
-  const quoteHref = `/contact?lang=${locale}&type=quote&category=${SLUG}`;
-  // 드라이 펌프 산업 필터 — SSR·첫 렌더는 항상 «전체»(하이드레이션 일치), 마운트 뒤 ?industry= 를 읽는다.
-  const [industry, setIndustry] = useState<IndustryId | "all">("all");
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("industry");
-    if (q && INDUSTRIES.some((i) => i.id === q)) setIndustry(q as IndustryId);
-  }, []);
-  const selectIndustry = (id: IndustryId | "all") => {
-    setIndustry(id);
-    const url = new URL(window.location.href);
-    if (id === "all") url.searchParams.delete("industry");
-    else url.searchParams.set("industry", id);
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  };
-  const visibleSeries = industry === "all" ? DRY_SERIES : DRY_SERIES.filter((s) => c.indSeries[industry][s.id]);
-  const activeInd = industry === "all" ? null : INDUSTRIES.find((i) => i.id === industry) ?? null;
-
-  const industryButtons = (
-    <div role="group" aria-label={c.indFilter.label} className="flex flex-wrap items-center gap-2 mb-3">
-      {(["all", ...INDUSTRIES.map((i) => i.id)] as (IndustryId | "all")[]).map((id) => {
-        const on = industry === id;
-        return (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={on}
-            onClick={() => selectIndustry(id)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition ${
-              on ? "bg-[var(--accent)] text-white" : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
-            }`}
-          >
-            {id === "all" ? c.indFilter.all : c.indFilter.tabs[id]}
-          </button>
-        );
-      })}
-    </div>
-  );
-
-  const powerMax = Math.max(...POWER_KW.map((r) => r.sgm));
-  const costMax = Math.max(...COST_RMB.map((r) => r.sgm));
-
-  return (
-    <div className="overflow-x-hidden">
-      {/* ══ HEADER ══ */}
-      <section className="bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid lg:grid-cols-5 gap-10 items-center">
-            <div className="lg:col-span-3 min-w-0">
-              <Image src={`${IMG}/logo.webp`} alt="Grand Hitek 通嘉科技" width={434} height={158} className="h-12 w-auto mb-5" />
-              <p className="text-[var(--accent)] text-xs font-semibold tracking-widest uppercase mb-3">{c.eyebrow}</p>
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">{c.title}</h2>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-6">{c.lead}</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 border border-green-200 bg-green-50 text-green-700 text-xs font-semibold px-3 py-1.5">
-                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                  {c.badge}
-                </span>
-                <Link href={inquiryHref} className="bg-[var(--accent)] hover:bg-[var(--accent-light)] text-white px-5 py-2.5 text-sm font-semibold transition-colors">
-                  {c.ctaInquiry}
-                </Link>
-              </div>
-            </div>
-            <div className="lg:col-span-2">
-              <Image
-                src="/images/categories/vacuum-pump.jpg"
-                alt={`Grand Hitek GLR · GMR · GHC · GS — ${c.title}`}
-                width={1200}
-                height={630}
-                priority
-                className="w-full h-auto rounded-xl border border-slate-100"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-            </div>
-          </div>
-
-          <dl className="mt-10 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-px bg-slate-200 border border-slate-200">
-            {c.stats.map((s) => (
-              <div key={s.value} className="bg-white p-4 min-w-0">
-                <dt className="text-xl md:text-2xl font-black text-[var(--primary)] tabular-nums">{s.value}</dt>
-                <dd className="text-xs text-slate-500 mt-1 leading-snug">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <nav aria-label={c.title} className="mt-8 flex flex-wrap gap-2">
-            {ANCHORS.map((a) => (
-              <a key={a} href={`#${a}`} className="text-xs px-3 py-1.5 border border-slate-200 text-slate-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
-                {c.nav[a]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
-
-      {/* ══ INDUSTRIES ══ */}
-      <section id="industries" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.indTitle} sub={c.indSub} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {INDUSTRIES.map((ind, idx) => {
-              const d = c.ind[ind.id];
-              return (
-                <article key={ind.id} className={`border border-slate-200 rounded-xl overflow-hidden flex flex-col min-w-0 ${idx === INDUSTRIES.length - 1 && INDUSTRIES.length % 2 === 1 ? "md:col-span-2" : ""}`}>
-                  {ind.img ? (
-                    <div className="relative h-36">
-                      <Image src={ind.img.src} alt={d.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
-                        <h3 className="text-xl font-black text-white drop-shadow">{d.name}</h3>
-                        {d.share && <span className="text-[11px] font-bold bg-white/90 text-[var(--primary)] px-2 py-0.5 text-right">{d.share}</span>}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="h-20 bg-[var(--primary)] flex items-end px-4 pb-3">
-                      <h3 className="text-xl font-black text-white">{d.name}</h3>
-                    </div>
-                  )}
-                  <div className="p-5 flex flex-col gap-3 flex-1 min-w-0">
-                    {d.processes.length > 0 && (
-                      <div>
-                        <p className="text-[11px] font-semibold text-slate-500 mb-1.5">{c.indLbl.processes}</p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {d.processes.map((x) => (
-                            <span key={x} className="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-700">{x}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    <div>
-                      <p className="text-[11px] font-semibold text-slate-500 mb-1.5">{c.indLbl.recommended}</p>
-                      <dl className="space-y-1.5 text-xs">
-                        {d.rows.map((r) => (
-                          <div key={r.label + r.text} className="flex gap-3">
-                            <dt className="w-24 shrink-0 font-bold text-[var(--primary)]">{r.label}</dt>
-                            <dd className="text-slate-600 leading-relaxed min-w-0">{r.text}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                    {d.note && <p className="text-[11px] text-slate-500 leading-relaxed mt-auto pt-2 border-t border-slate-100">{d.note}</p>}
-                    {ind.anchor && (
-                      <a href={`#${ind.anchor}`} className="text-xs font-semibold text-[var(--accent)] hover:underline">
-                        {c.nav[ind.anchor]} ↓
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ SYSTEM MAP (2026-12-04 보강) ══ */}
-      {ex && (
-        <section id="system-map" className="scroll-mt-20 bg-white border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <SectionHead title={ex.mapTitle} sub={ex.mapSub} />
-            <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-              {ex.flow.map((f, i) => (
-                <li
-                  key={f.name}
-                  className="relative rounded-xl px-3 py-4 text-center min-w-0 bg-[var(--bg-alt)] text-slate-700 border border-slate-200"
-                >
-                  <span className="block text-[11px] tabular-nums mb-1 text-slate-400">{i + 1}</span>
-                  <span className="block text-sm font-bold leading-snug">{f.name}</span>
-                  {f.note && <span className="block text-[11px] mt-1 text-slate-500">{f.note}</span>}
-                </li>
-              ))}
-            </ol>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-alt)] border border-slate-200 text-slate-700 px-4 py-2.5 text-sm font-bold">
-                {ex.chiller.name}
-              </span>
-              {ex.chiller.note && <span className="text-xs text-slate-500">{ex.chiller.note}</span>}
-            </div>
-            <p className="text-xs text-slate-500 mt-3">{ex.flowNote}</p>
-
-            <h3 className="text-lg font-black text-slate-900 mt-10 mb-4">{ex.stagesTitle}</h3>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {ex.stages.map((st) => (
-                <div key={st.title} className="border border-slate-200 rounded-xl p-4 min-w-0">
-                  <p className="text-sm font-bold text-[var(--primary)] mb-2">{st.title}</p>
-                  <ul className="space-y-1">
-                    {st.items.map((it) => (
-                      <li key={it} className="text-xs text-slate-600">{it}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ══ DRY PUMPS ══ */}
-      <section id="dry-pumps" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.dryTitle} sub={c.drySub} />
-          {industryButtons}
-          <p className="text-xs text-slate-500 mb-6" aria-live="polite">
-            <span data-series-count={visibleSeries.length}>{c.indFilter.count(visibleSeries.length)}</span>
-            {activeInd && c.ind[activeInd.id].share && <span> · {c.ind[activeInd.id].share}</span>}
-            {activeInd && (
-              <>
-                {" · "}
-                <a href="#selection" className="font-semibold text-[var(--accent)] hover:underline">{c.selTitle} ↓</a>
-              </>
-            )}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {visibleSeries.map((s) => (
-              <article key={s.id} id={`series-${s.id}`} className="scroll-mt-20 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col min-w-0">
-                <div className="h-48 bg-white flex items-center justify-center p-4 border-b border-slate-100">
-                  <Image
-                    src={s.img.src}
-                    alt={`Grand Hitek ${s.name} series dry vacuum pump`}
-                    width={s.img.w}
-                    height={s.img.h}
-                    className="max-h-full w-auto object-contain"
-                    sizes="(max-width: 768px) 90vw, (max-width: 1280px) 45vw, 30vw"
-                  />
-                </div>
-                <div className="p-5 flex flex-col gap-3 flex-1 min-w-0">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-2xl font-black text-slate-900">{s.name}</h3>
-                    <span className="text-xs font-bold text-[var(--accent)] tabular-nums text-right">{s.speed}</span>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{c.seriesDesc[s.id]}</p>
-                  <dl className="text-xs space-y-2 mt-1">
-                    <div className="flex gap-2">
-                      <dt className="w-24 shrink-0 text-slate-400">{c.lbl.mech}</dt>
-                      <dd className="text-slate-800 font-medium min-w-0">{c.mech[s.mech]}</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="w-24 shrink-0 text-slate-400">{c.lbl.grade}</dt>
-                      <dd className="text-slate-800 min-w-0">
-                        {s.grades.map((g) => c.grade[g]).join(" · ")}
-                        {s.id === "ghr" && " · H₂"}
-                      </dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="w-24 shrink-0 text-slate-400">{c.lbl.models}</dt>
-                      <dd className="text-slate-800 min-w-0 break-words">{s.models.join(" · ")}</dd>
-                    </div>
-                    {s.id === "glr" && (
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 text-slate-400">GLR-P</dt>
-                        <dd className="text-slate-800 min-w-0 break-words">{c.glrP}</dd>
-                      </div>
-                    )}
-                    <div className="flex gap-2">
-                      <dt className="w-24 shrink-0 text-slate-400">{c.lbl.markets}</dt>
-                      <dd className="text-slate-800 min-w-0">{c.seriesMarkets[s.id]}</dd>
-                    </div>
-                    {c.seriesOptions[s.id] && (
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 text-slate-400">{c.lbl.options}</dt>
-                        <dd className="text-slate-800 min-w-0">{c.seriesOptions[s.id]}</dd>
-                      </div>
-                    )}
-                  </dl>
-                  <div className="mt-auto pt-3 border-t border-slate-100">
-                    <p className="text-[11px] font-semibold text-slate-500 mb-1.5">
-                      {industry === "all" ? c.lbl.best : c.indFilter.procLabel(c.indFilter.tabs[industry])}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(industry === "all" ? s.best ?? [c.gsBest] : c.indSeries[industry][s.id] ?? []).map((p) => (
-                        <span key={p} className="text-[11px] px-2 py-0.5 bg-[var(--accent)]/10 text-[var(--primary)] font-medium">{p}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ PROCESS SELECTION ══ */}
-      <section id="selection" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.selTitle} sub={c.selSub} />
-          {industryButtons}
-          {(industry === "all" ? INDUSTRIES.map((i) => i.id) : [industry]).map((id) => (
-            <div key={id} className="mt-6" data-rec-industry={id}>
-              {industry === "all" && <h3 className="text-base font-black text-slate-900 mb-3 pl-3 border-l-4 border-[var(--accent)]">{c.ind[id].name}</h3>}
-              {id === "semi" ? (
-                <>
-                  <div className="relative overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full min-w-[720px] text-sm" data-rec-rows={PROCESS_TABLE.length}>
-                      <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                          {c.selCols.map((h, i) => (
-                            <th key={h} scope="col" className={`font-semibold py-3 px-3 ${i < 2 ? "text-left" : "text-center"} whitespace-nowrap`}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {PROCESS_TABLE.map((r, i) => {
-                          const groupStart = i > 0 && PROCESS_TABLE[i - 1].series !== r.series;
-                          return (
-                            <tr key={`${r.series}-${r.process}`} className={`border-b border-slate-100 last:border-0 ${groupStart ? "border-t-2 border-t-slate-200" : ""}`}>
-                              <th scope="row" className="text-left font-medium text-slate-800 py-2.5 px-3 whitespace-nowrap">
-                                {r.process}
-                                {r.fab68 && <span className="ml-1 text-[10px] text-slate-400">(6·8&quot;)</span>}
-                              </th>
-                              <td className="py-2.5 px-3 font-bold text-[var(--primary)]">{r.series}</td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.cond} /></td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.corr} /></td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.dust} /></td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.heat} /></td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.comb} /></td>
-                              <td className="py-2.5 px-3 text-center"><Dot on={r.h2} /></td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-3 leading-relaxed">{c.recLbl.dot} · {c.selNote}</p>
-                  <h3 className="text-lg font-black text-slate-900 mt-12 mb-4">{c.etchTitle}</h3>
-                  <div className="relative overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full min-w-[640px] text-sm">
-                      <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                          {c.etchCols.map((h) => (
-                            <th key={h} scope="col" className="text-left font-semibold py-3 px-4">{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {c.etchRows.map((r) => (
-                          <tr key={r.process} className="border-b border-slate-100 last:border-0">
-                            <th scope="row" className="text-left font-medium text-slate-800 py-3 px-4 whitespace-nowrap">{r.process}</th>
-                            <td className="py-3 px-4 text-slate-600">{r.issue}</td>
-                            <td className="py-3 px-4 text-slate-600">{r.solution}</td>
-                            <td className="py-3 px-4 font-semibold text-[var(--primary)] whitespace-nowrap">{r.model}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="relative overflow-x-auto border border-slate-200 rounded-xl">
-                    <table className="w-full min-w-[560px] text-sm" data-rec-rows={c.rec[id].rows.length}>
-                      <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                          <th scope="col" className="text-left font-semibold py-3 px-3 whitespace-nowrap">{c.rec[id].application ? c.recLbl.application : c.recLbl.process}</th>
-                          <th scope="col" className="text-left font-semibold py-3 px-3 whitespace-nowrap">{c.recLbl.series}</th>
-                          {c.rec[id].cols.map((k) => (
-                            <th key={k} scope="col" className="text-center font-semibold py-3 px-3 whitespace-nowrap">{c.ch[k]}</th>
-                          ))}
-                          {c.rec[id].rows.some((r) => r.note) && <th scope="col" className="text-left font-semibold py-3 px-3 whitespace-nowrap">{c.recLbl.note}</th>}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {c.rec[id].rows.map((r, i, rows) => (
-                          <tr key={r.process + r.series} className={`border-b border-slate-100 last:border-0 ${i > 0 && rows[i - 1].series !== r.series ? "border-t-2 border-t-slate-200" : ""}`}>
-                            <th scope="row" className="text-left font-medium text-slate-800 py-2.5 px-3">{r.process}</th>
-                            <td className="py-2.5 px-3 font-bold text-[var(--primary)] whitespace-nowrap">{r.series}</td>
-                            {c.rec[id].cols.map((k) => (
-                              <td key={k} className="py-2.5 px-3 text-center"><Dot on={r.marks?.includes(k) ? 1 : 0} /></td>
-                            ))}
-                            {c.rec[id].rows.some((x) => x.note) && <td className="py-2.5 px-3 text-slate-600">{r.note}</td>}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  {c.rec[id].cols.length > 0 && <p className="text-xs text-slate-500 mt-3">{c.recLbl.dot}</p>}
-                  {c.ind[id].note && <p className="text-xs text-slate-500 mt-1 leading-relaxed">{c.ind[id].note}</p>}
-                </>
-              )}
-            </div>
-          ))}
-
-          {ex && (
-            <div id="process-models" className="mt-12 scroll-mt-20">
-              <h3 className="text-lg font-black text-slate-900 mb-1">{ex.assignTitle}</h3>
-              <p className="text-sm text-slate-500 mb-4 leading-relaxed">{ex.assignSub}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {ex.assign.map((g) => (
-                  <div key={g.series} className="border border-slate-200 rounded-xl overflow-hidden min-w-0">
-                    <div className="flex items-baseline justify-between bg-[var(--bg-alt)] px-4 py-2.5 border-b border-slate-200">
-                      <span className="text-base font-black text-[var(--primary)]">{g.series}</span>
-                      <span className="text-[11px] font-semibold text-slate-500">{g.duty}</span>
-                    </div>
-                    <table className="w-full text-xs">
-                      <thead className="sr-only">
-                        <tr><th>{ex.assignCols.process}</th><th>{ex.assignCols.models}</th></tr>
-                      </thead>
-                      <tbody>
-                        {g.rows.map((r) => (
-                          <tr key={r.process} className="border-b border-slate-100 last:border-0">
-                            <th scope="row" className="text-left font-semibold text-slate-700 px-4 py-2 w-2/5">{r.process}</th>
-                            <td className="text-slate-600 px-4 py-2 tabular-nums">{r.models}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-slate-500 mt-3">{ex.assignNote}</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ══ INTEGRATED SYSTEMS ══ */}
-      <section id="systems" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.sysTitle} sub={c.sysSub} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SYSTEMS.map((sys) => (
-              <article key={sys.id} className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col min-w-0">
-                <div className="h-40 flex items-center justify-center mb-4">
-                  <Image
-                    src={sys.img.src}
-                    alt={`Grand Hitek ${sys.name} integrated vacuum system`}
-                    width={sys.img.w}
-                    height={sys.img.h}
-                    className="max-h-full w-auto object-contain"
-                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 25vw"
-                  />
-                </div>
-                <h3 className="text-lg font-black text-slate-900">
-                  {sys.name} <span className="text-sm font-semibold text-slate-400">{sys.zh}</span>
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mt-2">{c.sysDesc[sys.id]}</p>
-                {sys.id === "alioth" && <p className="text-[11px] text-[var(--primary)] font-semibold mt-3 leading-relaxed">{c.aliothFigures}</p>}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ MOLECULAR PUMPS ══ */}
-      <section id="molecular" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.molTitle} sub={c.molSub} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {MOLECULAR.map((m) => (
-              <article key={m.id} className="border border-slate-200 rounded-xl p-5 flex flex-col min-w-0">
-                <div className="h-36 flex items-center justify-center mb-4">
-                  <Image src={m.img.src} alt={c.mol[m.id].title} width={m.img.w} height={m.img.h} className="max-h-full w-auto object-contain" sizes="(max-width: 768px) 60vw, 20vw" />
-                </div>
-                <h3 className="text-base font-black text-slate-900">{c.mol[m.id].title}</h3>
-                <p className="text-xs font-bold text-[var(--accent)] mt-1 tabular-nums">{m.speed}</p>
-                <p className="text-[11px] text-slate-500 mt-1 break-words">{m.models}</p>
-                <p className="text-xs text-slate-600 leading-relaxed mt-3">{c.mol[m.id].desc}</p>
-              </article>
-            ))}
-          </div>
-          <p className="text-xs text-slate-500 mt-4">{c.molPower}</p>
-        </div>
-      </section>
-
-      {/* ══ SERVICES ══ */}
-      <section id="services" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.svcTitle} sub={c.svcSub} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {c.svc.map((sv, i) => {
-              const img = SERVICE_IMG[i];
-              return (
-                <article key={sv.title} className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col min-w-0">
-                  {img ? (
-                    <Image src={img.src} alt={sv.title} width={img.w} height={img.h} className="w-full h-36 object-cover" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 22vw" />
-                  ) : (
-                    <div className="h-36 bg-[var(--primary)] flex items-center justify-center">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} className="w-14 h-14 text-white/70" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
-                      </svg>
-                    </div>
-                  )}
-                  <div className="p-5">
-                    <h3 className="text-sm font-black text-slate-900 mb-2">{sv.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{sv.desc}</p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ REFERENCES ══ */}
-      <section id="references" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.refTitle} sub={c.refSub} />
-          <div className="relative overflow-x-auto border border-slate-200 rounded-xl bg-white">
-            <table className="w-full min-w-[560px] text-sm">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                  {c.refCols.map((h, i) => (
-                    <th key={h} scope="col" className={`font-semibold py-3 px-4 ${i >= 2 ? "text-right" : "text-left"}`}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {KEY_CUSTOMERS.map((r) => (
-                  <tr key={r.name} className="border-b border-slate-100 last:border-0">
-                    <th scope="row" className="text-left font-bold text-slate-900 py-3 px-4 whitespace-nowrap">{r.name}</th>
-                    <td className="py-3 px-4 text-slate-600">{r.process}</td>
-                    <td className="py-3 px-4 text-right font-semibold text-[var(--primary)] tabular-nums">{r.units}</td>
-                    <td className="py-3 px-4 text-right font-semibold text-[var(--primary)] tabular-nums">{r.best}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-slate-500 mt-3">{c.refMaskNote}</p>
-
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-1">{c.ibTitle}</h3>
-          <p className="text-sm text-slate-500 mb-5">{c.ibSub}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            {INSTALL_BASE.map((ib) => {
-              const name = typeof ib.customer === "string" ? ib.customer : ib.customer[locale];
-              const hasRowQty = ib.rows.some((r) => r.qty);
-              return (
-                <div key={name} className="bg-[var(--bg-alt)] border border-slate-200 rounded-xl p-4 min-w-0">
-                  <div className="flex items-baseline justify-between gap-2 mb-3">
-                    <p className="font-black text-slate-900">{name}</p>
-                    {ib.qty && <p className="text-sm font-bold text-[var(--accent)] tabular-nums whitespace-nowrap">{ib.qty} {c.units}</p>}
-                  </div>
-                  <table className="w-full text-[11px]">
-                    <thead>
-                      <tr className="text-slate-400 border-b border-slate-200">
-                        <th scope="col" className="text-left font-medium pb-1.5 pr-2">{c.ibCols[0]}</th>
-                        <th scope="col" className="text-left font-medium pb-1.5 pr-2">{c.ibCols[1]}</th>
-                        <th scope="col" className="text-right font-medium pb-1.5">{c.ibCols[2]}</th>
-                        {hasRowQty && <th scope="col" className="text-right font-medium pb-1.5 pl-2">{c.ibCols[3]}</th>}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {ib.rows.map((r, i) => (
-                        <tr key={i} className="border-b border-slate-100 last:border-0 align-top">
-                          <td className="py-1.5 pr-2 font-semibold text-slate-700 whitespace-nowrap">{r.module}</td>
-                          <td className="py-1.5 pr-2 text-slate-600 break-words">{r.models}</td>
-                          <td className="py-1.5 text-right tabular-nums text-slate-800 whitespace-nowrap">{r.hours}</td>
-                          {hasRowQty && <td className="py-1.5 pl-2 text-right tabular-nums text-slate-800">{r.qty}</td>}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ══ ENERGY ══ */}
-      <section id="energy" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.energyTitle} sub={c.energySub} />
-          <div className="grid lg:grid-cols-2 gap-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 min-w-0">
-              <h3 className="text-sm font-bold text-slate-900 mb-4">{c.powerTitle}</h3>
-              <div className="space-y-5">
-                {POWER_KW.map((r) => (
-                  <div key={r.cls}>
-                    <p className="text-xs font-semibold text-slate-500 mb-2">{c.cls(r.cls)}</p>
-                    <div className="space-y-1.5">
-                      <Bar value={r.gmr} max={powerMax} highlight label="GMR" display={r.gmr.toFixed(1)} />
-                      <Bar value={r.ixm} max={powerMax} highlight={false} label="iXM" display={r.ixm.toFixed(1)} />
-                      <Bar value={r.sgm} max={powerMax} highlight={false} label="SGM" display={r.sgm.toFixed(1)} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <ul className="mt-5 space-y-1 text-sm font-semibold text-[var(--primary)]">
-                {c.powerHighlights.map((h) => <li key={h}>{h}</li>)}
-              </ul>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-5 min-w-0">
-              <h3 className="text-sm font-bold text-slate-900 mb-4">{c.costTitle}</h3>
-              <div className="space-y-5">
-                {COST_RMB.map((r) => (
-                  <div key={r.cls}>
-                    <p className="text-xs font-semibold text-slate-500 mb-2">{c.cls(r.cls)}</p>
-                    <div className="space-y-1.5">
-                      <Bar value={r.gmr} max={costMax} highlight label="GMR" display={money(locale, r.gmr, "bar")} wide />
-                      <Bar value={r.ixm} max={costMax} highlight={false} label="iXM" display={money(locale, r.ixm, "bar")} wide />
-                      <Bar value={r.sgm} max={costMax} highlight={false} label="SGM" display={money(locale, r.sgm, "bar")} wide />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <ul className="mt-5 space-y-1 text-sm font-semibold text-[var(--primary)]">
-                {c.costHighlights.map((h) => <li key={h}>{fxText(locale, h)}</li>)}
-              </ul>
-            </div>
-          </div>
-          <p className="text-xs text-slate-500 mt-4 leading-relaxed">{fxText(locale, c.conditions)}</p>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed">{c.energySource}</p>
-        </div>
-      </section>
-
-      {/* ══ TECHNOLOGY ══ */}
-      <section id="technology" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.techTitle} sub={c.techSub} />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {c.techItems.map((it) => (
-              <div key={it.title} className="border border-slate-200 rounded-xl p-5 flex gap-4 min-w-0">
-                {it.img && (
-                  <div className="w-24 h-20 shrink-0 flex items-center justify-center">
-                    <Image src={it.img.src} alt={it.title} width={it.img.w} height={it.img.h} className="max-h-full w-auto object-contain" sizes="96px" />
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-slate-900 mb-1">{it.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{it.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {ex && (
-            <div className="mt-12">
-              <h3 className="text-lg font-black text-slate-900 mb-1">{ex.sealTitle}</h3>
-              <p className="text-sm text-slate-500 mb-4 leading-relaxed">{ex.sealSub}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {ex.seals.map((sl, i) => (
-                  <div key={sl.title} className="border border-slate-200 rounded-xl p-5 min-w-0">
-                    <p className="text-[11px] font-semibold text-[var(--accent)] tabular-nums mb-1">0{i + 1}{sl.en !== sl.title && <> · {sl.en}</>}</p>
-                    <h4 className="text-base font-bold text-slate-900 mb-3">{sl.title}</h4>
-                    <ul className="space-y-2">
-                      {sl.points.map((pt) => (
-                        <li key={pt} className="text-xs text-slate-600 leading-relaxed pl-3 border-l-2 border-slate-200">{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              {ex.specs.map((sp) => (
-                <p key={sp.value} className="mt-4 text-sm text-slate-700 bg-[var(--bg-alt)] rounded-xl px-4 py-3">
-                  <span className="font-bold text-[var(--primary)] mr-2">{sp.value}</span>
-                  {sp.label}
-                </p>
-              ))}
-            </div>
-          )}
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-4">{c.challengeTitle}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {c.challenges.map((ch) => (
-              <div key={ch.title} className="bg-[var(--bg-alt)] border border-slate-200 rounded-xl p-5">
-                <p className="text-sm font-bold text-slate-900 mb-2">{ch.title}</p>
-                <ul className="text-xs text-slate-600 space-y-1">
-                  {ch.items.map((x) => <li key={x}>— {x}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 mr-1">{c.keyChallengesLabel}</span>
-            {c.keyChallenges.map((x) => (
-              <span key={x} className="text-xs px-3 py-1 bg-[var(--primary)] text-white">{x}</span>
-            ))}
-          </div>
-
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-4">{c.appTitle}</h3>
-          <div className="relative overflow-x-auto border border-slate-200 rounded-xl bg-white">
-            <table className="w-full min-w-[680px] text-sm">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                  {c.appCols.map((h) => (
-                    <th key={h} scope="col" className="text-left font-semibold py-3 px-4">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.appRows.map((r) => (
-                  <tr key={r.challenge} className="border-b border-slate-100 last:border-0 align-top">
-                    <th scope="row" className="text-left font-medium text-slate-800 py-3 px-4 w-1/3">{r.challenge}</th>
-                    <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{r.process}</td>
-                    <td className="py-3 px-4 text-slate-600">{r.solution}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="mt-4 grid md:grid-cols-3 gap-3">
-            {c.paramNotes.map((n) => (
-              <li key={n} className="text-xs text-slate-700 bg-[var(--bg-alt)] border-l-2 border-[var(--accent)] px-3 py-2">{n}</li>
-            ))}
-          </ul>
-
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-1">{c.conceptTitle}</h3>
-          <p className="text-sm text-slate-500 mb-4">{c.conceptLead}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {c.concepts.map((cp) => (
-              <div key={cp.title} className="border border-slate-200 rounded-xl p-4 min-w-0">
-                <p className="text-sm font-black text-[var(--primary)] mb-1">{cp.title}</p>
-                <p className="text-xs text-slate-600 leading-relaxed">{cp.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ NAMING & CATALOG ══ */}
-      <section id="catalog" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.namingTitle} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-            <div className="bg-[var(--primary)] text-white rounded-xl flex items-center justify-center py-6 lg:py-0">
-              <span className="text-5xl font-black">G</span>
-            </div>
-            {c.namingSlots.map((slot, i) => (
-              <div key={slot.label} className="bg-white border border-slate-200 rounded-xl p-4 min-w-0">
-                <p className="text-[11px] font-bold text-[var(--accent)] mb-1">{i + 1}</p>
-                <p className="text-sm font-bold text-slate-900 mb-2">{slot.label}</p>
-                <ul className="text-xs text-slate-600 space-y-1">
-                  {slot.values.map((v) => <li key={v}>{v}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-slate-700 mt-4 font-medium">{c.namingExample}</p>
-
-          <div className="mt-14">
-            <SectionHead title={c.catalogTitle} sub={c.catalogSub} />
-            <div className="relative overflow-x-auto border border-slate-200 rounded-xl bg-white">
-              <table className="w-full min-w-[860px] text-sm">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                    {c.catCols.map((h) => (
-                      <th key={h} scope="col" className="text-left font-semibold py-3 px-3 whitespace-nowrap">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {CATALOG.map((r) => (
-                    <tr key={r.model} className="border-b border-slate-100 last:border-0">
-                      <td className="py-2.5 px-3 text-xs text-slate-500">{r.duty}</td>
-                      <td className="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">{r.set ? c.pumpSet : r.series}</td>
-                      <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">{c.mech[r.mech]}</td>
-                      <td className="py-2.5 px-3 text-right tabular-nums text-slate-800">{r.speed}</td>
-                      <th scope="row" className="text-left py-2.5 px-3 font-bold text-[var(--primary)]">{r.model}</th>
-                      <td className="py-2.5 px-3 text-xs text-slate-500">{r.ed}</td>
-                      <td className="py-2.5 px-3 text-xs text-slate-500">{r.eb}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-slate-500 mt-3 leading-relaxed">{c.catNote}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ CERTIFICATIONS & QUALIFICATIONS ══ */}
-      <section id="certifications" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.certTitle} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {(["semi", "naeu", "system"] as const).map((g) => (
-              <div key={g} className="border border-slate-200 rounded-xl p-5">
-                <p className="text-sm font-bold text-slate-900 mb-3">{c.certGroups[g]}</p>
-                <div className="flex flex-wrap gap-2">
-                  {CERTS[g].map((x) => (
-                    <span key={x} className="text-xs font-semibold px-2.5 py-1 border border-slate-200 text-slate-700">{x}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <h3 className="text-lg font-black text-slate-900 mt-10 mb-4">{c.honorsTitle}</h3>
-          <ul className="grid md:grid-cols-2 gap-3">
-            {c.honors.map((h) => (
-              <li key={h} className="text-xs text-slate-700 bg-[var(--bg-alt)] border-l-2 border-[var(--accent)] px-3 py-2.5 leading-relaxed">{h}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ══ COMPANY ══ */}
-      <section id="company" className="scroll-mt-20 bg-[var(--bg-alt)] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.companyTitle} sub={c.companyLead} />
-
-          <h3 className="text-lg font-black text-slate-900 mb-4">{c.historyTitle}</h3>
-          <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-            {c.history.map((h) => (
-              <li key={h.year} className="flex gap-4 bg-white border border-slate-200 rounded-xl p-4 min-w-0">
-                <span className="w-12 shrink-0 text-lg font-black text-[var(--accent)] tabular-nums">{h.year}</span>
-                <ul className="text-xs text-slate-600 space-y-1 leading-relaxed min-w-0">
-                  {h.items.map((x) => <li key={x}>{x}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-2">{c.basesTitle}</h3>
-          <p className="text-sm text-slate-600 mb-4 leading-relaxed">{c.basesSummary}</p>
-          <div className="relative overflow-x-auto border border-slate-200 rounded-xl bg-white">
-            <table className="w-full min-w-[620px] text-sm">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                  {c.basesCols.map((h) => (
-                    <th key={h} scope="col" className="text-left font-semibold py-3 px-4">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.bases.map((b) => (
-                  <tr key={b.loc} className="border-b border-slate-100 last:border-0 align-top">
-                    <th scope="row" className="text-left font-semibold text-slate-800 py-3 px-4 whitespace-nowrap">{b.loc}</th>
-                    <td className="py-3 px-4 text-slate-600">{b.role}</td>
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      <span className={`text-xs font-semibold px-2 py-0.5 border ${b.building ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-green-50 text-green-700 border-green-200"}`}>
-                        {b.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h3 className="text-lg font-black text-slate-900 mt-12 mb-4">{c.rdTitle}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {c.rdItems.map((rd) => (
-              <div key={rd.title} className="bg-white border border-slate-200 rounded-xl p-4 min-w-0">
-                <p className="text-sm font-bold text-slate-900 mb-2">{rd.title}</p>
-                <ul className="text-xs text-slate-600 space-y-1">
-                  {rd.points.map((p) => <li key={p}>— {p}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ FAQ ══ */}
-      <section id="faq" className="scroll-mt-20 bg-white border-b border-slate-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHead title={c.faqTitle} />
-          <div className="space-y-3">
-            {faqs.map((f) => (
-              <details key={f.q} className="group bg-[var(--bg-alt)] border border-slate-200 rounded-xl">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 p-5">
-                  <span className="text-sm font-bold text-slate-900">{f.q}</span>
-                  <span className="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-                </summary>
-                <p className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ CTA ══ */}
-      <section className="bg-[var(--primary)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
-          <h2 className="text-2xl md:text-3xl font-black text-white mb-3">{c.ctaTitle}</h2>
-          <p className="text-white/70 text-sm mb-8 max-w-xl mx-auto">{c.ctaDesc}</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href={inquiryHref} className="bg-white text-[var(--primary)] hover:bg-gray-50 px-8 py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg">
-              {c.ctaInquiry}
-            </Link>
-            <Link href={quoteHref} className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-3.5 rounded-xl font-bold text-sm transition-colors">
-              {c.ctaQuote}
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
