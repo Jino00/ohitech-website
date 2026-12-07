@@ -3,25 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/dictionaries";
 import { INDUSTRY_ORDER, NAV, NAV_ORDER, PAGE_PATH, pageHref, type IndustryKey, type PageKey } from "../_data/site";
 import { BRAND_BASE } from "@/lib/categoryPath";
 import { SLUG } from "../_data/legacy";
 
-function readLocale(v: string | null, fallback: Locale): Locale {
-  return v === "en" || v === "zh" || v === "ja" || v === "ko" ? v : fallback;
-}
-
 /**
- * Grand Hitek 전용 메뉴 — 사이트 공통 헤더(고정, 64px) 바로 아래에 붙는다.
- * 언어는 쪽이 넘긴 locale을 기본으로 쓰되, 주소의 ?lang= 를 클라이언트에서도 다시 읽어 언어 전환 직후에도 메뉴 글·링크가 따라온다.
+ * Grand Hitek 전용 메뉴 — 사이트 공통 헤더(고정, 64px) 바로 아래에 붙어 스크롤해도 따라온다.
+ * 메뉴는 layout이 아니라 각 쪽(Shell)이 그리고, 쪽이 ?lang= 에서 읽은 locale을 넘긴다 —
+ * 언어를 바꾸면 쪽이 새 searchParams로 다시 렌더되므로 메뉴 글·링크도 함께 바뀐다(계약 ②).
+ * useSearchParams를 쓰면 SSR에서 메뉴가 Suspense 뒤로 밀려 첫 화면에 늦게 뜨므로 쓰지 않는다.
  */
-export default function BrandNav({ locale: initial }: { locale: Locale }) {
-  const sp = useSearchParams();
+export default function BrandNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  // 주소에 ?lang= 이 없으면 한국어(사이트 규칙). 쪽이 넘긴 값은 search params를 못 읽는 경우의 대비.
-  const locale = sp ? readLocale(sp.get("lang"), "ko") : initial;
   const n = NAV[locale];
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -55,7 +50,7 @@ export default function BrandNav({ locale: initial }: { locale: Locale }) {
     }`;
 
   return (
-    <div ref={boxRef} className="sticky top-16 z-40 bg-white border-b border-slate-200" data-brand-nav="">
+    <div ref={boxRef} className="sticky top-16 mt-16 z-40 bg-white border-b border-slate-200" data-brand-nav="">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 xl:gap-5">
         <Link href={pageHref("home", locale)} className="flex items-center gap-2 shrink-0 pr-4 xl:pr-5 border-r border-slate-200 h-9" aria-label="Grand Hitek">
           <Image src="/images/products/grandhitek/logo.webp" alt="Grand Hitek 通嘉科技" width={434} height={158} className="h-7 w-auto" />

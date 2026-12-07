@@ -17,7 +17,10 @@ export const GH_ORG_ID = `${BASE_URL}${pageUrl("home")}#grandhitek`;
 
 const OG_LOCALE: Record<Locale, string> = { ko: "ko_KR", en: "en_US", zh: "zh_CN", ja: "ja_JP" };
 
-export function ghMetadata(key: PageKey, locale: Locale, copy: PageCopy, ogImage = "/images/categories/vacuum-pump.jpg"): Metadata {
+/** 기본 OG 이미지(1200×630). 다른 이미지는 실제 크기가 달라 width/height를 적지 않는다. */
+const DEFAULT_OG = "/images/categories/vacuum-pump.jpg";
+
+export function ghMetadata(key: PageKey, locale: Locale, copy: PageCopy, ogImage = DEFAULT_OG): Metadata {
   const url = `${BASE_URL}${pageUrl(key)}`;
   const alternates = buildAlternates(url, locale);
   return {
@@ -31,7 +34,7 @@ export function ghMetadata(key: PageKey, locale: Locale, copy: PageCopy, ogImage
       siteName: "OHI Tech",
       locale: OG_LOCALE[locale],
       type: "website",
-      images: [{ url: `${BASE_URL}${ogImage}`, width: 1200, height: 630, alt: copy.h1 }],
+      images: [{ url: `${BASE_URL}${ogImage}`, ...(ogImage === DEFAULT_OG ? { width: 1200, height: 630 } : {}), alt: copy.h1 }],
     },
     twitter: { card: "summary_large_image", title: copy.title, description: copy.description, images: [`${BASE_URL}${ogImage}`] },
     alternates,

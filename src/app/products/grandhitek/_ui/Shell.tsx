@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
@@ -52,11 +52,7 @@ export default function Shell({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header locale={locale} />
-      <div className="pt-16">
-        <Suspense fallback={null}>
-          <BrandNav locale={locale} />
-        </Suspense>
-      </div>
+      <BrandNav locale={locale} />
       <div className="bg-[var(--primary)]">
         <nav aria-label="breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs text-slate-400">
           <ol className="flex flex-wrap items-center gap-1.5">

@@ -243,7 +243,7 @@ const EN: PageCopy = {
       id: "when",
       title: "When an integrated system makes sense",
       paras: [
-        "When you are building a new line or the subfab is already tight, giving every chamber its own pump and treatment unit multiplies the piping and utility connections. An integrated system gathers those connections inside one frame, which shortens installation work and simplifies maintenance access.",
+        "When you are building a new line or the subfab is already tight, giving every chamber its own pump and treatment unit multiplies the piping and utility connections. An integrated system gathers those connections inside one frame, which shortens installation work and keeps inspection routes simple.",
         "If the process uses explosive gases such as hydrogen and silane, or corrosive gases, simply keeping the line between pump and abatement short and temperature-controlled lowers the risk. Phecda and Alioth address this at the design stage.",
         "To request a review, send us the number of chambers and process names, the gases and their flows, a subfab layout and the available power, cooling water and nitrogen. OHI Tech will propose a system and configuration and return it with a quotation.",
       ],

@@ -392,7 +392,7 @@ export const ENRICH: Partial<Record<Locale, EnrichCopy>> = {
     stagesTitle: "Lineup",
     stages: [
       { title: "Vacuum Generation", items: ["Dry vacuum pumps", "Molecular pumps", "Integrated systems"] },
-      { title: "Vacuum Maintenance", items: ["Vacuum valves", "CMS", "Secondary piping"] },
+      { title: "Holding Vacuum", items: ["Vacuum valves", "CMS", "Secondary piping"] },
       { title: "Exhaust Gas Treatment", items: ["Scrubbers"] },
       { title: "Temperature Control · Parts", items: ["Chillers", "Heating jackets", "Sealing rings"] },
     ],
