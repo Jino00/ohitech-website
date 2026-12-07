@@ -41,9 +41,9 @@ export default function Header({ locale }: { locale: Locale }) {
             <Image
               src="/images/logo-header.png"
               alt="OHI Tech"
-              width={98}
-              height={25}
-              className="h-[26px] w-auto mix-blend-multiply"
+              width={155}
+              height={32}
+              className="h-8 w-auto mix-blend-multiply"
               priority
             />
           </Link>
