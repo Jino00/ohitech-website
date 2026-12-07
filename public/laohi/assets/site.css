@@ -3,7 +3,7 @@
                Structure follows OHI Tech's brand home (ohitech.co.kr/products/grandhitek): hero with two CTAs → blocks → final CTA.
    colour    : ink #0e0e0e on white, one grey ramp. Red #c8361c is reserved for the 1064 nm laser mark only, never UI.
    type      : Pretendard Variable — already the project face, covers KO+EN with one family; tabular numerals.
-   hero      : moving concept cross-section ported from ../index-v1.html (#wave); photos and video sit in the blocks below.
+   hero      : moving concept cross-section first-version concept animation; photos and video sit in the blocks below.
    layout    : B2B — the first decision a visitor makes is "clinic or distributor", so the hero splits there,
                and the two paths return as a pair of large panels before the form. No centred hero, no 3-card row. */
 :root{--ink:#0e0e0e;--ink-2:#3a3a3a;--mute:#6e6e6e;--rule:#dcdcdc;--tint:#f4f4f3;--laser:#c8361c;
