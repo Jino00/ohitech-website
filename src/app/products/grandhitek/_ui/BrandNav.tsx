@@ -52,13 +52,8 @@ export default function BrandNav({ locale }: { locale: Locale }) {
   return (
     <div ref={boxRef} className="sticky top-16 mt-16 z-40 bg-white border-b border-slate-200" data-brand-nav="">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 xl:gap-5">
-        <Link href={pageHref("home", locale)} className="flex items-center gap-2 shrink-0 pr-4 xl:pr-5 border-r border-slate-200 h-9" aria-label="Grand Hitek">
+        <Link href={pageHref("home", locale)} className="flex items-center shrink-0 pr-4 xl:pr-5 border-r border-slate-200 h-9" aria-label="Grand Hitek">
           <Image src="/images/products/grandhitek/logo.webp" alt="Grand Hitek 通嘉科技" width={434} height={158} className="h-7 w-auto" />
-          <span className="hidden sm:block text-[11px] leading-tight font-bold text-[var(--accent)] whitespace-nowrap">
-            {n.brandTop}
-            <br />
-            {n.brandBottom}
-          </span>
         </Link>
         <nav aria-label={n.menuLabel} className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <ul className="flex items-center gap-4 xl:gap-[18px]">
