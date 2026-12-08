@@ -15,7 +15,7 @@ const KO: PageCopy = {
     "식각·CVD·ALD·이온주입·에피 등 반도체 공정별로 맞는 Grand Hitek 드라이 진공 펌프(GLR·GMR·GHC·GHR)를 응축·부식·분진·열반응·수소 과제와 함께 정리했습니다. 중국 주요 팹의 설치 실적도 확인하세요.",
   keyword: "반도체 진공 펌프",
   keywords: "반도체 진공 펌프, 반도체 드라이 펌프, 식각 진공 펌프, CVD 진공 펌프, ALD 펌프, PECVD 펌프, 이온주입 펌프, MOCVD 펌프, 로드락 펌프, Grand Hitek",
-  eyebrow: "SEMICONDUCTOR · 半导体",
+  eyebrow: "SEMICONDUCTOR",
   h1: "반도체 공정별 진공 펌프 선정 — 식각·CVD·ALD·이온주입·에피",
   lead: "반도체 공정은 같은 장비라도 응축·부식·분진·열반응·가연성 가스처럼 펌프를 괴롭히는 조건이 공정마다 다릅니다. Grand Hitek은 공정 과제에 맞춰 GLR·GMR·GHC·GHR 네 시리즈를 나눠 권장하고, 중국 주요 팹에서 재주문 실적을 쌓아 왔습니다.",
   labels: {
@@ -85,7 +85,7 @@ const EN: PageCopy = {
     "Grand Hitek dry pumps (GLR, GMR, GHC, GHR) matched to etch, CVD, ALD, implant and epitaxy, with the challenge each process brings and fab install records.",
   keyword: "semiconductor vacuum pump",
   keywords: "semiconductor vacuum pump, semiconductor dry pump, etch vacuum pump, CVD vacuum pump, ALD pump, PECVD pump, ion implant pump, MOCVD pump, load lock pump, Grand Hitek",
-  eyebrow: "SEMICONDUCTOR · 半导体",
+  eyebrow: "SEMICONDUCTOR",
   h1: "Choosing vacuum pumps by semiconductor process — etch, CVD, ALD, implant and epitaxy",
   lead: "In a fab, the conditions that wear a pump down — condensation, corrosion, powder, thermal reaction and flammable gas — change from one process to the next, even on the same tool. Grand Hitek splits its recommendations across four series, GLR, GMR, GHC and GHR, to match those problems, and has built up repeat orders at major Chinese fabs.",
   labels: {

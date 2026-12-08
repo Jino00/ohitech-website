@@ -381,7 +381,8 @@ export function SystemsCards({ locale, figureNote }: { locale: Locale; figureNot
               <Image src={sys.img.src} alt={`Grand Hitek ${sys.name} ${c.sysTitle}`} width={sys.img.w} height={sys.img.h} className="max-h-full w-auto object-contain" sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 25vw" />
             </div>
             <h3 className="text-lg font-black text-slate-900">
-              {sys.name} <span className="text-sm font-semibold text-slate-400">{sys.zh}</span>
+              {sys.name}
+              {locale === "zh" && <> <span className="text-sm font-semibold text-slate-400">{sys.zh}</span></>}
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed mt-2">{c.sysDesc[sys.id]}</p>
             {sys.id === "alioth" && (

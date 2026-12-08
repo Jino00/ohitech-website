@@ -15,7 +15,7 @@ const KO: PageCopy = {
     "Grand Hitek 통합 진공 시스템 5종 비교. 드라이 펌프에 부스터·배가스 처리·플라즈마 장치를 묶어 배관 연결점과 설치 면적을 줄입니다. 기종별 구성, 대상 공정, SEMI 인증, Mizar·Megrez 사양을 정리했습니다.",
   keyword: "통합 진공 시스템",
   keywords: "통합 진공 시스템, 진공 시스템 일체형, 다중 펌프 시스템, 적층형 진공 펌프, Mizar, Merak, Alioth, Phecda, Megrez, Grand Hitek, 集成一体机",
-  eyebrow: "INTEGRATED VACUUM SYSTEMS · 集成一体机",
+  eyebrow: "INTEGRATED VACUUM SYSTEMS",
   h1: "펌프와 처리 장치를 한 프레임에 담은 통합 진공 시스템",
   lead: "Grand Hitek 통합 진공 시스템은 드라이 펌프에 부스터, 배가스 처리 장치, 플라즈마 장치를 묶은 다섯 기종입니다. 장비마다 따로 놓던 펌프와 처리 장치를 한 프레임으로 합쳐 배관 연결점과 설치 면적, 설치 시간을 줄이는 것이 목적이며, 기종 이름은 북두칠성의 별에서 따왔습니다.",
   labels: {
@@ -34,11 +34,11 @@ const KO: PageCopy = {
       sub: "구성과 대상 공정으로 먼저 후보를 좁히는 OHI Tech 비교표입니다.",
       cols: ["기종", "구성", "대상 공정", "안전 인증", "핵심 포인트"],
       rows: [
-        ["Phecda 天玑", "단일 펌프 + 배가스 처리 장치", "Diffusion · EPI · MOCVD", "SEMI S2 · S6 · S8 · F47", "역화 방지 설계, 에너지성 가스 실시간 감시, 함체 방폭"],
-        ["Merak 天璇", "2단 적층, 진공 펌프 최대 8대 + 칠러·트랩 모듈", "식각 · PVD, WN ALD와 SiO₂ 분진 공정", "SEMI S2 · S22 · F47, 8급 지진 대응", "물·전기·가스 분배 패널 일체화, 공장 사전 조립"],
-        ["Alioth 玉衡", "다중 펌프 + 배가스 처리 장치", "WCVD · PECVD", "SEMI S2 · S6 · F47", "폭발성 가스·부식·분진·열분해·응축 과제 대응"],
-        ["Mizar 开阳", "드라이 펌프 GS3000 위에 부스터 GMB6000을 쌓은 적층형", "HJT PECVD a-Si(H₂ 100 slm 초과) · ALD", "—", "최대 7,000 m³/h, 극한 진공 5×10⁻⁴ mbar 미만"],
-        ["Megrez 天权", "GHC5000T + 플라즈마 장치", "WN · HARP · PE-TEOS 등 SiO₂ 분진 공정", "—", "플라즈마로 부산물을 처리해 드라이 펌프 수명을 늘림"],
+        ["Phecda", "단일 펌프 + 배가스 처리 장치", "Diffusion · EPI · MOCVD", "SEMI S2 · S6 · S8 · F47", "역화 방지 설계, 에너지성 가스 실시간 감시, 함체 방폭"],
+        ["Merak", "2단 적층, 진공 펌프 최대 8대 + 칠러·트랩 모듈", "식각 · PVD, WN ALD와 SiO₂ 분진 공정", "SEMI S2 · S22 · F47, 8급 지진 대응", "물·전기·가스 분배 패널 일체화, 공장 사전 조립"],
+        ["Alioth", "다중 펌프 + 배가스 처리 장치", "WCVD · PECVD", "SEMI S2 · S6 · F47", "폭발성 가스·부식·분진·열분해·응축 과제 대응"],
+        ["Mizar", "드라이 펌프 GS3000 위에 부스터 GMB6000을 쌓은 적층형", "HJT PECVD a-Si(H₂ 100 slm 초과) · ALD", "—", "최대 7,000 m³/h, 극한 진공 5×10⁻⁴ mbar 미만"],
+        ["Megrez", "GHC5000T + 플라즈마 장치", "WN · HARP · PE-TEOS 등 SiO₂ 분진 공정", "—", "플라즈마로 부산물을 처리해 드라이 펌프 수명을 늘림"],
       ],
     },
     { kind: "slot", name: "cards" },
@@ -49,7 +49,7 @@ const KO: PageCopy = {
       cols: 2,
       items: [
         {
-          title: "Phecda 天玑 — 단일 펌프형",
+          title: "Phecda — 단일 펌프형",
           body: "확산·에피·MOCVD 장비 한 대에 드라이 펌프와 배가스 처리 장치를 붙여 쓰는 구성입니다.",
           points: [
             "역화 방지 설계로 불꽃이 거꾸로 번지는 것을 막고, 에너지성 가스를 실시간으로 감시합니다.",
@@ -59,7 +59,7 @@ const KO: PageCopy = {
           ],
         },
         {
-          title: "Merak 天璇 — 2단 다중 펌프형",
+          title: "Merak — 2단 다중 펌프형",
           body: "두 층으로 쌓아 진공 펌프를 최대 8대까지 넣는 모듈형 시스템입니다.",
           points: [
             "모듈을 더하거나 빼는 구조라 주요 진공 펌프와 칠러, 트랩을 함께 넣을 수 있습니다.",
@@ -69,7 +69,7 @@ const KO: PageCopy = {
           ],
         },
         {
-          title: "Alioth 玉衡 — 다중 펌프 + 배가스 처리",
+          title: "Alioth — 다중 펌프 + 배가스 처리",
           body: "여러 대의 진공 펌프와 배가스 처리 장치를 하나로 묶은 시스템입니다.",
           points: [
             "H₂·SiH₄ 같은 폭발성 가스, 강한 부식, 많은 분진, 열분해, 응축을 반도체 공정 과제로 놓고 설계했습니다.",
@@ -78,7 +78,7 @@ const KO: PageCopy = {
           ],
         },
         {
-          title: "Mizar 开阳 — 적층형 펌프 세트",
+          title: "Mizar — 적층형 펌프 세트",
           body: "기계식 부스터와 드라이 펌프를 위아래로 쌓은 일체형 펌프 시스템입니다.",
           points: [
             "상단 부스터 GMB6000, 하단 드라이 펌프 GS3000 조합으로 최대 배기속도 7,000 m³/h를 냅니다.",
@@ -87,7 +87,7 @@ const KO: PageCopy = {
           ],
         },
         {
-          title: "Megrez 天权 — 플라즈마 통합형",
+          title: "Megrez — 플라즈마 통합형",
           body: "플라즈마 발생 장치와 진공 펌프를 한 대로 묶은 시스템입니다.",
           points: [
             "WN 공정과 HARP·PE-TEOS처럼 SiO₂ 분진이 많은 공정을 위해 개발됐습니다.",
@@ -143,7 +143,7 @@ const EN: PageCopy = {
     "Five Grand Hitek integrated vacuum systems that combine dry pumps with boosters, abatement or plasma units to cut hookup points, floor space and install time.",
   keyword: "integrated vacuum system",
   keywords: "integrated vacuum system, multi-pump system, stacked vacuum pump, pump and abatement integration, Mizar, Merak, Alioth, Phecda, Megrez, Grand Hitek",
-  eyebrow: "INTEGRATED VACUUM SYSTEMS · 集成一体机",
+  eyebrow: "INTEGRATED VACUUM SYSTEMS",
   h1: "Integrated vacuum systems that put pumps and treatment in one frame",
   lead: "Grand Hitek offers five integrated systems that pair dry pumps with boosters, abatement units or plasma units. Instead of placing a pump and a treatment unit separately for every tool, each system gathers them into one frame to reduce hookup points, floor space and installation time. The names come from the stars of the Big Dipper.",
   labels: {
@@ -162,11 +162,11 @@ const EN: PageCopy = {
       sub: "OHI Tech's comparison table for narrowing the choice by configuration and target process.",
       cols: ["System", "Configuration", "Target processes", "Safety certification", "Key points"],
       rows: [
-        ["Phecda 天玑", "Single pump plus abatement unit", "Diffusion · EPI · MOCVD", "SEMI S2 · S6 · S8 · F47", "Flashback prevention, live monitoring of energetic gases, explosion-resistant cabinet"],
-        ["Merak 天璇", "Two decks, up to eight vacuum pumps plus chiller and trap modules", "Etch · PVD, WN ALD and SiO₂ powder steps", "SEMI S2 · S22 · F47, rated for level-8 earthquakes", "Combined water, power and gas distribution panel; factory pre-assembly"],
-        ["Alioth 玉衡", "Multiple pumps plus abatement unit", "WCVD · PECVD", "SEMI S2 · S6 · F47", "Designed around explosive gases, corrosion, powder, thermal decomposition and condensation"],
-        ["Mizar 开阳", "GMB6000 booster stacked on top of a GS3000 dry pump", "HJT PECVD a-Si (H₂ above 100 slm) · ALD", "—", "Up to 7,000 m³/h; ultimate vacuum below 5×10⁻⁴ mbar"],
-        ["Megrez 天权", "GHC5000T with a plasma unit", "WN, HARP, PE-TEOS and other SiO₂ powder steps", "—", "Plasma treats by-products so the dry pump lasts longer"],
+        ["Phecda", "Single pump plus abatement unit", "Diffusion · EPI · MOCVD", "SEMI S2 · S6 · S8 · F47", "Flashback prevention, live monitoring of energetic gases, explosion-resistant cabinet"],
+        ["Merak", "Two decks, up to eight vacuum pumps plus chiller and trap modules", "Etch · PVD, WN ALD and SiO₂ powder steps", "SEMI S2 · S22 · F47, rated for level-8 earthquakes", "Combined water, power and gas distribution panel; factory pre-assembly"],
+        ["Alioth", "Multiple pumps plus abatement unit", "WCVD · PECVD", "SEMI S2 · S6 · F47", "Designed around explosive gases, corrosion, powder, thermal decomposition and condensation"],
+        ["Mizar", "GMB6000 booster stacked on top of a GS3000 dry pump", "HJT PECVD a-Si (H₂ above 100 slm) · ALD", "—", "Up to 7,000 m³/h; ultimate vacuum below 5×10⁻⁴ mbar"],
+        ["Megrez", "GHC5000T with a plasma unit", "WN, HARP, PE-TEOS and other SiO₂ powder steps", "—", "Plasma treats by-products so the dry pump lasts longer"],
       ],
     },
     { kind: "slot", name: "cards" },
@@ -177,7 +177,7 @@ const EN: PageCopy = {
       cols: 2,
       items: [
         {
-          title: "Phecda 天玑 — single-pump type",
+          title: "Phecda — single-pump type",
           body: "A dry pump and an abatement unit attached to one diffusion, epitaxy or MOCVD tool.",
           points: [
             "A flashback-prevention design keeps flame from travelling back upstream, and energetic gases are watched in real time.",
@@ -187,7 +187,7 @@ const EN: PageCopy = {
           ],
         },
         {
-          title: "Merak 天璇 — two-deck multi-pump type",
+          title: "Merak — two-deck multi-pump type",
           body: "A modular system that stacks two levels and holds up to eight vacuum pumps.",
           points: [
             "Modules can be added or removed, so mainstream vacuum pumps, chillers and traps can sit in the same frame.",
@@ -197,7 +197,7 @@ const EN: PageCopy = {
           ],
         },
         {
-          title: "Alioth 玉衡 — multi-pump plus abatement",
+          title: "Alioth — multi-pump plus abatement",
           body: "Several vacuum pumps and an abatement unit combined into a single system.",
           points: [
             "Its design targets explosive gases such as H₂ and SiH₄, heavy corrosion, high powder load, thermal decomposition and condensation.",
@@ -206,7 +206,7 @@ const EN: PageCopy = {
           ],
         },
         {
-          title: "Mizar 开阳 — stacked pump set",
+          title: "Mizar — stacked pump set",
           body: "An all-in-one pump system that stacks a mechanical booster and a dry pump vertically.",
           points: [
             "A GMB6000 booster on top and a GS3000 dry pump below deliver up to 7,000 m³/h.",
@@ -215,7 +215,7 @@ const EN: PageCopy = {
           ],
         },
         {
-          title: "Megrez 天权 — plasma-integrated type",
+          title: "Megrez — plasma-integrated type",
           body: "A plasma generator and a vacuum pump built into one unit.",
           points: [
             "Developed for WN processes and for steps that shed a lot of SiO₂ powder, such as HARP and PE-TEOS.",

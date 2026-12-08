@@ -15,7 +15,7 @@ const KO: PageCopy = {
     "Grand Hitek GLS 배가스 처리 장치(스크러버): 전기 가열 수세식·연소 수세식·플라즈마 수세식·촉매 복합식 네 방식의 운전 온도와 처리 유량, 맞는 가스와 공정을 비교합니다. 한 대 설치 면적 0.80 ㎡.",
   keyword: "반도체 스크러버",
   keywords: "반도체 스크러버, 배가스 처리 장치, 스크러버, 버닝 스크러버, 플라즈마 스크러버, 히트 웻 스크러버, PFC 분해, 수소 배가스 처리, 촉매 스크러버, GLS, Grand Hitek",
-  eyebrow: "ABATEMENT · 尾气处理设备",
+  eyebrow: "ABATEMENT",
   h1: "공정 배기가스를 정화하는 GLS 배가스 처리 장치(스크러버)",
   lead: "Grand Hitek GLS 시리즈는 반도체 공정의 배기가스를 처리하는 스크러버입니다. 전기 가열·연소·플라즈마·촉매 복합 네 가지 방식을 같은 규격의 함체에 담아 공정 가스의 성격에 맞춰 방식을 고를 수 있고, 같은 회사의 드라이 펌프·통합 시스템과 묶어 «진공 배기 + 배가스 처리»를 한 번에 구성할 수 있습니다.",
   labels: {
@@ -137,7 +137,7 @@ const EN: PageCopy = {
     "Grand Hitek GLS scrubbers in four routes — heat-wet, burn-wet, plasma-wet and catalyst hybrid — compared by temperature, flow and suitable gases. 0.80 ㎡ each.",
   keyword: "semiconductor scrubber",
   keywords: "semiconductor scrubber, abatement system, exhaust gas abatement, burn wet scrubber, plasma scrubber, heat wet scrubber, PFC abatement, hydrogen abatement, catalytic scrubber, GLS, Grand Hitek",
-  eyebrow: "ABATEMENT · 尾气处理设备",
+  eyebrow: "ABATEMENT",
   h1: "GLS abatement systems (scrubbers) that clean process exhaust",
   lead: "Grand Hitek's GLS series are scrubbers that treat exhaust from semiconductor processes. Four treatment routes — electric heat, burn, plasma and catalyst hybrid — share one cabinet size, so you choose the route by the nature of your process gas. Paired with the same maker's dry pumps and integrated systems, they let you build pumping and abatement as one package.",
   labels: {

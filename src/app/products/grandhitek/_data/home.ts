@@ -11,10 +11,10 @@ export const HOME: L4Page = {
   ko: {
     title: "드라이 진공 펌프 | Grand Hitek 한국 총판 — OHI Tech",
     description:
-      "Grand Hitek(通嘉科技) 한국 공식 총판 OHI Tech. 반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프, 배가스 처리 장치, 칠러를 공정에 맞게 골라 견적합니다.",
+      "Grand Hitek 한국 공식 총판 OHI Tech. 반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프, 배가스 처리 장치, 칠러를 공정에 맞게 골라 견적합니다.",
     keyword: "드라이 진공 펌프",
     keywords: "드라이 진공 펌프, 드라이 펌프, 건식 진공 펌프, 반도체 진공 펌프, Grand Hitek, 그랜드하이텍, 通嘉科技, 진공 펌프 총판, 통합 진공 시스템, 분자 펌프, 스크러버, 칠러",
-    eyebrow: "GRAND HITEK · 通嘉科技",
+    eyebrow: "GRAND HITEK",
     h1: "공정에 맞는 드라이 진공 펌프, 한국 공식 총판이 고릅니다",
     lead: "반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프, 배가스 처리 장치와 칠러까지. OHI Tech가 공정 조건에 맞는 모델 선정부터 견적·공급까지 한국에서 직접 맡습니다.",
     labels: {
@@ -77,7 +77,7 @@ export const HOME: L4Page = {
         id: "distributor",
         title: "한국 공식 총판 OHI Tech가 맡는 일",
         paras: [
-          "OHI Tech는 Grand Hitek(北京通嘉宏瑞科技股份有限公司)의 한국 공식 총판입니다. 국내 반도체·디스플레이·태양광·2차전지 현장에서 Grand Hitek 장비를 들이려면 OHI Tech가 하나의 창구가 됩니다.",
+          "OHI Tech는 Grand Hitek의 한국 공식 총판입니다. 국내 반도체·디스플레이·태양광·2차전지 현장에서 Grand Hitek 장비를 들이려면 OHI Tech가 하나의 창구가 됩니다.",
           "문의를 받으면 공정 이름과 챔버 수, 공정 가스와 부산물, 필요한 배기속도와 도달 압력, 설치 공간과 전원·냉각수 조건부터 확인합니다. 이 조건으로 시리즈와 모델을 좁힌 뒤 사양표와 함께 견적을 보내 드립니다.",
           "Grand Hitek은 드라이 펌프부터 분자 펌프, 통합 시스템, 배가스 처리 장치, 칠러까지 진공 라인의 주요 장비를 한 회사에서 만듭니다. 여러 장비를 함께 검토하면 연결 순서와 설치 면적을 한 번에 맞춰 볼 수 있습니다.",
         ],
@@ -85,8 +85,8 @@ export const HOME: L4Page = {
     ],
     faq: [
       {
-        q: "Grand Hitek(通嘉科技) 드라이 진공 펌프는 한국에서 어디서 구매하나요?",
-        a: "OHI Tech가 Grand Hitek(北京通嘉宏瑞科技股份有限公司)의 한국 공식 총판입니다. 드라이 펌프·통합 진공 시스템·분자 펌프·배가스 처리 장치·칠러의 모델 선정과 견적 문의를 OHI Tech에서 받습니다.",
+        q: "Grand Hitek 드라이 진공 펌프는 한국에서 어디서 구매하나요?",
+        a: "OHI Tech가 Grand Hitek의 한국 공식 총판입니다. 드라이 펌프·통합 진공 시스템·분자 펌프·배가스 처리 장치·칠러의 모델 선정과 견적 문의를 OHI Tech에서 받습니다.",
       },
       {
         q: "반도체 외에 어떤 산업에 쓰이나요?",
@@ -104,7 +104,7 @@ export const HOME: L4Page = {
       "OHI Tech, Grand Hitek's official distributor in Korea, selects and quotes dry vacuum pumps, molecular pumps, integrated systems, scrubbers and chillers.",
     keyword: "dry vacuum pump",
     keywords: "dry vacuum pump, dry pump, semiconductor vacuum pump, Grand Hitek, Grandhitek, 通嘉科技, Korea distributor, integrated vacuum system, molecular pump, scrubber, chiller",
-    eyebrow: "GRAND HITEK · 通嘉科技",
+    eyebrow: "GRAND HITEK",
     h1: "The right dry vacuum pump for your process, selected by the official Korea distributor",
     lead: "Dry vacuum pumps, integrated vacuum systems, molecular pumps, abatement units and chillers for semiconductor, display, solar PV and battery production. In Korea, OHI Tech takes you from model selection to quotation and delivery.",
     labels: {
@@ -175,7 +175,7 @@ export const HOME: L4Page = {
     ],
     faq: [
       {
-        q: "Where can I buy Grand Hitek (通嘉科技) dry vacuum pumps in Korea?",
+        q: "Where can I buy Grand Hitek dry vacuum pumps in Korea?",
         a: "OHI Tech is the official Korean distributor of Grand Hitek (Beijing Grand Hitek Co., Ltd.). Model selection and quotation requests for its dry pumps, integrated vacuum systems, molecular pumps, abatement systems and chillers all go through OHI Tech.",
       },
       {
@@ -281,10 +281,10 @@ export const HOME: L4Page = {
   ja: {
     title: "ドライ真空ポンプ | Grand Hitek 韓国総代理店 — OHI Tech",
     description:
-      "OHI TechはGrand Hitek（通嘉科技）の韓国公式総代理店です。半導体・ディスプレイ・太陽光・二次電池向けのドライ真空ポンプ、統合真空システム、分子ポンプ、排ガス処理装置、チラーをプロセスに合わせて選び、お見積りします。",
+      "OHI TechはGrand Hitekの韓国公式総代理店です。半導体・ディスプレイ・太陽光・二次電池向けのドライ真空ポンプ、統合真空システム、分子ポンプ、排ガス処理装置、チラーをプロセスに合わせて選び、お見積りします。",
     keyword: "ドライ真空ポンプ",
     keywords: "ドライ真空ポンプ, ドライポンプ, 半導体 真空ポンプ, Grand Hitek, 通嘉科技, 韓国総代理店, 統合真空システム, 分子ポンプ, スクラバー, チラー",
-    eyebrow: "GRAND HITEK · 通嘉科技",
+    eyebrow: "GRAND HITEK",
     h1: "プロセスに合うドライ真空ポンプを、韓国公式総代理店が選びます",
     lead: "半導体・ディスプレイ・太陽光・二次電池向けのドライ真空ポンプ、統合真空システム、分子ポンプ、さらに排ガス処理装置とチラーまで。韓国ではOHI Techがモデル選定から見積り・供給まで直接担当します。",
     labels: {
@@ -347,7 +347,7 @@ export const HOME: L4Page = {
         id: "distributor",
         title: "韓国公式総代理店OHI Techが担うこと",
         paras: [
-          "OHI TechはGrand Hitek（北京通嘉宏瑞科技股份有限公司）の韓国公式総代理店です。韓国の半導体・ディスプレイ・太陽光・二次電池の現場でGrand Hitek装置を導入する際は、OHI Techが一つの窓口になります。",
+          "OHI TechはGrand Hitekの韓国公式総代理店です。韓国の半導体・ディスプレイ・太陽光・二次電池の現場でGrand Hitek装置を導入する際は、OHI Techが一つの窓口になります。",
           "お問い合わせを受けると、まずプロセス名とチャンバー数、プロセスガスと副生成物、必要な排気速度と到達圧力、設置スペースと電源・冷却水の条件を確認します。その条件でシリーズとモデルを絞り込み、仕様表とともにお見積りをお送りします。",
           "Grand Hitekはドライポンプから分子ポンプ、統合システム、排ガス処理装置、チラーまで、真空ラインの主要装置を一社で製造しています。複数の装置をまとめて検討すれば、接続の順序と設置面積を一度に合わせられます。",
         ],
@@ -355,8 +355,8 @@ export const HOME: L4Page = {
     ],
     faq: [
       {
-        q: "Grand Hitek（通嘉科技）のドライ真空ポンプは韓国でどこから購入できますか？",
-        a: "OHI TechがGrand Hitek（北京通嘉宏瑞科技股份有限公司）の韓国公式総代理店です。ドライポンプ・統合真空システム・分子ポンプ・排ガス処理装置・チラーのモデル選定とお見積りのご相談をOHI Techで承ります。",
+        q: "Grand Hitekのドライ真空ポンプは韓国でどこから購入できますか？",
+        a: "OHI TechがGrand Hitekの韓国公式総代理店です。ドライポンプ・統合真空システム・分子ポンプ・排ガス処理装置・チラーのモデル選定とお見積りのご相談をOHI Techで承ります。",
       },
       {
         q: "半導体以外にどのような産業で使われていますか？",
