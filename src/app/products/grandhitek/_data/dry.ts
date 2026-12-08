@@ -13,7 +13,7 @@ export const DRY: L4Page = {
       "Grand Hitek 드라이 진공 펌프 6개 시리즈의 사양표. 루츠·클로·스크루 구조별로 최대 배기속도, 극한 진공, 정격·운전 전력, 무게, 소음, 크기를 비교하고 공정별 지정 모델과 모델명 규칙을 확인하세요.",
     keyword: "드라이 펌프 사양",
     keywords: "드라이 펌프 사양, 드라이 진공 펌프 사양, 루츠 드라이 펌프, 클로 드라이 펌프, 스크루 진공 펌프, GLR, GMR, GHC, GS, GHR, GT, Grand Hitek",
-    eyebrow: "DRY VACUUM PUMPS · 干式真空泵",
+    eyebrow: "DRY VACUUM PUMPS",
     h1: "드라이 펌프 시리즈별 사양과 고르는 법",
     lead: "Grand Hitek 드라이 진공 펌프는 다단 루츠(GLR·GMR·GHR), 일체형 클로(GHC·GS), 스크루(GT) 세 구조로 여섯 시리즈를 갖췄습니다. 카드에서 시리즈의 성격을 보고, 사양표에서 배기속도·극한 진공·전력·크기를 비교해 후보 모델을 좁혀 보세요.",
     labels: {
@@ -76,7 +76,7 @@ export const DRY: L4Page = {
       "Specs for six Grand Hitek dry pump series: pumping speed, ultimate vacuum, power, weight, noise and size by Roots, claw and screw design, plus model naming.",
     keyword: "dry pump specifications",
     keywords: "dry pump specifications, dry vacuum pump specs, Roots dry pump, claw dry pump, screw vacuum pump, GLR, GMR, GHC, GS, GHR, GT, Grand Hitek",
-    eyebrow: "DRY VACUUM PUMPS · 干式真空泵",
+    eyebrow: "DRY VACUUM PUMPS",
     h1: "Dry pump series: specifications and how to choose",
     lead: "Grand Hitek builds six dry pump series on three designs: multistage Roots (GLR, GMR, GHR), integrated claw (GHC, GS) and screw (GT). Use the cards to understand each series, then compare pumping speed, ultimate vacuum, power and footprint in the tables to shortlist a model.",
     labels: {
@@ -202,7 +202,7 @@ export const DRY: L4Page = {
       "Grand Hitekドライポンプ6シリーズの仕様表。ルーツ・クロー・スクリューの構造別に最大排気速度、到達真空、定格・運転電力、重量、騒音、寸法を比較し、プロセス別の指定モデルと型番の読み方を確認できます。",
     keyword: "ドライポンプ 仕様",
     keywords: "ドライポンプ 仕様, ドライ真空ポンプ 仕様, ルーツ ドライポンプ, クロー ドライポンプ, スクリュー 真空ポンプ, GLR, GMR, GHC, GS, GHR, GT, Grand Hitek",
-    eyebrow: "DRY VACUUM PUMPS · 干式真空泵",
+    eyebrow: "DRY VACUUM PUMPS",
     h1: "ドライポンプのシリーズ別仕様と選び方",
     lead: "Grand Hitekのドライ真空ポンプは、多段ルーツ（GLR・GMR・GHR）、一体型クロー（GHC・GS）、スクリュー（GT）の3構造で6シリーズをそろえています。カードでシリーズの性格をつかみ、仕様表で排気速度・到達真空・電力・寸法を比べて候補モデルを絞り込んでください。",
     labels: {

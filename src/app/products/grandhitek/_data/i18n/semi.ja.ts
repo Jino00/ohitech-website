@@ -7,7 +7,7 @@ export const SEMI_JA: PageCopy = {
     "Grand HitekのドライポンプGLR・GMR・GHC・GHRのうち、エッチング・CVD・ALD・イオン注入・エピタキシーに合うシリーズを、凝縮・腐食・粉じん・熱反応・水素の課題別に整理。中国の主要ファブでの納入実績も掲載しています。",
   keyword: "半導体 真空ポンプ",
   keywords: "半導体 真空ポンプ, 半導体 ドライポンプ, エッチング 真空ポンプ, CVD 真空ポンプ, ALD ポンプ, PECVD ポンプ, イオン注入 ポンプ, MOCVD ポンプ, ロードロック ポンプ, Grand Hitek",
-  eyebrow: "SEMICONDUCTOR · 半导体",
+  eyebrow: "SEMICONDUCTOR",
   h1: "半導体プロセス別の真空ポンプの選び方 — エッチング・CVD・ALD・イオン注入・エピタキシー",
   lead: "ファブでは、凝縮・腐食・粉じん・熱反応・可燃性ガスといった、ポンプを傷める条件が、同じ装置でもプロセスごとに変わります。Grand Hitekはこうした課題に合わせて推奨をGLR・GMR・GHC・GHRの4シリーズに分けており、中国の主要ファブでリピート受注を積み重ねてきました。",
   labels: {

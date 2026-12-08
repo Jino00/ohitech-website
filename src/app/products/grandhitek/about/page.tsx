@@ -19,7 +19,7 @@ export default async function AboutGrandhitekPage({ searchParams }: { searchPara
   const copy = ABOUT[locale];
   const c = COPY[locale];
   return (
-    <Shell locale={locale} page="about" copy={copy} jsonLd={ghJsonLd("about", locale, copy)} heroImg={{ src: `${IMG}/logo.webp`, w: 434, h: 158, alt: "Grand Hitek 通嘉科技" }}>
+    <Shell locale={locale} page="about" copy={copy} jsonLd={ghJsonLd("about", locale, copy)} heroImg={{ src: `${IMG}/logo.webp`, w: 434, h: 158, alt: "Grand Hitek" }}>
       <Blocks
         locale={locale}
         blocks={copy.blocks}

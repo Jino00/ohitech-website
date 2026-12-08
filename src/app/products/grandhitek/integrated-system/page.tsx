@@ -27,7 +27,7 @@ export default async function IntegratedSystemPage({ searchParams }: { searchPar
   const url = `${BASE_URL}${pageUrl("system")}`;
   const list = {
     name: `Grand Hitek — ${c.sysTitle}`,
-    items: SYSTEMS.map((s) => ({ name: `Grand Hitek ${s.name} (${s.zh})`, description: c.sysDesc[s.id], url: `${url}#system-${s.id}`, image: `${BASE_URL}${s.img.src}` })),
+    items: SYSTEMS.map((s) => ({ name: locale === "zh" ? `Grand Hitek ${s.name} (${s.zh})` : `Grand Hitek ${s.name}`, description: c.sysDesc[s.id], url: `${url}#system-${s.id}`, image: `${BASE_URL}${s.img.src}` })),
   };
   return (
     <Shell locale={locale} page="system" copy={copy} jsonLd={ghJsonLd("system", locale, copy, list)} heroImg={{ src: `${IMG}/system-merak.webp`, w: 560, h: 557, alt: "Grand Hitek Merak" }}>
@@ -39,7 +39,7 @@ export default async function IntegratedSystemPage({ searchParams }: { searchPar
           specs: (
             <Section id="specs">
               <SectionHead title={l.specTitle} sub={l.specSub} />
-              <DataTable cols={[l.specItem, "Mizar 开阳", "Megrez 天权"]} rows={SPEC_KEYS.map((k, i) => [rows[i] ?? k, SYSTEM_SPECS.mizar[k], SYSTEM_SPECS.megrez[k]])} minW={560} />
+              <DataTable cols={[l.specItem, locale === "zh" ? "Mizar 开阳" : "Mizar", locale === "zh" ? "Megrez 天权" : "Megrez"]} rows={SPEC_KEYS.map((k, i) => [rows[i] ?? k, SYSTEM_SPECS.mizar[k], SYSTEM_SPECS.megrez[k]])} minW={560} />
               <p className="text-xs text-slate-500 mt-3 leading-relaxed">{l.specNote}</p>
             </Section>
           ),

@@ -7,7 +7,7 @@ export const SOLAR_JA: PageCopy = {
     "単結晶の引き上げ、セルのPECVD・LPCVD・ALD、HJT、モジュールのラミネーションに合うGrand Hitekの真空ポンプ（GS・GT・GHR・GLR-P）と積層型Mizarを、工程ごとの課題とGS比較表であわせて紹介します。",
   keyword: "太陽光 真空ポンプ",
   keywords: "太陽光 真空ポンプ, 太陽電池 真空ポンプ, 結晶引き上げ 真空ポンプ, セル PECVD ポンプ, HJT 真空ポンプ, ラミネーション 真空ポンプ, GSシリーズ, Grand Hitek",
-  eyebrow: "SOLAR PV · 太阳能光伏",
+  eyebrow: "SOLAR PV",
   h1: "太陽光発電のインゴット・セル・モジュール製造向け真空ポンプ",
   lead: "太陽光ラインでは、工程ごとに課題が変わります。結晶引き上げでは粉じん、セルのPECVD・LPCVD・ALDでは粉じんと熱分解、HJTでは大量の水素です。Grand Hitekは一体型クローのGSシリーズを軸に、それぞれの工程に合わせてGT・GHR・GLR-P、積層型のMizarを加えて推奨しています。",
   labels: {

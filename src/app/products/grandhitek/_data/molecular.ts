@@ -17,7 +17,7 @@ const KO: PageCopy = {
     "Grand Hitek GTP 분자 펌프: 반도체 식각·PVD용 자기부상 GTP-M, 코팅·태양광·과학기기용 그리스 윤활 GTP-G·L, 질량분석·리크 검사용 GTP-H. 용도별 선정표와 모델별 배기속도·플랜지·회전수를 비교하세요.",
   keyword: "분자 펌프",
   keywords: "분자 펌프, 터보 분자 펌프, 자기부상 분자 펌프, 마그네틱 베어링 분자 펌프, 그리스 윤활 분자 펌프, 고진공 펌프, GTP-M, GTP-G, GTP-L4400, GTP-H80, Grand Hitek",
-  eyebrow: "MOLECULAR PUMPS · 分子泵",
+  eyebrow: "MOLECULAR PUMPS",
   h1: "고진공을 맡는 GTP 분자 펌프 — 자기부상·그리스 윤활·계측기용",
   lead: "드라이 펌프가 대기압에서 저진공까지 끌어내리면, 그다음 고진공 구간은 분자 펌프가 맡습니다. Grand Hitek GTP 시리즈는 반도체 식각·PVD용 자기부상형 GTP-M, 코팅·태양광·과학기기용 그리스 윤활형 GTP-G·L, 질량분석기와 리크 디텍터에 들어가는 소형 GTP-H로 나뉩니다.",
   labels: {
@@ -101,7 +101,7 @@ const EN: PageCopy = {
     "Grand Hitek GTP molecular pumps: maglev GTP-M for etch and PVD, grease-lubricated GTP-G/L for coating and solar, compact GTP-H for instruments.",
   keyword: "molecular pump",
   keywords: "molecular pump, turbomolecular pump, maglev molecular pump, magnetic bearing turbo pump, grease lubricated molecular pump, high vacuum pump, GTP-M, GTP-G, GTP-L4400, GTP-H80, Grand Hitek",
-  eyebrow: "MOLECULAR PUMPS · 分子泵",
+  eyebrow: "MOLECULAR PUMPS",
   h1: "GTP molecular pumps for the high-vacuum stage — maglev, grease-lubricated and instrument types",
   lead: "A dry pump takes a chamber from atmosphere down to rough vacuum; the molecular pump takes over from there into high vacuum. Grand Hitek's GTP range comes in three families: maglev GTP-M for semiconductor etch and PVD, grease-lubricated GTP-G and GTP-L for coating, solar and scientific equipment, and the compact GTP-H built into mass spectrometers and leak detectors.",
   labels: {

@@ -15,7 +15,7 @@ const KO: PageCopy = {
     "Grand Hitek 드라이 펌프의 일체형 스테이터-로터, 3중 축 밀봉, 영구자석 모터, 온도 제어 기술과 공정 난제별 대응 방안. GMR 시리즈 소비전력과 5년 유틸리티 비용을 원화로 환산해 비교합니다.",
   keyword: "드라이 펌프 에너지 절감",
   keywords: "드라이 펌프 에너지 절감, 진공 펌프 전력 절감, 드라이 펌프 소비전력, 진공 펌프 유틸리티 비용, 드라이 펌프 축 밀봉, 영구자석 동기모터, PPACS, GMR, Grand Hitek",
-  eyebrow: "TECHNOLOGY & ENERGY · 技术与节能",
+  eyebrow: "TECHNOLOGY & ENERGY",
   h1: "드라이 펌프 기술과 에너지 절감 — 구조·밀봉·온도 제어·전력",
   lead: "드라이 펌프의 수명과 운전 비용은 로터 구조, 축 밀봉, 모터, 그리고 공정에 맞춘 온도 제어에서 갈립니다. Grand Hitek이 공정 난제에 대응하는 방식과 GMR 시리즈의 소비전력·유틸리티 비용 비교를 한 쪽에 정리했습니다.",
   labels: {
@@ -52,7 +52,7 @@ const EN: PageCopy = {
     "How Grand Hitek dry pumps handle tough processes — rotor, shaft seals, motor and temperature control — and GMR power and utility cost in US dollars.",
   keyword: "dry pump energy savings",
   keywords: "dry pump energy savings, vacuum pump power reduction, dry pump power consumption, vacuum pump utility cost, dry pump shaft seal, permanent magnet synchronous motor, PPACS, GMR, Grand Hitek",
-  eyebrow: "TECHNOLOGY & ENERGY · 技术与节能",
+  eyebrow: "TECHNOLOGY & ENERGY",
   h1: "Dry pump technology and energy savings — construction, sealing, temperature control and power",
   lead: "How long a dry pump lasts and what it costs to run come down to rotor design, shaft sealing, the motor and temperature control tuned to the process. This page gathers how Grand Hitek handles difficult process conditions and how the GMR series compares on power draw and utility cost.",
   labels: {

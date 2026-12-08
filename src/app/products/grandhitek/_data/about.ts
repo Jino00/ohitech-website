@@ -10,14 +10,14 @@ import { ABOUT_JA } from "./i18n/about.ja";
  */
 
 const KO: PageCopy = {
-  title: "Grand Hitek(그랜드하이텍·通嘉科技) 회사 소개 — 연혁·거점·인증 | OHI Tech",
+  title: "Grand Hitek(그랜드하이텍) 회사 소개 — 연혁·거점·인증 | OHI Tech",
   description:
-    "Grand Hitek(北京通嘉宏瑞科技股份有限公司)은 2012년 베이징에서 설립된 드라이 진공 펌프·진공 시스템 회사입니다. 연혁, 생산·R&D 거점, SEMI·ISO 인증, 특허와 숫자로 본 회사를 정리했습니다. 한국 공식 총판은 OHI Tech입니다.",
+    "Grand Hitek은 2012년 베이징에서 설립된 드라이 진공 펌프·진공 시스템 회사입니다. 연혁, 생산·R&D 거점, SEMI·ISO 인증, 특허와 숫자로 본 회사를 정리했습니다. 한국 공식 총판은 OHI Tech입니다.",
   keyword: "Grand Hitek 그랜드하이텍",
   keywords: "Grand Hitek, 그랜드하이텍, 그랜드 하이텍, 通嘉科技, 통가과기, 北京通嘉宏瑞科技, 진공 펌프 제조사, 중국 드라이 펌프 회사, Grand Hitek 한국 총판",
-  eyebrow: "ABOUT GRAND HITEK · 关于通嘉",
-  h1: "Grand Hitek(通嘉科技) 회사 소개",
-  lead: "Grand Hitek(北京通嘉宏瑞科技股份有限公司)은 2012년 베이징에서 설립된 반도체 드라이 진공 펌프·진공 시스템 회사입니다. 중국 국가급 전정특신 '작은 거인' 기업으로 지정됐고, 2026년 일본과 싱가포르에 자회사를 세웠습니다. 한국에서는 OHI Tech가 공식 총판입니다.",
+  eyebrow: "ABOUT GRAND HITEK",
+  h1: "Grand Hitek 회사 소개",
+  lead: "Grand Hitek은 2012년 베이징에서 설립된 반도체 드라이 진공 펌프·진공 시스템 회사입니다. 중국 국가급 전정특신 '작은 거인' 기업으로 지정됐고, 2026년 일본과 싱가포르에 자회사를 세웠습니다. 한국에서는 OHI Tech가 공식 총판입니다.",
   labels: {},
   blocks: [
     { kind: "slot", name: "intro" },
@@ -57,11 +57,11 @@ const KO: PageCopy = {
   faq: [
     {
       q: "어떤 인증과 자격을 보유하고 있나요?",
-      a: "제품은 SEMI S2-0724·S6-0618·S8-0218·S22·F47-0706, ETL·UL·CE, ISO 9001:2015·ISO 14001:2015·ISO 45001:2018 인증을 보유하고 있습니다. 회사는 ISO 27001·GB/T 29490 체계 인증을 갖췄고, 국가급 전정특신 '작은 거인(小巨人)' 기업, 고신기술기업으로 지정됐으며 2015년 이후 누적 등록 특허는 270건 이상입니다.",
+      a: "제품은 SEMI S2-0724·S6-0618·S8-0218·S22·F47-0706, ETL·UL·CE, ISO 9001:2015·ISO 14001:2015·ISO 45001:2018 인증을 보유하고 있습니다. 회사는 ISO 27001·GB/T 29490 체계 인증을 갖췄고, 국가급 전정특신 '작은 거인' 기업, 고신기술기업으로 지정됐으며 2015년 이후 누적 등록 특허는 270건 이상입니다.",
     },
     {
       q: "Grand Hitek은 어떤 회사인가요?",
-      a: "北京通嘉宏瑞科技股份有限公司(약칭 通嘉科技, 영문 Grand Hitek)는 2012년 베이징에서 설립된 진공 장비 회사입니다. 반도체용 드라이 진공 펌프와 진공 시스템을 중심으로 분자 펌프, 통합 시스템, 배가스 처리 장치, 칠러를 개발·생산하며, 반도체·디스플레이·태양광·2차전지·LED 분야에 공급합니다.",
+      a: "Grand Hitek(Beijing Grand Hitek Co., Ltd.)은 2012년 베이징에서 설립된 진공 장비 회사입니다. 반도체용 드라이 진공 펌프와 진공 시스템을 중심으로 분자 펌프, 통합 시스템, 배가스 처리 장치, 칠러를 개발·생산하며, 반도체·디스플레이·태양광·2차전지·LED 분야에 공급합니다.",
     },
     {
       q: "Grand Hitek 본사에 직접 문의해야 하나요?",
@@ -71,13 +71,13 @@ const KO: PageCopy = {
 };
 
 const EN: PageCopy = {
-  title: "About Grand Hitek (通嘉科技) — History and Sites | OHI Tech",
+  title: "About Grand Hitek — History and Sites | OHI Tech",
   description:
     "Grand Hitek, founded in Beijing in 2012, makes dry vacuum pumps and vacuum systems. History, sites, certifications and figures; OHI Tech sells in Korea.",
   keyword: "Grand Hitek",
   keywords: "Grand Hitek, Grandhitek, 通嘉科技, Beijing Grand Hitek, vacuum pump manufacturer, Chinese dry pump maker, Grand Hitek Korea distributor",
-  eyebrow: "ABOUT GRAND HITEK · 关于通嘉",
-  h1: "About Grand Hitek (通嘉科技)",
+  eyebrow: "ABOUT GRAND HITEK",
+  h1: "About Grand Hitek",
   lead: "Grand Hitek (Beijing Grand Hitek Co., Ltd.) was founded in Beijing in 2012 and makes dry vacuum pumps and vacuum systems for semiconductor production. It has been named a national-level specialised 'Little Giant' enterprise in China and set up subsidiaries in Japan and Singapore in 2026. In Korea, OHI Tech is its official distributor.",
   labels: {},
   blocks: [
@@ -122,7 +122,7 @@ const EN: PageCopy = {
     },
     {
       q: "What kind of company is Grand Hitek?",
-      a: "Beijing Grand Hitek Co., Ltd. (通嘉科技) is a vacuum equipment maker founded in Beijing in 2012. Centred on dry vacuum pumps and vacuum systems for semiconductor production, it also develops and builds molecular pumps, integrated systems, abatement units and chillers, and supplies the semiconductor, display, solar, battery and LED industries.",
+      a: "Beijing Grand Hitek Co., Ltd. is a vacuum equipment maker founded in Beijing in 2012. Centred on dry vacuum pumps and vacuum systems for semiconductor production, it also develops and builds molecular pumps, integrated systems, abatement units and chillers, and supplies the semiconductor, display, solar, battery and LED industries.",
     },
     {
       q: "Should I contact Grand Hitek headquarters directly?",
