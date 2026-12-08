@@ -61,6 +61,7 @@ type NavCopy = {
   label: Record<Exclude<PageKey, IndustryKey>, string>;
   industries: string;
   industry: Record<IndustryKey, string>;
+  /** 하단 문의 띠 위 작은 글씨. 빈 문자열이면 안 그린다(Jino 12-08 «한국은 둬» — ko만). */
   brandTop: string;
   brandBottom: string;
   cta: string;
@@ -95,7 +96,7 @@ export const NAV: Record<Locale, NavCopy> = {
     menuLabel: "Grand Hitek 메뉴",
     crumbHome: "홈",
     crumbProducts: "제품/솔루션",
-    ctaBandTitle: "Grand Hitek 장비 도입은 OHI Tech에 문의하세요",
+    ctaBandTitle: "Grand Hitek 장비 도입은 한국 공식 총판 OHI Tech에 문의하세요",
     ctaBandDesc: "적용 공정, 필요한 배기속도, 공정 가스 조건을 알려 주시면 OHI Tech가 맞는 모델을 고르고 견적을 보내 드립니다.",
     ctaInquiry: "제품 문의하기",
     ctaQuote: "견적 요청",
@@ -115,7 +116,7 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "Industries",
     industry: { semi: "Semiconductor", display: "Display", solar: "Solar PV", battery: "Battery" },
-    brandTop: "Official Korea Distributor",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "Ask for a quote",
     menuLabel: "Grand Hitek menu",
@@ -141,7 +142,7 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "应用行业",
     industry: { semi: "半导体", display: "显示面板", solar: "光伏", battery: "锂电池" },
-    brandTop: "韩国官方总代理",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "选型与报价咨询",
     menuLabel: "Grand Hitek 菜单",
@@ -167,7 +168,7 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "適用産業",
     industry: { semi: "半導体", display: "ディスプレイ", solar: "太陽光", battery: "二次電池" },
-    brandTop: "韓国公式総代理店",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "選定・見積りのご相談",
     menuLabel: "Grand Hitekメニュー",

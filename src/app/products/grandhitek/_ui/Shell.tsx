@@ -108,6 +108,11 @@ export default function Shell({
       <section className="bg-[var(--bg-alt)] border-t border-slate-200" data-gh-cta="">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
           <div className="min-w-0">
+            {n.brandTop && (
+              <p className="text-xs font-bold text-[var(--accent)] mb-2">
+                {n.brandTop} {n.brandBottom}
+              </p>
+            )}
             <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-2">{n.ctaBandTitle}</h2>
             <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">{n.ctaBandDesc}</p>
           </div>
