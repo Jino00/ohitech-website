@@ -13,7 +13,7 @@ export const HOME: L4Page = {
     description:
       "Grand Hitek 한국 공식 총판 OHI Tech. 반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프, 배가스 처리 장치, 칠러를 공정에 맞게 골라 견적합니다.",
     keyword: "드라이 진공 펌프",
-    keywords: "드라이 진공 펌프, 드라이 펌프, 건식 진공 펌프, 반도체 진공 펌프, Grand Hitek, 그랜드하이텍, 通嘉科技, 진공 펌프 총판, 통합 진공 시스템, 분자 펌프, 스크러버, 칠러",
+    keywords: "드라이 진공 펌프, 드라이 펌프, 건식 진공 펌프, 반도체 진공 펌프, Grand Hitek, 그랜드하이텍, 진공 펌프 총판, 통합 진공 시스템, 분자 펌프, 스크러버, 칠러",
     eyebrow: "GRAND HITEK",
     h1: "공정에 맞는 드라이 진공 펌프, 한국 공식 총판이 고릅니다",
     lead: "반도체·디스플레이·태양광·2차전지 공정용 드라이 진공 펌프와 통합 진공 시스템, 분자 펌프, 배가스 처리 장치와 칠러까지. OHI Tech가 공정 조건에 맞는 모델 선정부터 견적·공급까지 한국에서 직접 맡습니다.",
@@ -103,7 +103,7 @@ export const HOME: L4Page = {
     description:
       "OHI Tech, Grand Hitek's official distributor in Korea, selects and quotes dry vacuum pumps, molecular pumps, integrated systems, scrubbers and chillers.",
     keyword: "dry vacuum pump",
-    keywords: "dry vacuum pump, dry pump, semiconductor vacuum pump, Grand Hitek, Grandhitek, 通嘉科技, Korea distributor, integrated vacuum system, molecular pump, scrubber, chiller",
+    keywords: "dry vacuum pump, dry pump, semiconductor vacuum pump, Grand Hitek, Grandhitek, Korea distributor, integrated vacuum system, molecular pump, scrubber, chiller",
     eyebrow: "GRAND HITEK",
     h1: "The right dry vacuum pump for your process, selected by the official Korea distributor",
     lead: "Dry vacuum pumps, integrated vacuum systems, molecular pumps, abatement units and chillers for semiconductor, display, solar PV and battery production. In Korea, OHI Tech takes you from model selection to quotation and delivery.",
@@ -283,7 +283,7 @@ export const HOME: L4Page = {
     description:
       "OHI TechはGrand Hitekの韓国公式総代理店です。半導体・ディスプレイ・太陽光・二次電池向けのドライ真空ポンプ、統合真空システム、分子ポンプ、排ガス処理装置、チラーをプロセスに合わせて選び、お見積りします。",
     keyword: "ドライ真空ポンプ",
-    keywords: "ドライ真空ポンプ, ドライポンプ, 半導体 真空ポンプ, Grand Hitek, 通嘉科技, 韓国総代理店, 統合真空システム, 分子ポンプ, スクラバー, チラー",
+    keywords: "ドライ真空ポンプ, ドライポンプ, 半導体 真空ポンプ, Grand Hitek, 韓国総代理店, 統合真空システム, 分子ポンプ, スクラバー, チラー",
     eyebrow: "GRAND HITEK",
     h1: "プロセスに合うドライ真空ポンプを、韓国公式総代理店が選びます",
     lead: "半導体・ディスプレイ・太陽光・二次電池向けのドライ真空ポンプ、統合真空システム、分子ポンプ、さらに排ガス処理装置とチラーまで。韓国ではOHI Techがモデル選定から見積り・供給まで直接担当します。",
