@@ -14,7 +14,7 @@ const KO: PageCopy = {
     "Grand Hitek GLC 반도체 칠러 다섯 모델(초저온 U9200S, 근접형 P8000S, 혼합형 R6000S, 3채널 C9100T, 초고온 H9200S). 온도 범위·냉각 능력·설치 면적·열매체를 비교하고 온도 구간별로 고르세요.",
   keyword: "반도체 칠러",
   keywords: "반도체 칠러, 칠러, 온도 컨트롤러, 초저온 칠러, 식각 칠러, CVD 칠러, ALD 칠러, HBM 식각 칠러, 3채널 칠러, GLC, Grand Hitek",
-  eyebrow: "CHILLERS · 温控机",
+  eyebrow: "CHILLERS",
   h1: "-80 ℃부터 +200 ℃까지, GLC 반도체 칠러",
   lead: "Grand Hitek GLC 시리즈는 식각·CVD·확산·ALD·이온주입 장비의 온도를 맞추는 칠러(온도 컨트롤러)입니다. 초저온·근접형·혼합형·3채널·초고온 다섯 모델이 -80 ℃에서 +200 ℃까지 구간을 나눠 맡고, 높은 에너지 효율·작은 설치 면적·이상 징후 예측·안전 보호를 설계 원칙으로 삼았습니다.",
   labels: {
@@ -128,7 +128,7 @@ const EN: PageCopy = {
     "Five Grand Hitek GLC semiconductor chillers from -80 ℃ to +200 ℃: ultra-low, close-coupled, hybrid, three-channel and high-temperature models compared.",
   keyword: "semiconductor chiller",
   keywords: "semiconductor chiller, process chiller, temperature control unit, ultra low temperature chiller, etch chiller, CVD chiller, ALD chiller, HBM etch chiller, multi-channel chiller, GLC, Grand Hitek",
-  eyebrow: "CHILLERS · 温控机",
+  eyebrow: "CHILLERS",
   h1: "GLC semiconductor chillers from -80 ℃ to +200 ℃",
   lead: "Grand Hitek's GLC series are chillers (temperature control units) that hold etch, CVD, diffusion, ALD and implant tools at temperature. Five models — ultra-low, close-coupled, hybrid, three-channel and high-temperature — split the band from -80 ℃ to +200 ℃, designed around energy efficiency, a small footprint, early warning of faults and safety protection.",
   labels: {

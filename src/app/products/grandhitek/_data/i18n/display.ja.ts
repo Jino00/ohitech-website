@@ -7,7 +7,7 @@ export const DISPLAY_JA: PageCopy = {
     "OLED・LCDパネルラインのPECVD・エッチング・PVD・蒸着・ラミネーション・フォト工程に合うGrand Hitekのドライポンプ（GHC・GLR・GLR-P）を、工程の課題とあわせて整理。分子ポンプとチラーも紹介します。",
   keyword: "ディスプレイ 真空ポンプ",
   keywords: "ディスプレイ 真空ポンプ, FPD 真空ポンプ, OLED 真空ポンプ, LCD 真空ポンプ, PECVD ポンプ, エッチング ポンプ, 蒸着 真空ポンプ, GHC, GLR, Grand Hitek",
-  eyebrow: "DISPLAY · 新型显示",
+  eyebrow: "DISPLAY",
   h1: "ディスプレイ（FPD）工程向けのドライ真空ポンプ",
   lead: "OLEDやLCDのパネルラインには、副生成物が多く出るPECVDやエッチングのような重負荷の工程と、PVD・蒸着・ラミネーションのように一日中大気と真空を往復する軽負荷の工程が混在しています。Grand Hitekは、重負荷の工程には一体型クローのGHC、軽負荷の工程には多段ルーツのGLRを推奨しています。",
   labels: { otherIndustries: "ほかの産業" },

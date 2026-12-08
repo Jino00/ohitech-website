@@ -748,10 +748,10 @@ export type Copy = {
 
 export const COPY: L4<Copy> = {
   ko: {
-    eyebrow: "Grand Hitek · 通嘉科技 — 한국 총판 OHI Tech",
+    eyebrow: "Grand Hitek — 한국 총판 OHI Tech",
     title: "드라이 진공 펌프",
     lead:
-      "Grand Hitek(通嘉科技, 北京通嘉宏瑞科技股份有限公司)은 2012년 중국 베이징에서 설립된 진공 장비 기업입니다. 드라이 진공 펌프와 시스템 통합 솔루션을 중심으로 R&D·생산·서비스를 일원화하고, 독자적인 PPACS® 제품 컨셉으로 드라이 펌프 전 라인업과 정밀 핵심 부품을 자체 개발합니다. 제품은 반도체·태양광·2차전지·디스플레이·LED·산업용 진공 등에 폭넓게 쓰이며, 진공 코팅·식각·이온주입 같은 웨이퍼급 고급 공정에도 대응합니다. OHI Tech는 Grand Hitek의 한국 총판으로서 공정 조건에 맞는 모델 선정과 견적을 지원합니다.",
+      "Grand Hitek은 2012년 중국 베이징에서 설립된 진공 장비 기업입니다. 드라이 진공 펌프와 시스템 통합 솔루션을 중심으로 R&D·생산·서비스를 일원화하고, 독자적인 PPACS® 제품 컨셉으로 드라이 펌프 전 라인업과 정밀 핵심 부품을 자체 개발합니다. 제품은 반도체·태양광·2차전지·디스플레이·LED·산업용 진공 등에 폭넓게 쓰이며, 진공 코팅·식각·이온주입 같은 웨이퍼급 고급 공정에도 대응합니다. OHI Tech는 Grand Hitek의 한국 총판으로서 공정 조건에 맞는 모델 선정과 견적을 지원합니다.",
     badge: "한국 총판",
     ctaInquiry: "제품 문의하기",
     ctaQuote: "견적 요청",
@@ -1434,15 +1434,15 @@ export const COPY: L4<Copy> = {
     certGroups: { semi: "SEMI 인증", naeu: "북미 · EU 인증", system: "시스템 인증" },
     honorsTitle: "기업 자격 · 특허",
     honors: [
-      "국가급 전정특신(专精特新) '작은 거인(小巨人)' 기업 — 유효 2024.07 ~ 2027.06",
-      "고신기술기업(高新技术企业) — GR202311004449, 2023.11",
+      "국가급 전정특신 '작은 거인' 기업 — 유효 2024.07 ~ 2027.06",
+      "고신기술기업 — GR202311004449, 2023.11",
       "베이징시 전정특신 중소기업 — 2024ZJTX1752, 2024.10 ~ 2027.10",
       "베이징시 신기술·신제품 — XCP2023IC0015, 진공 펌프 GS1800-1800C, 2023.12",
       "발명 특허 ZL 2023 1 0292694.X · ZL 2023 1 0338837.6 등, 누적 등록 특허 270건 이상 (2015년~)",
     ],
 
     companyTitle: "회사 소개",
-    companyLead: "北京通嘉宏瑞科技股份有限公司 (通嘉科技 / Grand Hitek) — 베이징 이좡 본사. 드라이 진공 펌프 장비·시스템 기술 서비스 공급사로, 반도체·태양광·디스플레이·LED 조명·2차전지 등 산업에 공급합니다.",
+    companyLead: "Grand Hitek (Beijing Grand Hitek Co., Ltd.) — 베이징 이좡 본사. 드라이 진공 펌프 장비·시스템 기술 서비스 공급사로, 반도체·태양광·디스플레이·LED 조명·2차전지 등 산업에 공급합니다.",
     historyTitle: "연혁",
     history: [
       { year: "2026", items: ["베이징·우한·항저우 3곳 부지 확보·증설", "일본·싱가포르 자회사 설립"] },
@@ -1455,7 +1455,7 @@ export const COPY: L4<Copy> = {
       { year: "2019", items: ["GHC 시리즈 검증 통과·소량 출하"] },
       { year: "2018", items: ["소프트웨어 저작권 다수 취득", "DP 제어 시스템 개발", "GHC 시리즈 고객사 데모"] },
       { year: "2017", items: ["GHC·MB 시리즈 개발", "디스플레이·반도체 가혹 공정 진입"] },
-      { year: "2016", items: ["우시(无锡) 생산기지 설립", "DP 고객사 공정 데모 시작"] },
+      { year: "2016", items: ["우시 생산기지 설립", "DP 고객사 공정 데모 시작"] },
       { year: "2015", items: ["핵심 부품 개발 성공, 자체 개발 시작"] },
       { year: "2012", items: ["베이징에서 회사 설립"] },
     ],
@@ -1487,10 +1487,10 @@ export const COPY: L4<Copy> = {
   },
 
   en: {
-    eyebrow: "Grand Hitek · 通嘉科技 — Master Distributor for Korea: OHI Tech",
+    eyebrow: "Grand Hitek — Master Distributor for Korea: OHI Tech",
     title: "Dry Vacuum Pumps",
     lead:
-      "Grand Hitek (通嘉科技, Beijing Grand Hitek Co., Ltd.) is a vacuum equipment company founded in 2012 in Beijing, China. Focused on dry vacuum pumps and system integration, it combines R&D, production and service, and develops its full dry pump range and precision core parts in-house under its PPACS® product concept. Its products are widely used in semiconductor, solar PV, lithium battery, advanced display, LED and industrial vacuum applications, including wafer-level processes such as vacuum coating, etching and ion implantation. As Grand Hitek's Master Distributor for Korea, OHI Tech helps you select the right model for your process and prepares quotations.",
+      "Grand Hitek (Beijing Grand Hitek Co., Ltd.) is a vacuum equipment company founded in 2012 in Beijing, China. Focused on dry vacuum pumps and system integration, it combines R&D, production and service, and develops its full dry pump range and precision core parts in-house under its PPACS® product concept. Its products are widely used in semiconductor, solar PV, lithium battery, advanced display, LED and industrial vacuum applications, including wafer-level processes such as vacuum coating, etching and ion implantation. As Grand Hitek's Master Distributor for Korea, OHI Tech helps you select the right model for your process and prepares quotations.",
     badge: "Master Distributor for Korea",
     ctaInquiry: "Inquire Now",
     ctaQuote: "Request a Quote",
@@ -2181,7 +2181,7 @@ export const COPY: L4<Copy> = {
     ],
 
     companyTitle: "About Grand Hitek",
-    companyLead: "Beijing Grand Hitek Co., Ltd. (通嘉科技) — headquartered in Beijing E-Town, a supplier of dry vacuum pump equipment and system technical services for semiconductor, solar PV, advanced display, LED lighting, lithium battery and other industries",
+    companyLead: "Beijing Grand Hitek Co., Ltd. — headquartered in Beijing E-Town, a supplier of dry vacuum pump equipment and system technical services for semiconductor, solar PV, advanced display, LED lighting, lithium battery and other industries",
     historyTitle: "Milestones",
     history: [
       { year: "2026", items: ["Land secured to expand production in Beijing, Wuhan and Hangzhou", "Japanese and Singapore subsidiaries established"] },
@@ -2965,10 +2965,10 @@ export const COPY: L4<Copy> = {
   },
 
   ja: {
-    eyebrow: "Grand Hitek・通嘉科技 — 韓国総代理店 OHI Tech",
+    eyebrow: "Grand Hitek — 韓国総代理店 OHI Tech",
     title: "ドライ真空ポンプ",
     lead:
-      "Grand Hitek（通嘉科技、北京通嘉宏瑞科技股份有限公司）は、2012年に中国・北京で設立された真空装置メーカーです。ドライ真空ポンプとシステム統合ソリューションを中心にR&D・生産・サービスを一体で手がけ、独自のPPACS®製品コンセプトのもと、ドライポンプ全ラインアップと精密コア部品を自社開発しています。製品は半導体・太陽光・リチウム電池・ディスプレイ・LED・産業用真空などで幅広く使われ、真空成膜・エッチング・イオン注入といったウェハーレベルのプロセスにも対応します。OHI TechはGrand Hitekの韓国総代理店として、プロセス条件に合ったモデル選定とお見積りをサポートします。",
+      "Grand Hitek（Beijing Grand Hitek Co., Ltd.）は、2012年に中国・北京で設立された真空装置メーカーです。ドライ真空ポンプとシステム統合ソリューションを中心にR&D・生産・サービスを一体で手がけ、独自のPPACS®製品コンセプトのもと、ドライポンプ全ラインアップと精密コア部品を自社開発しています。製品は半導体・太陽光・リチウム電池・ディスプレイ・LED・産業用真空などで幅広く使われ、真空成膜・エッチング・イオン注入といったウェハーレベルのプロセスにも対応します。OHI TechはGrand Hitekの韓国総代理店として、プロセス条件に合ったモデル選定とお見積りをサポートします。",
     badge: "韓国総代理店",
     ctaInquiry: "お問い合わせ",
     ctaQuote: "お見積り依頼",
@@ -3659,7 +3659,7 @@ export const COPY: L4<Copy> = {
     ],
 
     companyTitle: "会社紹介",
-    companyLead: "北京通嘉宏瑞科技股份有限公司（通嘉科技 / Grand Hitek）— 北京・亦庄本社。ドライ真空ポンプ装置およびシステム技術サービスのサプライヤーとして、半導体・太陽光・ディスプレイ・LED照明・リチウム電池などの産業に供給しています。",
+    companyLead: "Grand Hitek（Beijing Grand Hitek Co., Ltd.）— 北京・亦庄本社。ドライ真空ポンプ装置およびシステム技術サービスのサプライヤーとして、半導体・太陽光・ディスプレイ・LED照明・リチウム電池などの産業に供給しています。",
     historyTitle: "沿革",
     history: [
       { year: "2026", items: ["北京・武漢・杭州の3拠点で用地を確保し増産", "日本子会社・シンガポール子会社を設立"] },

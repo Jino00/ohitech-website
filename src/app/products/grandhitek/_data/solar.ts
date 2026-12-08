@@ -15,7 +15,7 @@ const KO: PageCopy = {
     "태양광 잉곳 성장, 셀 PECVD·LPCVD·ALD, HJT, 모듈 라미네이션 공정에 맞는 Grand Hitek 진공 펌프(GS·GT·GHR·GLR-P)와 적층형 통합 시스템 Mizar를 공정 과제와 함께 정리했습니다. GS 시리즈 사양 비교 포함.",
   keyword: "태양광 진공 펌프",
   keywords: "태양광 진공 펌프, PV 진공 펌프, 태양전지 진공 펌프, 잉곳 성장 진공 펌프, 셀 PECVD 펌프, HJT 진공 펌프, TOPCon, 라미네이션 진공 펌프, GS 시리즈, Grand Hitek",
-  eyebrow: "SOLAR PV · 太阳能光伏",
+  eyebrow: "SOLAR PV",
   h1: "태양광(PV) 잉곳·셀·모듈 공정용 진공 펌프",
   lead: "태양광 라인은 잉곳 성장의 분진, 셀 PECVD·LPCVD·ALD의 분진과 열분해, HJT의 고유량 수소처럼 공정마다 과제가 뚜렷합니다. Grand Hitek은 일체형 클로 GS 시리즈를 중심으로 GT·GHR·GLR-P, 그리고 적층형 통합 시스템 Mizar를 공정별로 권장합니다.",
   labels: {
@@ -87,7 +87,7 @@ const EN: PageCopy = {
     "Grand Hitek GS, GT, GHR and GLR-P pumps and the Mizar system for crystal pulling, cell PECVD, LPCVD and ALD, HJT and module lamination.",
   keyword: "solar vacuum pump",
   keywords: "solar vacuum pump, PV vacuum pump, solar cell vacuum pump, crystal pulling vacuum pump, cell PECVD pump, HJT vacuum pump, lamination vacuum pump, GS series, Grand Hitek",
-  eyebrow: "SOLAR PV · 太阳能光伏",
+  eyebrow: "SOLAR PV",
   h1: "Vacuum pumps for solar PV ingot, cell and module production",
   lead: "Each step of a solar line brings its own problem: powder from crystal pulling, powder and thermal decomposition in cell PECVD, LPCVD and ALD, and heavy hydrogen flows in HJT. Grand Hitek builds its recommendations around the integrated-claw GS series, adding GT, GHR, GLR-P and the stacked Mizar system where each fits.",
   labels: {

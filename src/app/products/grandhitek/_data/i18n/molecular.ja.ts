@@ -6,7 +6,7 @@ export const MOLECULAR_JA: PageCopy = {
     "Grand Hitekの分子ポンプGTP。エッチング・PVD向けの磁気浮上型GTP-M、コーティング・太陽光向けのグリース潤滑型GTP-G/L、質量分析・リーク検査向けのGTP-Hを、用途別の選定表と仕様で比較できます。",
   keyword: "分子ポンプ",
   keywords: "分子ポンプ, ターボ分子ポンプ, 磁気浮上型 分子ポンプ, 磁気軸受 ターボポンプ, グリース潤滑 分子ポンプ, 高真空ポンプ, GTP-M, GTP-G, GTP-L4400, GTP-H80, Grand Hitek",
-  eyebrow: "MOLECULAR PUMPS · 分子泵",
+  eyebrow: "MOLECULAR PUMPS",
   h1: "高真空段を担うGTP分子ポンプ — 磁気浮上型・グリース潤滑型・計測機器用",
   lead: "ドライポンプがチャンバーを大気圧から粗引き領域まで下げ、そこから高真空に引き継ぐのが分子ポンプです。Grand HitekのGTPは3系統で、半導体のエッチング・PVD向けの磁気浮上型GTP-M、コーティング・太陽光・科学機器向けのグリース潤滑型GTP-GとGTP-L、質量分析計やリークディテクターに組み込む小型のGTP-Hがあります。",
   labels: {

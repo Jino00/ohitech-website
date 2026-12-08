@@ -16,7 +16,7 @@ const KO: PageCopy = {
     "리튬이온 배터리 극판 제조·주액·베이킹·화성과 전고체·복합 집전체 공정에 맞는 Grand Hitek 진공 펌프. 스크루형 GT와 다단 루츠 GLR을 공정·조건별로 비교하고 GT 사양을 확인하세요.",
   keyword: "2차전지 진공 펌프",
   keywords: "2차전지 진공 펌프, 배터리 진공 펌프, 리튬이온 배터리 진공 펌프, 전해액 주액 진공 펌프, 진공 베이킹, 전고체 배터리 진공, 스크루 진공 펌프, GT 시리즈, GLR, Grand Hitek",
-  eyebrow: "LITHIUM BATTERY · 锂电",
+  eyebrow: "LITHIUM BATTERY",
   h1: "2차전지(리튬이온) 공정용 진공 펌프",
   lead: "배터리 공장은 극판 제조부터 셀 조립, 화성까지 진공을 쓰는 단계가 많고, 분진·수분·전해액 용매가 펌프에 부담을 줍니다. Grand Hitek은 분진에 강한 스크루형 GT 시리즈를 리튬 공정에 권장하고, 다단 루츠 GLR도 2차전지 라인에 씁니다.",
   labels: {
@@ -107,7 +107,7 @@ const EN: PageCopy = {
     "Grand Hitek vacuum pumps for electrode making, electrolyte filling, baking, formation and solid-state steps. Compare screw GT and Roots GLR pumps.",
   keyword: "battery vacuum pump",
   keywords: "battery vacuum pump, lithium-ion battery vacuum pump, electrolyte filling vacuum pump, vacuum baking pump, solid-state battery vacuum, screw vacuum pump, GT series, GLR, Grand Hitek",
-  eyebrow: "LITHIUM BATTERY · 锂电",
+  eyebrow: "LITHIUM BATTERY",
   h1: "Vacuum pumps for lithium-ion battery production",
   lead: "A battery plant uses vacuum at many points, from electrode making through cell assembly to formation, and powder, moisture and electrolyte solvent all reach the pump along the way. Grand Hitek recommends its powder-tolerant screw-type GT series for lithium processes, and the multistage-Roots GLR is used on battery lines as well.",
   labels: {
