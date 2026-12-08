@@ -14,7 +14,7 @@ const KO: PageCopy = {
   description:
     "Grand Hitek은 2012년 베이징에서 설립된 드라이 진공 펌프·진공 시스템 회사입니다. 연혁, 생산·R&D 거점, SEMI·ISO 인증, 특허와 숫자로 본 회사를 정리했습니다. 한국 공식 총판은 OHI Tech입니다.",
   keyword: "Grand Hitek 그랜드하이텍",
-  keywords: "Grand Hitek, 그랜드하이텍, 그랜드 하이텍, 通嘉科技, 통가과기, 北京通嘉宏瑞科技, 진공 펌프 제조사, 중국 드라이 펌프 회사, Grand Hitek 한국 총판",
+  keywords: "Grand Hitek, 그랜드하이텍, 그랜드 하이텍, 통가과기, 진공 펌프 제조사, 중국 드라이 펌프 회사, Grand Hitek 한국 총판",
   eyebrow: "ABOUT GRAND HITEK",
   h1: "Grand Hitek 회사 소개",
   lead: "Grand Hitek은 2012년 베이징에서 설립된 반도체 드라이 진공 펌프·진공 시스템 회사입니다. 중국 국가급 전정특신 '작은 거인' 기업으로 지정됐고, 2026년 일본과 싱가포르에 자회사를 세웠습니다. 한국에서는 OHI Tech가 공식 총판입니다.",
@@ -75,7 +75,7 @@ const EN: PageCopy = {
   description:
     "Grand Hitek, founded in Beijing in 2012, makes dry vacuum pumps and vacuum systems. History, sites, certifications and figures; OHI Tech sells in Korea.",
   keyword: "Grand Hitek",
-  keywords: "Grand Hitek, Grandhitek, 通嘉科技, Beijing Grand Hitek, vacuum pump manufacturer, Chinese dry pump maker, Grand Hitek Korea distributor",
+  keywords: "Grand Hitek, Grandhitek, Beijing Grand Hitek, vacuum pump manufacturer, Chinese dry pump maker, Grand Hitek Korea distributor",
   eyebrow: "ABOUT GRAND HITEK",
   h1: "About Grand Hitek",
   lead: "Grand Hitek (Beijing Grand Hitek Co., Ltd.) was founded in Beijing in 2012 and makes dry vacuum pumps and vacuum systems for semiconductor production. It has been named a national-level specialised 'Little Giant' enterprise in China and set up subsidiaries in Japan and Singapore in 2026. In Korea, OHI Tech is its official distributor.",

@@ -61,6 +61,7 @@ type NavCopy = {
   label: Record<Exclude<PageKey, IndustryKey>, string>;
   industries: string;
   industry: Record<IndustryKey, string>;
+  /** 하단 문의 띠 위 작은 글씨. 빈 문자열이면 안 그린다(Jino 12-08 «한국은 둬» — ko만). */
   brandTop: string;
   brandBottom: string;
   cta: string;
@@ -115,13 +116,13 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "Industries",
     industry: { semi: "Semiconductor", display: "Display", solar: "Solar PV", battery: "Battery" },
-    brandTop: "Official Korea Distributor",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "Ask for a quote",
     menuLabel: "Grand Hitek menu",
     crumbHome: "Home",
     crumbProducts: "Products",
-    ctaBandTitle: "Bring Grand Hitek equipment to your fab through OHI Tech, the official distributor in Korea",
+    ctaBandTitle: "Bring Grand Hitek equipment to your fab through OHI Tech",
     ctaBandDesc: "Share your process, the pumping speed you need and the gases involved, and OHI Tech will shortlist a model and send you a quotation.",
     ctaInquiry: "Send an inquiry",
     ctaQuote: "Request a quote",
@@ -141,13 +142,13 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "应用行业",
     industry: { semi: "半导体", display: "显示面板", solar: "光伏", battery: "锂电池" },
-    brandTop: "韩国官方总代理",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "选型与报价咨询",
     menuLabel: "Grand Hitek 菜单",
     crumbHome: "首页",
     crumbProducts: "产品/解决方案",
-    ctaBandTitle: "在韩国引进 Grand Hitek 设备，请联系官方总代理 OHI Tech",
+    ctaBandTitle: "在韩国引进 Grand Hitek 设备，请联系 OHI Tech",
     ctaBandDesc: "告诉我们您的工艺、所需抽速和工艺气体条件，OHI Tech 会为您挑选合适型号并提供报价。",
     ctaInquiry: "产品咨询",
     ctaQuote: "索取报价",
@@ -167,13 +168,13 @@ export const NAV: Record<Locale, NavCopy> = {
     },
     industries: "適用産業",
     industry: { semi: "半導体", display: "ディスプレイ", solar: "太陽光", battery: "二次電池" },
-    brandTop: "韓国公式総代理店",
+    brandTop: "",
     brandBottom: "OHI Tech",
     cta: "選定・見積りのご相談",
     menuLabel: "Grand Hitekメニュー",
     crumbHome: "ホーム",
     crumbProducts: "製品/ソリューション",
-    ctaBandTitle: "Grand Hitek装置の導入は韓国公式総代理店OHI Techへご相談ください",
+    ctaBandTitle: "Grand Hitek装置の導入はOHI Techへご相談ください",
     ctaBandDesc: "適用プロセス、必要な排気速度、プロセスガスの条件をお知らせいただければ、OHI Techが合うモデルを選び、お見積りをお送りします。",
     ctaInquiry: "製品のお問い合わせ",
     ctaQuote: "お見積り依頼",

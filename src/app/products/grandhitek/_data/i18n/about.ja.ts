@@ -5,7 +5,7 @@ export const ABOUT_JA: PageCopy = {
   description:
     "Grand Hitek（Beijing Grand Hitek Co., Ltd.）は2012年創業、北京のドライ真空ポンプ・真空システムメーカーです。沿革、拠点、認証、特許、主な数値を紹介します。OHI Techは韓国公式総代理店です。",
   keyword: "Grand Hitek",
-  keywords: "Grand Hitek, Grandhitek, 通嘉科技, Beijing Grand Hitek, 真空ポンプ メーカー, 中国 ドライポンプ メーカー, Grand Hitek 韓国 総代理店",
+  keywords: "Grand Hitek, Grandhitek, Beijing Grand Hitek, 真空ポンプ メーカー, 中国 ドライポンプ メーカー, Grand Hitek 韓国 総代理店",
   eyebrow: "ABOUT GRAND HITEK",
   h1: "Grand Hitekについて",
   lead: "Grand Hitek（Beijing Grand Hitek Co., Ltd.）は2012年に北京で創業し、半導体生産向けのドライ真空ポンプと真空システムをつくっています。中国では国家級の専精特新「小巨人」企業に選ばれ、2026年には日本とシンガポールに子会社を設立しました。韓国ではOHI Techが公式総代理店です。",

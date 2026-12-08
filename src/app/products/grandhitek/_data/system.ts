@@ -14,7 +14,7 @@ const KO: PageCopy = {
   description:
     "Grand Hitek 통합 진공 시스템 5종 비교. 드라이 펌프에 부스터·배가스 처리·플라즈마 장치를 묶어 배관 연결점과 설치 면적을 줄입니다. 기종별 구성, 대상 공정, SEMI 인증, Mizar·Megrez 사양을 정리했습니다.",
   keyword: "통합 진공 시스템",
-  keywords: "통합 진공 시스템, 진공 시스템 일체형, 다중 펌프 시스템, 적층형 진공 펌프, Mizar, Merak, Alioth, Phecda, Megrez, Grand Hitek, 集成一体机",
+  keywords: "통합 진공 시스템, 진공 시스템 일체형, 다중 펌프 시스템, 적층형 진공 펌프, Mizar, Merak, Alioth, Phecda, Megrez, Grand Hitek",
   eyebrow: "INTEGRATED VACUUM SYSTEMS",
   h1: "펌프와 처리 장치를 한 프레임에 담은 통합 진공 시스템",
   lead: "Grand Hitek 통합 진공 시스템은 드라이 펌프에 부스터, 배가스 처리 장치, 플라즈마 장치를 묶은 다섯 기종입니다. 장비마다 따로 놓던 펌프와 처리 장치를 한 프레임으로 합쳐 배관 연결점과 설치 면적, 설치 시간을 줄이는 것이 목적이며, 기종 이름은 북두칠성의 별에서 따왔습니다.",
