@@ -1,0 +1,43 @@
+# LaOhi (OHI Tech)
+
+> LaOhi is a single-use black diamond patch used with the clinic's own Q-switched Nd:YAG laser. Information on this site is intended for healthcare professionals and distribution partners. Availability and regulatory status differ by country.
+
+## EN · Global (en)
+- [LaOhi — Under-eye fat, dark circles, tear trough · photoacoustic patch · OHI Tech](https://www.ohitech.co.kr/laohi/en/): LaOhi black nano-diamond patch converts 1064 nm Q-switched Nd:YAG pulses into photoacoustic shockwaves for the periorbital region. For clinics and distribution partners.
+- [Technology — LaOhi photoacoustic shockwave patch · OHI Tech](https://www.ohitech.co.kr/laohi/en/technology.html): Why the under-eye changes: the product deck's photoacoustic subcision explanation, four targeted actions linked to the shockwave literature, anatomy and mechanism of the LaOhi patch.
+- [Product — LaOhi patch, T-stick and settings · OHI Tech](https://www.ohitech.co.kr/laohi/en/product.html): LaOhi components — single-use patch, reusable PMMA T-stick, the clinic's Q-switched Nd:YAG — and starting settings for under-eye fat, dark circles and tear trough.
+- [Procedure — LaOhi protocol, course and FAQ · OHI Tech](https://www.ohitech.co.kr/laohi/en/procedure.html): No incision, no sutures, about ten minutes: LaOhi patient course after each session, starting settings by presentation, step-by-step protocol, procedure video and FAQ.
+- [Clinical evidence — references for LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/en/evidence.html): Changes reported in product testing after LaOhi treatment (+17% dermal thickness, +24% type I collagen, +43–61% microvasculature; LaOhi product test data, design not disclosed, not peer-reviewed) and the shockwave literature by study type.
+- [For clinics — introducing LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/en/clinics.html): What the clinic gets with LaOhi: no new equipment, a consumable per session, a standard protocol with a visible black-to-white check, and training. Adoption economics in consultation.
+- [For distributors — LaOhi partnership · OHI Tech](https://www.ohitech.co.kr/laohi/en/distributors.html): Partner with OHI Tech on LaOhi, an under-eye photoacoustic patch for Q-switched Nd:YAG: changes reported in product testing, registration documentation and training material.
+- [Resources — data pack, IFU and contact · OHI Tech](https://www.ohitech.co.kr/laohi/en/resources.html): Request the LaOhi data pack, the source data behind the changes reported in product testing, the IFU and training material, or contact OHI Tech.
+
+## 繁體中文 (zh-Hant)
+- [LaOhi — 眼袋、黑眼圈、淚溝 · 光聲貼片 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/): LaOhi黑色奈米鑽石貼片將 1064 nm Q開關Nd:YAG雷射脈衝轉換為作用於眼周的光聲衝擊波。供診所及經銷合作夥伴參考。
+- [技術 — LaOhi光聲衝擊波貼片 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/technology.html): 眼下為何會改變：產品簡報中的光聲式皮下剝離（subcision）說明、對應衝擊波文獻的四種目標作用，以及LaOhi貼片的解剖構造與作用機轉。
+- [產品 — LaOhi貼片、T型導光棒與參數設定 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/product.html): LaOhi組成——單次使用貼片、可重複使用的PMMA T型導光棒、診所既有的Q開關Nd:YAG雷射——以及針對眼袋、黑眼圈與淚溝的起始參數。
+- [療程操作 — LaOhi操作規範、療程與常見問題 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/procedure.html): 無需切口、無需縫合，約十分鐘：LaOhi每次療程後的病患療程、依臨床表現的起始參數、逐步操作規範、療程影片與常見問題。
+- [臨床證據 — LaOhi參考文獻 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/evidence.html): LaOhi治療後產品測試中報告的變化（真皮厚度 +17%、第一型膠原蛋白 +24%、微血管 +43–61%；LaOhi產品測試數據，研究設計未揭露，未經同儕審查），以及依研究類型整理的衝擊波文獻。
+- [診所合作 — 導入LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/clinics.html): 診所導入LaOhi可獲得：無需新設備、每次療程僅需耗材、可目視黑轉白確認的標準操作規範，以及教育訓練。導入效益於諮詢時提供。
+- [經銷合作 — LaOhi合作夥伴 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/distributors.html): 與OHI Tech合作經銷LaOhi——一款搭配Q開關Nd:YAG雷射使用的眼下光聲貼片：產品測試中報告的變化、註冊文件與教育訓練資料。
+- [相關資料 — 資料包、使用說明書與聯絡方式 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-tw/resources.html): 索取LaOhi資料包、產品測試所報告變化背後的原始數據、使用說明書（IFU）及教育訓練資料，或與OHI Tech聯絡。
+
+## 简体中文 (zh-Hans)
+- [LaOhi — 眼袋（下睑脂肪）、黑眼圈、泪沟 · 光声贴片 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/): LaOhi 黑色纳米钻石贴片将 1064 nm 调Q Nd:YAG 脉冲转换为光声冲击波，用于眶周区域。面向诊所及经销合作伙伴。
+- [技术 — LaOhi 光声冲击波贴片 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/technology.html): 下睑为何发生变化：产品资料中的光声皮下分离解释、与冲击波文献相对应的四种目标作用，以及 LaOhi 贴片的解剖与机制。
+- [产品 — LaOhi 贴片、T 型导光棒与参数 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/product.html): LaOhi 组件——一次性贴片、可重复使用的 PMMA T 型导光棒、诊所自有的调Q Nd:YAG——以及针对下睑脂肪、黑眼圈和泪沟的起始参数。
+- [操作流程 — LaOhi 方案、疗程与常见问题 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/procedure.html): 无切口、无缝合、约十分钟：LaOhi 每次治疗后的患者疗程、按临床表现的起始参数、分步方案、操作视频及常见问题。
+- [临床证据 — LaOhi 参考文献 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/evidence.html): LaOhi 治疗后产品测试报告的变化（真皮厚度 +17%、I 型胶原蛋白 +24%、微血管 +43–61%；LaOhi 产品测试数据，研究设计未披露，未经同行评审），以及按研究类型分类的冲击波文献。
+- [面向医疗机构 — LaOhi 介绍 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/clinics.html): 诊所引入 LaOhi 可获得：无需新设备、每次治疗仅需耗材、带有黑变白可视化确认的标准方案，以及培训。引入经济性将在咨询中提供。
+- [面向经销商 — LaOhi 合作 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/distributors.html): 与 OHI Tech 合作经销 LaOhi——一款配合调Q Nd:YAG 使用的眼下光声贴片：产品测试报告的变化、注册文件及培训资料。
+- [资料 — 资料包、使用说明书与联系方式 · OHI Tech](https://www.ohitech.co.kr/laohi/zh-cn/resources.html): 索取 LaOhi 资料包、产品测试所报告变化背后的原始数据、使用说明书及培训资料，或联系 OHI Tech。
+
+## Español (es)
+- [LaOhi — Grasa infraorbitaria, ojeras, surco lagrimal · parche fotoacústico · OHI Tech](https://www.ohitech.co.kr/laohi/es/): El parche de nanodiamante negro LaOhi convierte los pulsos de 1064 nm del láser Nd:YAG Q-switched en ondas de choque fotoacústicas para la región periorbitaria. Para clínicas y socios de distribución.
+- [Tecnología — Parche de onda de choque fotoacústica LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/es/technology.html): Por qué cambia la zona infraorbitaria: la explicación de la subcisión fotoacústica según el dossier del producto, cuatro acciones dirigidas vinculadas a la literatura sobre ondas de choque, y la anatomía y el mecanismo del parche LaOhi.
+- [Producto — Parche LaOhi, T-stick y parámetros · OHI Tech](https://www.ohitech.co.kr/laohi/es/product.html): Componentes de LaOhi —parche de un solo uso, T-stick de PMMA reutilizable y el láser Nd:YAG Q-switched de la clínica— y parámetros iniciales para grasa infraorbitaria, ojeras y surco lagrimal.
+- [Procedimiento — Protocolo LaOhi, ciclo y preguntas frecuentes · OHI Tech](https://www.ohitech.co.kr/laohi/es/procedure.html): Sin incisión, sin suturas, unos diez minutos: evolución del paciente con LaOhi tras cada sesión, parámetros iniciales por presentación clínica, protocolo paso a paso, video del procedimiento y preguntas frecuentes.
+- [Evidencia clínica — Referencias sobre LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/es/evidence.html): Cambios reportados en las pruebas del producto tras el tratamiento con LaOhi (+17% de grosor dérmico, +24% de colágeno tipo I, +43–61% de microvasculatura; datos de pruebas del producto LaOhi, diseño no divulgado, sin revisión por pares) y la literatura sobre ondas de choque por tipo de estudio.
+- [Para clínicas — Incorporar LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/es/clinics.html): Lo que obtiene la clínica con LaOhi: sin equipo nuevo, un consumible por sesión, un protocolo estándar con una verificación visible de negro a blanco, y formación. Rentabilidad de la incorporación, en consulta.
+- [Para distribuidores — Alianza LaOhi · OHI Tech](https://www.ohitech.co.kr/laohi/es/distributors.html): Asóciese con OHI Tech para LaOhi, un parche fotoacústico infraorbitario para Nd:YAG Q-switched: cambios reportados en las pruebas del producto, documentación para el registro y material formativo.
+- [Recursos — Paquete de datos, IFU y contacto · OHI Tech](https://www.ohitech.co.kr/laohi/es/resources.html): Solicite el paquete de datos de LaOhi, los datos de origen de los cambios reportados en las pruebas del producto, las IFU y el material formativo, o contacte con OHI Tech.
