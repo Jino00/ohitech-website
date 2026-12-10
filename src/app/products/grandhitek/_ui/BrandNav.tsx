@@ -45,7 +45,7 @@ export default function BrandNav({ locale }: { locale: Locale }) {
   const ctaHref = `/contact?lang=${locale}&type=inquiry&category=${SLUG}`;
 
   const itemCls = (on: boolean) =>
-    `relative flex items-center h-14 px-0.5 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+    `relative flex items-center h-14 px-0.5 text-sm font-semibold whitespace-nowrap transition-colors ${
       on ? "text-[var(--primary)] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]" : "text-slate-600 hover:text-[var(--primary)]"
     }`;
 
@@ -86,7 +86,7 @@ export default function BrandNav({ locale }: { locale: Locale }) {
         </nav>
         <Link
           href={ctaHref}
-          className="hidden lg:inline-flex shrink-0 items-center whitespace-nowrap text-[13px] font-bold text-[var(--accent)] border border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors px-3.5 py-2 rounded-md"
+          className="hidden lg:inline-flex shrink-0 items-center whitespace-nowrap text-sm font-bold text-[var(--accent)] border border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors px-3.5 py-2 rounded-md"
         >
           {n.cta}
         </Link>

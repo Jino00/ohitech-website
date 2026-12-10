@@ -38,6 +38,37 @@ h1, h2, h3, h4, h5, h6, p {
   overflow-wrap: break-word;
 }
 
+/* ── 글자 단계표 v1 (Jino 2026-12-10 승인) ──────────────────────────
+   @layer 밖(unlayered)이라 페이지마다 다른 Tailwind 크기·굵기 클래스보다 우선한다.
+   대제목 48 / 섹션 제목 32 / 소제목 700 / 가장 굵은 굵기 800. */
+h1 { font-weight: 800; }
+/* 홈 히어로(text-7xl)는 크기 제외 — 별도 승인 대기 */
+h1:not([class*="text-7xl"]) {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+@media (min-width: 640px) { h1:not([class*="text-7xl"]) { font-size: 2.5rem; } }
+@media (min-width: 768px) { h1:not([class*="text-7xl"]) { font-size: 3rem; } }
+
+/* 섹션 제목급 h2만(카드 제목 같은 작은 h2는 그대로).
+   제품 섹션 히어로 h2(text-6xl)는 크기 제외 — 별도 승인 대기 */
+h2:is([class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-[28px]"]) {
+  font-weight: 800;
+}
+h2:is([class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-[28px]"]):not([class*="text-6xl"]):not([class*="text-xl"]) {
+  font-size: 1.625rem;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  h2:is([class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-[28px]"]):not([class*="text-6xl"]):not([class*="text-xl"]) { font-size: 2rem; }
+}
+
+.font-black { font-weight: 800; }
+/* h3[class]: .font-black(0,1,0)보다 우선해 소제목은 700으로 */
+h3, h3[class] { font-weight: 700; }
+th { font-weight: 700; }
+
 body {
   font-family: 'SUIT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
