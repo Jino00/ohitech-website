@@ -42,7 +42,7 @@ h1, h2, h3, h4, h5, h6, p {
    @layer 밖(unlayered)이라 페이지마다 다른 Tailwind 크기·굵기 클래스보다 우선한다.
    대제목 48 / 섹션 제목 32 / 소제목 700 / 가장 굵은 굵기 800. */
 h1 { font-weight: 800; }
-/* 홈 히어로(text-7xl)는 크기 제외 — 별도 승인 대기 */
+/* 홈 히어로(text-7xl, 72px)는 크기 제외 — Jino 2026-12-10 12:13 «지금처럼 크게 둬» */
 h1:not([class*="text-7xl"]) {
   font-size: 2rem;
   letter-spacing: -0.02em;
@@ -52,7 +52,7 @@ h1:not([class*="text-7xl"]) {
 @media (min-width: 768px) { h1:not([class*="text-7xl"]) { font-size: 3rem; } }
 
 /* 섹션 제목급 h2만(카드 제목 같은 작은 h2는 그대로).
-   제품 섹션 히어로 h2(text-6xl)는 크기 제외 — 별도 승인 대기 */
+   제품 섹션 히어로 h2(text-6xl, 60px)는 크기 제외 — Jino 2026-12-10 12:13 «지금처럼 크게 둬» */
 h2:is([class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-[28px]"]) {
   font-weight: 800;
 }
