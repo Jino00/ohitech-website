@@ -897,7 +897,8 @@ export default function ProductList({ locale, categories: allCategories, product
             ))}
           </div>
         </div>
-        <EVSection locale={locale} />
+        {/* 섹션의 -mx-* 를 상쇄할 여백(없으면 모바일·데스크톱 가로 넘침) */}
+        <div className="px-4 sm:px-6 lg:px-8"><EVSection locale={locale} /></div>
       </>
     );
   }
@@ -930,7 +931,7 @@ export default function ProductList({ locale, categories: allCategories, product
             ))}
           </div>
         </div>
-        <ThermalSection locale={locale} />
+        <div className="px-4 sm:px-6 lg:px-8"><ThermalSection locale={locale} /></div>
       </>
     );
   }
