@@ -120,7 +120,7 @@ export default function Header({ locale }: { locale: Locale }) {
               <Link
                 key={item.href}
                 href={`${item.href}${lp(locale)}`}
-                className="block py-3 text-gray-700 hover:text-[var(--primary)]"
+                className="block py-3 text-base font-bold text-gray-900 hover:text-[var(--primary)]"
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
