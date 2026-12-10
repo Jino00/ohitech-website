@@ -1,11 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.ohitech.co.kr/laohi/</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/technology.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/product.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/procedure.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/evidence.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/clinics.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/distributors.html</loc></url>
-  <url><loc>https://www.ohitech.co.kr/laohi/resources.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/technology.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/product.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/procedure.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/evidence.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/clinics.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/distributors.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/en/resources.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/technology.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/product.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/procedure.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/evidence.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/clinics.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/distributors.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-tw/resources.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/technology.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/product.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/procedure.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/evidence.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/clinics.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/distributors.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/zh-cn/resources.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/technology.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/product.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/procedure.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/evidence.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/clinics.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/distributors.html</loc></url>
+  <url><loc>https://www.ohitech.co.kr/laohi/es/resources.html</loc></url>
 </urlset>
