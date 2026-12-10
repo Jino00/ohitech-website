@@ -1,11 +1,10 @@
 (function(){
   /* language + gate + form: */
-  var doc=document.documentElement;
+  var doc=document.documentElement;function T(x){return (window.LAOHI_T||{})[x]||x}
   function setLang(l){doc.lang=l;document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('laohi-lang',l)}catch(e){}}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
-  var q=(location.search.match(/[?&]lang=(en|ko)/)||[])[1];var saved=null;try{saved=localStorage.getItem('laohi-lang')}catch(e){}
-  var l=q||saved||((navigator.language||'').indexOf('ko')===0?'ko':'en');if(l==='ko')setLang('ko');
+  
   var gate=document.getElementById('gate'),ok=false;try{ok=sessionStorage.getItem('laohi-hcp')==='1'}catch(e){}
   if(!ok&&!/[?&]nogate/.test(location.search)){gate.classList.add('show');document.getElementById('gate-yes').focus()}
   document.getElementById('gate-yes').addEventListener('click',function(){gate.classList.remove('show');try{sessionStorage.setItem('laohi-hcp','1')}catch(e){}});
@@ -34,7 +33,7 @@
       y+=26;i++}
     fibers=[];for(var f=0;f<7;f++)fibers.push({y:L.der+12+f*(L.sub-L.der-20)/6,ph:rnd(f+3)*6,a:2+rnd(f)*2});
   }
-  function KO(){return document.documentElement.lang==='ko'}
+  function KO(){return false}
   function label(t,y,ly){ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L.x1-4,ly);ctx.lineTo(L.x1+14,ly);ctx.lineTo(L.tx-6,y);ctx.stroke();
     ctx.fillStyle='rgba(255,255,255,.66)';ctx.font='500 '+FS+'px "Pretendard Variable",system-ui';ctx.textBaseline='middle';ctx.fillText(t,L.tx,y)}
   function draw(t){
@@ -57,13 +56,13 @@
     if(beam>0){var gb=ctx.createLinearGradient(0,H*.07,0,pt);gb.addColorStop(0,'rgba(224,87,60,0)');gb.addColorStop(1,'rgba(224,87,60,'+beam+')');ctx.strokeStyle=gb;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(bx,H*.07);ctx.lineTo(bx,pt);ctx.stroke();
       var gl=ctx.createRadialGradient(bx,pt,0,bx,pt,22);gl.addColorStop(0,'rgba(255,150,120,'+beam+')');gl.addColorStop(1,'rgba(224,87,60,0)');ctx.fillStyle=gl;ctx.fillRect(bx-22,pt-22,44,44);beam=Math.max(0,beam-.022)}
     var ko=KO();
-    label(ko?'블랙 다이아몬드 패치':'Black diamond patch',L.patch-H*.035,L.patch-H*.004);
-    label(ko?'표피':'Epidermis',(L.epi+L.der)/2+H*.015,(L.epi+L.der)/2);
-    label(ko?'진피':'Dermis',(L.der+L.sub)/2,(L.der+L.sub)/2);
-    label(ko?'피하 지방':'Subcutaneous fat',(L.sub+L.bot)/2,(L.sub+L.bot)/2);
+    label(T('Black diamond patch'),L.patch-H*.035,L.patch-H*.004);
+    label(T('Epidermis'),(L.epi+L.der)/2+H*.015,(L.epi+L.der)/2);
+    label(T('Dermis'),(L.der+L.sub)/2,(L.der+L.sub)/2);
+    label(T('Subcutaneous fat'),(L.sub+L.bot)/2,(L.sub+L.bot)/2);
     ctx.font='600 '+FS+'px "Pretendard Variable",system-ui';ctx.textBaseline='alphabetic';
     ctx.fillStyle='#e0573c';ctx.fillText('Q-switched Nd:YAG · 1064 nm',x0,H*.045);
-    if(W>=520){ctx.fillStyle='rgba(255,255,255,.45)';ctx.textAlign='right';ctx.fillText((ko?'펄스 ':'Pulse ')+String(n).padStart(3,'0'),x1,H*.045);ctx.textAlign='left'}
+    if(W>=520){ctx.fillStyle='rgba(255,255,255,.45)';ctx.textAlign='right';ctx.fillText(T('Pulse ')+String(n).padStart(3,'0'),x1,H*.045);ctx.textAlign='left'}
   }
   function fire(t){var w=L.x1-L.x0,step=w/14,i=n%13;if(i===0&&n>0)hits=[];bx=L.x0+step*(i+1);hits.push({x:bx,v:.05});waves.push({x:bx,t:t,r:0,a:1});beam=1;n++;last=t}
   var raf=null;function loop(t){if(t-last>1300)fire(t);draw(t);raf=requestAnimationFrame(loop)}
