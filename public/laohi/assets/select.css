@@ -22,5 +22,6 @@
 .clist .n{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","PingFang SC",sans-serif;font-size:13px;color:var(--mute);margin-left:8px;font-weight:500}
 .clist .l{font-size:13px;color:var(--mute);white-space:nowrap}
 .other{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.other .cap a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:860px){.pick{grid-template-columns:1fr}.pick-side{padding:36px 24px;min-height:0}.pick-main{padding:32px 24px}}
 @media (max-width:520px){.clist{grid-template-columns:1fr}.clist li:nth-child(odd){border-right:0}}
