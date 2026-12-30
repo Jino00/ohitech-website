@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/db/schema";
-import { sendInquiryNotification } from "@/lib/mailer";
+import { isLaohiInquiry, sendInquiryNotification } from "@/lib/mailer";
 
 export async function POST(request: NextRequest) {
   try {
@@ -11,12 +11,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    // Save to database
+    // Save to database — LaOhi(www.laohicare.com) 문의는 전용 문의함으로 나눈다.
     const db = getDb();
-    db.prepare(`
-      INSERT INTO inquiries (type, company_name, contact_name, email, phone, country, product_id, subject, message)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(type || "general", company_name || "", contact_name, email, phone || "", country || "", product_id || null, subject, message);
+    if (isLaohiInquiry(type)) {
+      db.prepare(`
+        INSERT INTO laohi_inquiries (type, company_name, contact_name, email, phone, country, subject, message)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(type, company_name || "", contact_name, email, phone || "", country || "", subject, message);
+    } else {
+      db.prepare(`
+        INSERT INTO inquiries (type, company_name, contact_name, email, phone, country, product_id, subject, message)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(type || "general", company_name || "", contact_name, email, phone || "", country || "", product_id || null, subject, message);
+    }
 
     // Send email notification (non-blocking — don't fail the request if email fails)
     sendInquiryNotification({
