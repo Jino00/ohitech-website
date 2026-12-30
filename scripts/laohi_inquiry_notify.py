@@ -69,14 +69,14 @@ def call(api: str, method: str, path: str, body: dict | None = None):
 
 def register(api: str, r: sqlite3.Row, item_id: int, existing: dict[str, int]) -> int:
     title = case_title(r)
-    prefix = title.split(" — ")[0] + " — "
+    prefix = title[:60]  # 번호 + 이름 — DB 를 되돌려 번호가 다시 쓰여도 다른 문의의 건에 붙지 않게
     for t, cid in existing.items():  # 지난 회차가 등록만 하고 번호를 못 적었을 때
         if t.startswith(prefix):
             return cid
     body = {"title": title, "item_id": item_id, "case_kind": "신규 inquiry", "created_by": "LaOhi 홈페이지 문의",
             "todos": [f"{who(r)[:60]} 답장 초안 만들기(발송은 Jino)"]}
-    if (r["company_name"] or "").strip():
-        body.update(company_name=r["company_name"].strip()[:100], new_company=False)
+    # 회사 칸은 비운다 — 누구나 적을 수 있는 이름이 확인 없이 거래처가 되거나(기존 거래처에 붙거나),
+    # CRM 이 이름을 거절(400·409)해 등록이 막히지 않게. 회사명은 제목에 있고, 확인한 사람이 잇는다.
     made = call(api, "POST", "/create", body)
     cid = int(made["case_id"])
     try:
@@ -122,10 +122,19 @@ def main() -> int:
         try:
             items = {i["name"]: i["item_id"] for i in call(a.api, "GET", "/create/options")["items"]}
             existing = {p["title"]: p["case_id"] for p in call(a.api, "GET", "")["projects"]}
-            for r in todo[:a.max_cases]:
-                cid = register(a.api, r, items[ITEM_NAME], existing)
+            done = 0
+            for r in todo:
+                if done >= a.max_cases:
+                    break
+                try:
+                    cid = register(a.api, r, items[ITEM_NAME], existing)
+                except urllib.error.HTTPError as exc:  # 이 문의만 거절됨 — 뒤 문의는 계속
+                    log(f"#{r['id']} 건 등록 거절 — 다음 회차에 다시: {exc.code}")
+                    rc = 1
+                    continue
                 conn.execute("UPDATE laohi_inquiries SET case_id = ? WHERE id = ?", (cid, r["id"]))
                 conn.commit()
+                done += 1
                 log(f"#{r['id']} → 건 {cid}")
         except (OSError, ValueError, KeyError) as exc:
             log(f"건 등록 실패 — 다음 회차에 다시: {type(exc).__name__} {exc}")
