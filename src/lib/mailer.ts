@@ -35,18 +35,28 @@ const TYPE_LABELS: Record<string, string> = {
   general: "일반 문의 (General Inquiry)",
   quote: "견적 요청 (Quote Request)",
   support: "기술 지원 (Technical Support)",
+  "laohi-clinic": "병원 문의 (Clinic)",
+  "laohi-dist": "유통 문의 (Distributor)",
+  "laohi-data": "자료 요청 (Data Request)",
+  "laohi-general": "일반 문의 (General Inquiry)",
 };
+
+/** www.laohicare.com 양식은 type 을 «laohi-<유형>»으로 보낸다. */
+export function isLaohiInquiry(type: unknown): type is string {
+  return typeof type === "string" && type.startsWith("laohi-");
+}
 
 export async function sendInquiryNotification(data: InquiryData) {
   const transporter = getTransporter();
   const fromAddr = process.env.SMTP_FROM || process.env.SMTP_USER || "noreply@ohitech.co.kr";
   const typeLabel = TYPE_LABELS[data.type] || data.type;
+  const brand = isLaohiInquiry(data.type) ? "LaOhi" : "OHI Tech";
 
   const htmlBody = `
     <div style="font-family: 'Malgun Gothic', Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #1a2332; color: white; padding: 20px 24px; border-radius: 8px 8px 0 0;">
         <h2 style="margin: 0; font-size: 18px;">🔔 새로운 ${typeLabel}</h2>
-        <p style="margin: 4px 0 0; opacity: 0.8; font-size: 13px;">OHI Tech 홈페이지에서 접수된 문의입니다</p>
+        <p style="margin: 4px 0 0; opacity: 0.8; font-size: 13px;">${brand} 홈페이지에서 접수된 문의입니다</p>
       </div>
       <div style="border: 1px solid #e5e7eb; border-top: none; padding: 24px; border-radius: 0 0 8px 8px;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -84,7 +94,7 @@ export async function sendInquiryNotification(data: InquiryData) {
           <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${data.message}</p>
         </div>
         <p style="margin: 16px 0 0; font-size: 12px; color: #9ca3af;">
-          이 메일은 OHI Tech 홈페이지 문의 폼에서 자동 발송되었습니다.
+          이 메일은 ${brand} 홈페이지 문의 폼에서 자동 발송되었습니다.
         </p>
       </div>
     </div>
@@ -94,7 +104,7 @@ export async function sendInquiryNotification(data: InquiryData) {
     from: fromAddr,
     to: NOTIFY_EMAIL,
     replyTo: data.email,
-    subject: `[OHI Tech ${typeLabel}] ${data.subject}`,
+    subject: `[${brand} ${typeLabel}] ${data.subject}`,
     html: htmlBody,
     text: `새로운 ${typeLabel}\n\n문의 유형: ${typeLabel}\n회사명: ${data.company_name || "-"}\n담당자명: ${data.contact_name}\n이메일: ${data.email}\n연락처: ${data.phone || "-"}\n국가: ${data.country || "-"}\n제목: ${data.subject}\n\n내용:\n${data.message}`,
   };

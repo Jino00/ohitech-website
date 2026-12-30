@@ -114,6 +114,25 @@ function initializeDb(db: Database.Database) {
       FOREIGN KEY (product_id) REFERENCES products(id)
     );
 
+    -- LaOhi 문의함(www.laohicare.com). 오하이테크 문의와 섞지 않는다 — inquiries 를 읽는
+    -- AI office 동기화(HubSpot 회사·연락처 생성)가 LaOhi 문의를 집어 가지 않게 표를 나눈다.
+    -- dm_at·case_id 는 scripts/laohi_inquiry_notify.py 가 채운다.
+    CREATE TABLE IF NOT EXISTS laohi_inquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      type TEXT NOT NULL,
+      company_name TEXT DEFAULT '',
+      contact_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT DEFAULT '',
+      country TEXT DEFAULT '',
+      subject TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'new',
+      dm_at TEXT DEFAULT NULL,
+      case_id INTEGER DEFAULT NULL,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS admin_users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL UNIQUE,
