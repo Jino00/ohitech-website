@@ -13,7 +13,10 @@
 #       같은 이름 패턴의 백업은 방금 것 1개만 남긴다. 다른 이름의 옛 백업
 #       (standalone-next.bak-*, standalone-*fix.bak-* 등)은 건드리지 않는다.
 #       175MB 안팎 백업이 배포마다 쌓여 디스크를 채운 일(2026-12-10, 96%)에 대한 조치.
-# 되돌리기: ssh 후 `cd $DEPLOY_APP/.next && rm -rf standalone && cp -a standalone-deploy.bak-<시각> standalone && pm2 restart ohitech`
+# 되돌리기: ssh 후 `cd $DEPLOY_APP/.next && rsync -a --checksum --delete --exclude=/data standalone-deploy.bak-<시각>/ standalone/ && pm2 restart ohitech`
+#   ⛔ `rm -rf standalone`으로 되돌리지 말 것. 문의함(standalone/data)이 함께 지워져 배포 뒤에 온 문의를 잃는다.
+#
+# 맥 없이 올리는 길은 scripts/cloud_deploy.sh(배포 창구가 부른다). 둘이 겹치지 않게, 창구가 올리는 중이면 여기서 멈춘다.
 set -eu
 
 : "${DEPLOY_HOST:?DEPLOY_HOST 가 필요합니다 (예: ubuntu@<서버 IP>)}"
@@ -30,6 +33,12 @@ if [ ! -d .next/standalone/public ] || [ ! -d .next/standalone/.next/static ]; t
   echo "deploy: public/ 또는 .next/static 이 standalone 에 없습니다 — npm run build(postbuild 포함)로 빌드하세요" >&2
   exit 1
 fi
+
+# 창구가 배포 중이면 멈춘다. 잠금을 읽지 못해도 멈춘다
+LOCK_SAYS=$(ssh_ "$DEPLOY_HOST" 'bash ~/vm-lock/vm_lock.sh status')
+case "$LOCK_SAYS" in
+  *"잡힘 — 클라우드-"*) echo "deploy: 다른 배포가 진행 중입니다 — $LOCK_SAYS" >&2; exit 1 ;;
+esac
 
 # 2) 서버 백업 + 이 스크립트가 만든 백업은 직전 1개만 유지 (원격 bash, 실패 시 여기서 중단)
 ssh_ "$DEPLOY_HOST" bash -s -- "$DEPLOY_APP" <<'REMOTE'
