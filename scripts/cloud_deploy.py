@@ -185,7 +185,7 @@ def tags(name, text):
 
 def hidden(text):
     """robots 메타나 X-Robots-Tag가 검색을 막는가. none은 noindex와 같은 뜻이다."""
-    return any(re.fullmatch(r"((?!max-)[\w-]+:\s*)?(noindex|none)", t.strip()) for t in text.lower().split(","))
+    return any(re.fullmatch(r"((?!max-)[\w-]+:\s*)?(noindex|none)", t.strip()) for t in re.sub(r"(?<!:)\s+", ",", text.lower().strip()).split(","))
 
 
 def look(port, path):
@@ -231,11 +231,12 @@ def snapshot(port, extra=()):
 def robots_block(text, bot, path):
     """robots.txt가 이 로봇에게 이 주소를 막는가(RFC 9309: 가장 긴 규칙이 이기고, 같으면 허용)."""
     groups, names, open_ = {}, [], False
-    for line in text.splitlines():
+    for line in text.lstrip("\ufeff").splitlines():
         key, _, val = line.split("#")[0].partition(":")
         key, val = key.strip().lower(), val.strip()
         if key == "user-agent":
-            names = names + [val.lower()] if open_ else [val.lower()]
+            val = val.split("/")[0].strip().lower()  # Googlebot/2.1 → googlebot
+            names = names + [val] if open_ else [val]
             open_ = True
             for n in names:
                 groups.setdefault(n, [])
@@ -250,12 +251,17 @@ def robots_block(text, bot, path):
     return not best[1]
 
 
+def allowed(path, allow):
+    """--allow=/about은 /about?lang=en 같은 언어 판도 함께 허락한다(창구는 인자에 ?를 받지 않는다)."""
+    return path.split("?")[0] in allow
+
+
 def shaky(snap, allow=()):
     """비교 기준으로 쓸 수 없는 까닭. 기준이 깨져 있으면 검사가 비어도 «문제 없음»이 된다."""
-    out = [p + " (%s)" % snap[p]["status"] for p in ("/", "/robots.txt", "/sitemap.xml") if snap[p]["status"] != 200]
+    out = [p + " (%s)" % snap[p]["status"] for p in ("/", "/robots.txt", "/sitemap.xml") if snap[p]["status"] != 200 and not (p == "/" and p in allow)]
     if not site_urls(snap["/sitemap.xml"].get("body", "")):
         out.append("사이트맵에 주소가 없음")
-    return out + ["%s (%s)" % (p, d["status"]) for p, d in snap.items() if p not in allow and (d["status"] == 0 or d["status"] >= 500)]
+    return out + ["%s (%s)" % (p, d["status"]) for p, d in snap.items() if not allowed(p, allow) and (d["status"] == 0 or d["status"] >= 500)]
 
 
 def solid(snap, allow):
@@ -271,7 +277,7 @@ def compare(old, new, allow=()):
 
     def err(p, e):
         line = "%s %s" % (p, e)
-        if p in allow:
+        if allowed(p, allow):
             note.append(line + " — 허락함")
         elif line not in bad:
             bad.append(line)
@@ -297,6 +303,8 @@ def compare(old, new, allow=()):
                 err(p, "검색을 막는 표시(noindex)가 생김")
             if a["canonical"] and a["canonical"] != b["canonical"]:
                 err(p, "대표 주소(canonical)가 바뀜(%s → %s)" % (a["canonical"], b["canonical"] or "없음"))
+            elif a["canonical"] != b["canonical"]:
+                note.append("%s 대표 주소가 새로 생김: %s" % (p, b["canonical"]))
             if set(a["owner"]) - set(b["owner"]):
                 err(p, "검색엔진 소유 확인 표시가 사라짐")
             if a["title"] != b["title"]:
@@ -309,7 +317,7 @@ def compare(old, new, allow=()):
         err(p, "사이트맵에서 빠짐")
     note += ["사이트맵에 더해짐: " + p for p in sorted(y - x)]
     ra, rb = (s["/robots.txt"].get("body", "") for s in (old, new))
-    for p in sorted(y | {"/"}):
+    for p in sorted(y | {"/", "/_next/static/x.js", "/images/x.jpg"}):  # 뒤의 둘은 구글이 화면을 그릴 때 쓰는 것
         if new.get(p, {}).get("noindex") and not old.get(p, {}).get("noindex"):
             err(p, "검색을 막는 표시(noindex)가 생김")
         shut = [bot for bot in C["bots"] if robots_block(rb, bot, p) and not robots_block(ra, bot, p)]
@@ -386,7 +394,7 @@ def show(title, items, most=25):
 
 def orphans(new):
     """운영에만 있고 그 커밋에는 없던 파일. 누군가 서버에 직접 넣은 것이라 지우면 안 될 수 있다. 이름만 본다."""
-    top = set(os.listdir(APP)) - set(os.listdir(new)) - {"data", MARK, ".DS_Store"}
+    top = set(os.listdir(APP)) - set(os.listdir(new)) - {"data", MARK, MARK + ".tmp", ".DS_Store"}
     gone = [p for p in changed(new)[2] if p.startswith("public/")] + sorted(n for n in top if not n.startswith(".env"))
     mark = read(os.path.join(APP, MARK))
     known = set()
@@ -492,8 +500,8 @@ def set_mark(text):
 
 def restore(b):
     """코드만 직전으로. DB는 그대로 둔다(마이그레이션은 더하기만 하므로 옛 코드도 돈다). 도중에 끊기면 다시 할 수 있다."""
-    mark(b, "installing")
     set_mark(BUSY)
+    mark(b, "installing")
     put(os.path.join(b["dir"], "code"))
     restart()
     set_mark(b["from"])
@@ -586,7 +594,7 @@ def deploy(sha, args):
             try:
                 restore(b)
             except BaseException as e2:
-                say("⛔ 되돌리지도 못했을 수 있다: %s — 지금 사이트를 직접 보고, rollback을 한다" % e2)
+                say("⛔ 되돌리지도 못했을 수 있다: %s — 지금 사이트를 직접 보고 check를 한다. 끊겼다고 나오면 rollback" % e2)
                 return 1
             try:
                 bad, _ = compare(before, snapshot(live()["port"], paths))
@@ -643,15 +651,15 @@ def check(sha, args):
     now = live()
     say("운영: %s · 포트 %d · node %s" % (now["status"], now["port"], sh(now["node"], "-v").strip() if now["node"] else "?"))
     say(sh("bash", LOCK, "status").strip() if os.path.exists(LOCK) else "⚠ 배포 순서 잠금이 없다: " + LOCK)
-    if os.path.exists(LOCK) and Hold.mine():  # 창구가 이 프로젝트의 작업을 하나씩만 돌리니, 지금 도는 배포는 없다
-        say("⚠ 앞 작업이 강제로 끝나 잠금이 남았다. AI office 배포도 막힌다. 다음 rollback이나 check -- build가 이어받아 푼다")
-        ok = False
     say("줄 수: " + " · ".join("%s %d" % x for x in rows().items()))
     for b in history():
         say("백업 %s: %s → %s · %s" % (os.path.basename(b["dir"]), b["from"][:7] or "맥에서 올린 판", b["to"][:7], b["state"]))
     cut = cut_short()
     if cut:
-        say("⛔ 올리거나 되돌리다 끊겼다: %s. 먼저 rollback을 한다" % cut["to"][:7])
+        say("⛔ 올리거나 되돌리다 끊겼다: %s. 먼저 rollback을 한다(남은 잠금도 풀린다)" % cut["to"][:7])
+        ok = False
+    elif os.path.exists(LOCK) and Hold.mine():  # 창구가 이 프로젝트의 작업을 하나씩만 돌리니, 지금 도는 배포는 없다
+        say("⚠ 앞 작업이 강제로 끝나 잠금만 남았다. AI office 배포도 막힌다. 운영은 바뀌지 않았으니 rollback을 하지 말 것. check -- build가 잠금을 푼다")
         ok = False
     before = snapshot(now["port"], redirects(APP))
     bad = shaky(before)
@@ -675,6 +683,7 @@ def check(sha, args):
         if cut or bad or not roomy:
             raise Stop("운영에 문제가 있거나 서버 여유가 모자라 빌드하지 않는다")
         with Hold("홈페이지 빌드 시험(운영은 그대로)"):
+            ok = True  # 남은 잠금이 있었다면 지금 이어받았다. 여유와 끊긴 배포는 위에서 보았다
             new = build(now["node"])
             add, diff, gone = changed(new)
             show("더해질 파일", add)

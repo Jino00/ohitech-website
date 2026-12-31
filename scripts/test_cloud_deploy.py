@@ -72,7 +72,7 @@ esac
 
 def page(title="제목", robots="index, follow", canonical="https://www.ohitech.co.kr/", owner=True):
     return {"body": '<!DOCTYPE html><html><head><title>%s</title><meta name="robots" content="%s"/><link rel="canonical" href="%s"/>%s</head></html>'
-            % (title, robots, canonical, '<meta name="naver-site-verification" content="x"/>' if owner else "")}
+            % (title, robots, canonical, '<meta name="naver-site-verification" content="x"/><img src="/_next/image?u"/>' if owner else "")}
 
 
 def sitemap(*paths):
@@ -80,8 +80,8 @@ def sitemap(*paths):
 
 
 def site(**over):
-    s = {"pages": {"/": page(), "/about": page("회사"), "/old": {"to": "/about"}, "/x/deploy-check": {"to": "/about"}, "/robots.txt": {"body": "User-agent: *\nAllow: /\n"},
-                   "/sitemap.xml": sitemap("/", "/about")}}
+    s = {"pages": {"/": page(), "/about?lang=en": page("About"), "/_next/image?u": {"body": "그림"}, "/about": page("회사"), "/old": {"to": "/about"}, "/x/deploy-check": {"to": "/about"}, "/robots.txt": {"body": "User-agent: *\nAllow: /\n"},
+                   "/sitemap.xml": sitemap("/", "/about", "/about?lang=en")}}
     s["pages"].update(over)
     return s
 
@@ -194,6 +194,10 @@ class T(unittest.TestCase):
                            (site(**{"/robots.txt": {"body": "User-agent: *\nAllow: /\nUser-agent: Yeti\nDisallow: /\n"}}), "robots.txt가 막음(Yeti)"),
                            (site(**{"/x/deploy-check": {"status": 404, "body": ""}}), "/x/deploy-check 옛 주소"),
                            (site(**{"/sitemap.xml": sitemap("/")}), "/about 사이트맵에서 빠짐"),
+                           (site(**{"/robots.txt": {"body": "User-agent: *\nDisallow: /_next/\n"}}), "/_next/static/x.js robots.txt가 막음"),
+                           (site(**{"/robots.txt": {"body": "\ufeffUser-agent: Googlebot/2.1\nDisallow: /\n"}}), "robots.txt가 막음(Googlebot)"),
+                           (site(**{"/": page(robots="noindex nofollow")}), "noindex"),
+                           (site(**{"/_next/image?u": {"status": 500, "body": ""}}), "/_next/image?u 열리지 않음"),
                            (dict(site(), erase="always"), "문의함이 줄어든다"),
                            (site(**{"/": page(owner=False)}), "소유 확인"),
                            (site(**{"/robots.txt": {"body": "User-agent: *\nDisallow: /\n"}}), "robots.txt가 막음"),
@@ -208,7 +212,7 @@ class T(unittest.TestCase):
                 self.assertFalse(os.path.exists(self.t + "/store/backups"))
 
     def test_allowed_page_removal(self):
-        self.tree(self.t + "/new", site(**{"/about": {"status": 404, "body": ""}, "/old": {"to": "/"}, "/x/deploy-check": {"to": "/"}, "/sitemap.xml": sitemap("/")}), "v2")
+        self.tree(self.t + "/new", site(**{"/about": {"status": 404, "body": ""}, "/about?lang=en": {"status": 404, "body": ""}, "/old": {"to": "/"}, "/x/deploy-check": {"to": "/"}, "/sitemap.xml": sitemap("/")}), "v2")
         self.assertEqual(self.run_("deploy")[0], 1)
         rc, out = self.run_("deploy", "--allow=/about")
         self.assertEqual((rc, self.ver()), (0, "v2"), out)
@@ -275,11 +279,22 @@ class T(unittest.TestCase):
         shutil.copytree(self.app, self.t + "/half")
         rc, out = self.run_("check", busy="1")
         self.assertEqual(rc, 1)
-        self.assertIn("잠금이 남았다", out)
         self.assertIn("먼저 rollback", out)
         self.assertIn("먼저 rollback", self.run_("deploy")[1])
         rc, out = self.run_("rollback")
         self.assertEqual((rc, self.ver(), self.sql()), (0, "v1", 1), out)
+
+    def test_leftover_lock_alone_does_not_ask_for_rollback(self):
+        """빌드하다 끊기면 잠금만 남는다. 이때 rollback을 시키면 멀쩡한 운영이 한 판 뒤로 간다."""
+        self.tree(self.t + "/new", site(), "v2")
+        self.assertEqual(self.run_("deploy")[0], 0)
+        with open(self.t + "/busy", "w") as f:
+            f.write("클라우드-회사홈페이지")
+        rc, out = self.run_("check", busy="1")
+        self.assertEqual(rc, 1)
+        self.assertIn("rollback을 하지 말 것", out)
+        self.assertEqual(self.run_("check", "build")[0], 0)   # 잠금이 풀렸는지는 run_이 본다
+        self.assertEqual(self.ver(), "v2")
 
     def test_mac_deploy_after_cut_is_not_overwritten(self):
         self.tree(self.t + "/new", site(), "v2")
@@ -321,6 +336,7 @@ class T(unittest.TestCase):
         rc, out = self.run_("deploy")
         self.assertEqual(rc, 1)
         self.assertIn("되돌리지도 못했을 수 있다", out)
+        self.assertIn("먼저 rollback", self.run_("deploy")[1])
         self.assertNotIn("이미 되돌렸다", out)
 
     def test_outside_still_broken_after_restore(self):
@@ -443,6 +459,8 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_("deploy", "--force")[0], 1)
         self.conf["need_disk_mb"] = 10 ** 9
         self.assertIn("모자라", self.run_("deploy")[1])
+        self.conf.update(need_disk_mb=1, need_disk_after_build_mb=10 ** 9)
+        self.assertIn("빌드한 뒤 디스크", self.run_("deploy")[1])
         self.assertEqual(self.ver(), "v1")
 
     def test_keeps_two_backups(self):
