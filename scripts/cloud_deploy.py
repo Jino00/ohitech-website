@@ -265,7 +265,7 @@ def shaky(snap, allow=()):
 
 
 def solid(snap, allow):
-    weak = shaky(snap, allow) + ([] if through_nginx() == "200" else ["바깥 주소가 열리지 않음"])
+    weak = shaky(snap, allow) + ([] if "/" in allow or through_nginx() == "200" else ["바깥 주소가 열리지 않음"])
     if weak:
         show("지금 운영에 문제가 있어 비교 기준으로 쓸 수 없다:", weak)
         raise Stop("운영은 바꾸지 않았다")
@@ -534,6 +534,9 @@ def deploy(sha, args):
     with Hold("홈페이지 배포 " + sha[:7]):
         if cut_short():
             raise Stop("앞 배포가 올리는 도중에 끊겼다. 먼저 rollback을 한다")
+        for old in history():  # 끊긴 뒤 맥에서 새로 올려 끝난 일. 남겨 두면 다음에 끊겼을 때 엉뚱한 판으로 되돌린다
+            if old["state"] == "installing":
+                mark(old, "rolled_back")
         now = live()
         if now["status"] != "online":
             raise Stop("운영이 켜져 있지 않다(%s). 비교할 기준이 없어 배포하지 않는다" % now["status"])
@@ -659,7 +662,7 @@ def check(sha, args):
         say("⛔ 올리거나 되돌리다 끊겼다: %s. 먼저 rollback을 한다(남은 잠금도 풀린다)" % cut["to"][:7])
         ok = False
     elif os.path.exists(LOCK) and Hold.mine():  # 창구가 이 프로젝트의 작업을 하나씩만 돌리니, 지금 도는 배포는 없다
-        say("⚠ 앞 작업이 강제로 끝나 잠금만 남았다. AI office 배포도 막힌다. 운영은 바뀌지 않았으니 rollback을 하지 말 것. check -- build가 잠금을 푼다")
+        say("⚠ 앞 작업이 강제로 끝나 잠금만 남았다. AI office 배포도 막힌다. 운영은 온전하니 rollback을 하지 말 것. check -- build가 잠금을 푼다")
         ok = False
     before = snapshot(now["port"], redirects(APP))
     bad = shaky(before)

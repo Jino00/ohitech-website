@@ -308,6 +308,8 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_("rollback")[0], 1)   # busy 표시가 없다 = 그 뒤 맥에서 올렸다
         os.remove(self.t + "/web502")
         self.assertEqual(self.run_("deploy")[0], 0)
+        with open(info) as f:
+            self.assertEqual(json.load(f)["state"], "rolled_back")
 
     def test_stopped_while_taking_the_lock(self):
         self.tree(self.t + "/new", site(), "v2")
