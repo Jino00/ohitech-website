@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import type { Locale } from "@/i18n/dictionaries";
 import { t } from "@/i18n/dictionaries";
 import { lp, lq } from "@/lib/locale";
@@ -15,6 +15,11 @@ export default function Header({ locale }: { locale: Locale }) {
   const [langOpen, setLangOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  // 화면 안에서 쪽을 옮기면 루트 layout이 다시 그려지지 않아 <html lang>이 처음 언어로 남는다.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const switchLocale = useCallback(
     (newLocale: Locale) => {
